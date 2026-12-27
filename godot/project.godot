@@ -1,0 +1,55 @@
+config_version=5
+
+[application]
+
+config/name="Tumble Tails Playtest"
+run/main_scene="res://front/boot.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+config/icon="res://front/icon.png"
+boot_splash/bg_color=Color(0.055, 0.333, 0.641, 1)
+boot_splash/image="res://front/splash.png"
+boot_splash/stretch_mode=1
+
+[autoload]
+
+Bus="*res://core/bus.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="driver"
+3d_physics/layer_3="body"
+3d_physics/layer_4="prop"
+3d_physics/layer_5="zone"
+
+[physics]
+
+common/physics_ticks_per_second=120
+common/max_physics_steps_per_frame=8
+common/physics_interpolation=true
+3d/physics_engine="Jolt Physics"
+3d/default_gravity=20.0
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+textures/vram_compression/import_etc2_astc=true
+anti_aliasing/quality/msaa_3d=2
+
+[shader_globals]
+
+first_plush={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+second_plush={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}

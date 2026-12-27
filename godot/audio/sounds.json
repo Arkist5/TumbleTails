@@ -1,0 +1,3956 @@
+{
+ "punch_light_1": {
+  "gain": 1.353,
+  "start": 0,
+  "end": 0.252
+ },
+ "punch_light_2": {
+  "gain": 0.779,
+  "start": 0.048,
+  "end": 0.284
+ },
+ "punch_light_3": {
+  "gain": 0.969,
+  "start": 0,
+  "end": 0.196
+ },
+ "punch_heavy_1": {
+  "gain": 1.372,
+  "start": 0,
+  "end": 0.388
+ },
+ "punch_heavy_3": {
+  "gain": 0.955,
+  "start": 0,
+  "end": 0.188
+ },
+ "punch_big_1": {
+  "gain": 0.768,
+  "start": 0,
+  "end": 0.281
+ },
+ "punch_big_2": {
+  "gain": 0.92,
+  "start": 0.003,
+  "end": 0.456
+ },
+ "whiff_1": {
+  "gain": 0.92,
+  "start": 0,
+  "end": 0.39
+ },
+ "whiff_2": {
+  "gain": 0.93,
+  "start": 0,
+  "end": 0.367
+ },
+ "whiff_3": {
+  "gain": 0.788,
+  "start": 0.01,
+  "end": 0.267
+ },
+ "kick_1": {
+  "gain": 1.765,
+  "start": 0,
+  "end": 0.48
+ },
+ "kick_2": {
+  "gain": 3.332,
+  "start": 0,
+  "end": 0.332
+ },
+ "bonk_1": {
+  "gain": 0.928,
+  "start": 0.003,
+  "end": 0.493
+ },
+ "bonk_2": {
+  "gain": 1.106,
+  "start": 0,
+  "end": 0.507
+ },
+ "grab_1": {
+  "gain": 0.92,
+  "start": 0.067,
+  "end": 0.291
+ },
+ "grab_2": {
+  "gain": 0.92,
+  "start": 0.004,
+  "end": 0.313
+ },
+ "throw_1": {
+  "gain": 0.817,
+  "start": 0,
+  "end": 0.453
+ },
+ "throw_2": {
+  "gain": 0.92,
+  "start": 0.16,
+  "end": 0.548
+ },
+ "thud_1": {
+  "gain": 0.864,
+  "start": 0.046,
+  "end": 0.213
+ },
+ "thud_2": {
+  "gain": 1.247,
+  "start": 0,
+  "end": 0.263
+ },
+ "thud_3": {
+  "gain": 0.92,
+  "start": 0.003,
+  "end": 0.208
+ },
+ "land_1": {
+  "gain": 0.92,
+  "start": 0.004,
+  "end": 0.213
+ },
+ "land_2": {
+  "gain": 0.983,
+  "start": 0,
+  "end": 0.235
+ },
+ "step_1": {
+  "gain": 1.95,
+  "start": 0.048,
+  "end": 0.192
+ },
+ "step_2": {
+  "gain": 1.028,
+  "start": 0.009,
+  "end": 0.129
+ },
+ "step_3": {
+  "gain": 1.558,
+  "start": 0.073,
+  "end": 0.214
+ },
+ "step_4": {
+  "gain": 1.448,
+  "start": 0.008,
+  "end": 0.226
+ },
+ "step_5": {
+  "gain": 0.588,
+  "start": 0.034,
+  "end": 0.126
+ },
+ "jump_1": {
+  "gain": 0.941,
+  "start": 0.05,
+  "end": 0.345
+ },
+ "jump_2": {
+  "gain": 1.187,
+  "start": 0,
+  "end": 0.414
+ },
+ "spring_1": {
+  "gain": 6.206,
+  "start": 0,
+  "end": 0.724
+ },
+ "spring_2": {
+  "gain": 1.312,
+  "start": 0,
+  "end": 0.683
+ },
+ "slip": {
+  "gain": 0.992,
+  "start": 0,
+  "end": 0.569
+ },
+ "squeak_1": {
+  "gain": 1.195,
+  "start": 0,
+  "end": 0.385
+ },
+ "squeak_2": {
+  "gain": 1.464,
+  "start": 0,
+  "end": 0.235
+ },
+ "plush_1": {
+  "gain": 2.08,
+  "start": 0,
+  "end": 0.31
+ },
+ "plush_2": {
+  "gain": 0.956,
+  "start": 0.114,
+  "end": 0.29
+ },
+ "climb": {
+  "gain": 5.79,
+  "start": 0.036,
+  "end": 0.462
+ },
+ "splash_small_1": {
+  "gain": 3.001,
+  "start": 0,
+  "end": 0.552
+ },
+ "splash_small_2": {
+  "gain": 1.338,
+  "start": 0,
+  "end": 0.545
+ },
+ "splash_small_3": {
+  "gain": 0.999,
+  "start": 0.005,
+  "end": 0.505
+ },
+ "splash_big_1": {
+  "gain": 1.291,
+  "start": 0,
+  "end": 0.992
+ },
+ "splash_big_2": {
+  "gain": 0.92,
+  "start": 0,
+  "end": 0.92
+ },
+ "bubble_1": {
+  "gain": 4.249,
+  "start": 0,
+  "end": 0.657
+ },
+ "bubble_2": {
+  "gain": 1.716,
+  "start": 0.031,
+  "end": 0.499
+ },
+ "fall": {
+  "gain": 0.417,
+  "start": 0,
+  "end": 1.2
+ },
+ "stars": {
+  "gain": 2.103,
+  "start": 0,
+  "end": 1
+ },
+ "wake": {
+  "gain": 0.958,
+  "start": 0.006,
+  "end": 0.386
+ },
+ "pop_1": {
+  "gain": 1.049,
+  "start": 0,
+  "end": 0.48
+ },
+ "pop_big_1": {
+  "gain": 4.962,
+  "start": 0,
+  "end": 0.373
+ },
+ "pop_big_2": {
+  "gain": 2.062,
+  "start": 0,
+  "end": 0.512
+ },
+ "sprinkler": {
+  "gain": 1.414,
+  "start": 0,
+  "end": 0.826
+ },
+ "bell": {
+  "gain": 3.691,
+  "start": 0,
+  "end": 1.371
+ },
+ "crumble": {
+  "gain": 1.116,
+  "start": 0.009,
+  "end": 0.77
+ },
+ "mist": {
+  "gain": 2.851,
+  "start": 0,
+  "end": 1.2
+ },
+ "bell_toll": {
+  "gain": 0.702,
+  "start": 0,
+  "end": 1.976
+ },
+ "swing": {
+  "gain": 0.935,
+  "start": 0,
+  "end": 0.602
+ },
+ "chime": {
+  "gain": 2.021,
+  "start": 0.002,
+  "end": 1.924
+ },
+ "crack": {
+  "gain": 0.92,
+  "start": 0.03,
+  "end": 0.361
+ },
+ "cheer_1": {
+  "gain": 0.61,
+  "start": 0,
+  "end": 1.811
+ },
+ "cheer_2": {
+  "gain": 0.659,
+  "start": 0,
+  "end": 1.775
+ },
+ "aww": {
+  "gain": 0.638,
+  "start": 0,
+  "end": 1.403
+ },
+ "laugh": {
+  "gain": 0.602,
+  "start": 0,
+  "end": 1.448
+ },
+ "tick": {
+  "gain": 0.955,
+  "start": 0,
+  "end": 0.48
+ },
+ "horn": {
+  "gain": 0.92,
+  "start": 0,
+  "end": 0.873
+ },
+ "sting": {
+  "gain": 1.049,
+  "start": 0,
+  "end": 0.958
+ },
+ "fanfare": {
+  "gain": 0.863,
+  "start": 0,
+  "end": 1.508
+ },
+ "confetti": {
+  "gain": 0.923,
+  "start": 0,
+  "end": 0.42
+ },
+ "ui_move": {
+  "gain": 0.951,
+  "start": 0.002,
+  "end": 0.259
+ },
+ "ui_ok": {
+  "gain": 2.696,
+  "start": 0,
+  "end": 0.48
+ },
+ "ui_back": {
+  "gain": 1.43,
+  "start": 0,
+  "end": 0.261
+ },
+ "ui_toggle": {
+  "gain": 0.924,
+  "start": 0.002,
+  "end": 0.105
+ },
+ "ui_pause": {
+  "gain": 3.867,
+  "start": 0,
+  "end": 0.333
+ },
+ "v_hi_grunt": {
+  "gain": 0.92,
+  "start": 0,
+  "end": 0.411
+ },
+ "v_hi_ouch": {
+  "gain": 1.329,
+  "start": 0,
+  "end": 0.526
+ },
+ "v_hi_giggle": {
+  "gain": 0.901,
+  "start": 0,
+  "end": 0.934
+ },
+ "v_hi_snore": {
+  "gain": 0.92,
+  "start": 0,
+  "end": 1.424
+ },
+ "v_hi_yawn": {
+  "gain": 0.84,
+  "start": 0,
+  "end": 1.047
+ },
+ "v_hi_cheer": {
+  "gain": 0.812,
+  "start": 0,
+  "end": 0.919
+ },
+ "v_mid_grunt": {
+  "gain": 1.161,
+  "start": 0,
+  "end": 0.453
+ },
+ "v_mid_ouch": {
+  "gain": 1.343,
+  "start": 0,
+  "end": 0.555
+ },
+ "v_mid_giggle": {
+  "gain": 0.94,
+  "start": 0,
+  "end": 0.827
+ },
+ "v_mid_snore": {
+  "gain": 0.721,
+  "start": 0.004,
+  "end": 1.356
+ },
+ "v_mid_yawn": {
+  "gain": 0.543,
+  "start": 0,
+  "end": 1.069
+ },
+ "v_mid_cheer": {
+  "gain": 0.51,
+  "start": 0,
+  "end": 0.915
+ },
+ "v_low_grunt": {
+  "gain": 0.981,
+  "start": 0,
+  "end": 0.406
+ },
+ "v_low_ouch": {
+  "gain": 0.539,
+  "start": 0,
+  "end": 0.554
+ },
+ "v_low_giggle": {
+  "gain": 0.934,
+  "start": 0,
+  "end": 0.788
+ },
+ "v_low_snore": {
+  "gain": 1.67,
+  "start": 0,
+  "end": 1.385
+ },
+ "v_low_yawn": {
+  "gain": 0.743,
+  "start": 0,
+  "end": 0.848
+ },
+ "v_low_cheer": {
+  "gain": 0.527,
+  "start": 0,
+  "end": 0.819
+ },
+ "call_pup": {
+  "gain": 0.631,
+  "start": 0.024,
+  "end": 0.383
+ },
+ "call_bun": {
+  "gain": 1.061,
+  "start": 0,
+  "end": 0.568
+ },
+ "call_coon": {
+  "gain": 0.85,
+  "start": 0,
+  "end": 0.655
+ },
+ "call_fox": {
+  "gain": 0.778,
+  "start": 0,
+  "end": 0.53
+ },
+ "call_panda": {
+  "gain": 0.658,
+  "start": 0,
+  "end": 0.692
+ },
+ "call_duck": {
+  "gain": 0.824,
+  "start": 0,
+  "end": 0.494
+ },
+ "call_cat": {
+  "gain": 0.571,
+  "start": 0,
+  "end": 0.604
+ },
+ "call_axolotl": {
+  "gain": 0.92,
+  "start": 0,
+  "end": 0.687
+ },
+ "call_otter": {
+  "gain": 0.784,
+  "start": 0,
+  "end": 0.578
+ },
+ "call_dragon": {
+  "gain": 0.804,
+  "start": 0,
+  "end": 0.65
+ },
+ "v_hi_taunt": {
+  "gain": 0.93,
+  "start": 0.025,
+  "end": 0.795
+ },
+ "v_mid_taunt": {
+  "gain": 0.92,
+  "start": 0,
+  "end": 0.789
+ },
+ "v_low_taunt": {
+  "gain": 0.829,
+  "start": 0,
+  "end": 0.672
+ },
+ "v_hi_wow": {
+  "gain": 0.53,
+  "start": 0,
+  "end": 0.713
+ },
+ "v_mid_wow": {
+  "gain": 0.842,
+  "start": 0,
+  "end": 0.705
+ },
+ "v_low_wow": {
+  "gain": 0.723,
+  "start": 0,
+  "end": 0.705
+ },
+ "crowd_cheer_1": {
+  "gain": 0.636,
+  "start": 0,
+  "end": 2.388
+ },
+ "crowd_cheer_2": {
+  "gain": 0.667,
+  "start": 0,
+  "end": 2.329
+ },
+ "crowd_gasp_1": {
+  "gain": 0.649,
+  "start": 0,
+  "end": 0.927
+ },
+ "crowd_gasp_2": {
+  "gain": 0.638,
+  "start": 0.008,
+  "end": 1.034
+ },
+ "applause": {
+  "gain": 1.085,
+  "start": 0,
+  "end": 2.49
+ },
+ "parry_1": {
+  "gain": 1.097,
+  "start": 0,
+  "end": 0.309
+ },
+ "parry_2": {
+  "gain": 5.394,
+  "start": 0,
+  "end": 0.283
+ },
+ "charge": {
+  "gain": 1.777,
+  "start": 0,
+  "end": 1.162
+ },
+ "charge_full": {
+  "gain": 0.717,
+  "start": 0,
+  "end": 0.328
+ },
+ "jingle": {
+  "gain": 0.987,
+  "start": 0,
+  "end": 1.917
+ },
+ "amb_forest": {
+  "gain": 0.3082,
+  "start": 0,
+  "end": 5
+ },
+ "amb_beach": {
+  "gain": 0.843,
+  "start": 0,
+  "end": 5
+ },
+ "amb_pool": {
+  "gain": 0.684,
+  "start": 0,
+  "end": 5
+ },
+ "amb_party": {
+  "gain": 2.806,
+  "start": 0,
+  "end": 5
+ },
+ "amb_meadow": {
+  "gain": 0.547,
+  "start": 0,
+  "end": 5
+ },
+ "amb_night": {
+  "gain": 0.6718,
+  "start": 0,
+  "end": 5
+ },
+ "amb_fair": {
+  "gain": 0.996,
+  "start": 0,
+  "end": 5
+ },
+ "amb_stadium": {
+  "gain": 0.2094,
+  "start": 0,
+  "end": 5
+ },
+ "say_3": {
+  "gain": 1.421,
+  "start": 0.024,
+  "end": 0.477
+ },
+ "say_2": {
+  "gain": 1.631,
+  "start": 0.022,
+  "end": 0.512
+ },
+ "say_1": {
+  "gain": 1.742,
+  "start": 0,
+  "end": 0.373
+ },
+ "say_go": {
+  "gain": 1.403,
+  "start": 0,
+  "end": 0.439
+ },
+ "say_round1": {
+  "gain": 1.074,
+  "start": 0.038,
+  "end": 0.691
+ },
+ "say_round2": {
+  "gain": 1.331,
+  "start": 0.048,
+  "end": 0.721
+ },
+ "say_round3": {
+  "gain": 1.597,
+  "start": 0.044,
+  "end": 0.787
+ },
+ "say_round4": {
+  "gain": 1.364,
+  "start": 0.046,
+  "end": 0.736
+ },
+ "say_round5": {
+  "gain": 1.133,
+  "start": 0.038,
+  "end": 0.805
+ },
+ "say_final": {
+  "gain": 1.9,
+  "start": 0.005,
+  "end": 0.762
+ },
+ "say_ko": {
+  "gain": 1.122,
+  "start": 0.047,
+  "end": 0.577
+ },
+ "say_ringout": {
+  "gain": 1.302,
+  "start": 0.031,
+  "end": 0.63
+ },
+ "say_splash": {
+  "gain": 1.604,
+  "start": 0.008,
+  "end": 0.556
+ },
+ "say_double": {
+  "gain": 1.108,
+  "start": 0.022,
+  "end": 0.861
+ },
+ "say_throw": {
+  "gain": 1.851,
+  "start": 0.028,
+  "end": 0.884
+ },
+ "say_comeback": {
+  "gain": 1.18,
+  "start": 0.059,
+  "end": 0.56
+ },
+ "say_sudden": {
+  "gain": 1.791,
+  "start": 0,
+  "end": 0.795
+ },
+ "say_winner": {
+  "gain": 1.564,
+  "start": 0.025,
+  "end": 0.401
+ },
+ "say_p1": {
+  "gain": 1.617,
+  "start": 0.072,
+  "end": 1.017
+ },
+ "say_p2": {
+  "gain": 2.011,
+  "start": 0.072,
+  "end": 1.113
+ },
+ "say_p3": {
+  "gain": 2.017,
+  "start": 0.071,
+  "end": 1.125
+ },
+ "say_p4": {
+  "gain": 1.332,
+  "start": 0.07,
+  "end": 1.038
+ },
+ "say_red": {
+  "gain": 1.451,
+  "start": 0.027,
+  "end": 1.03
+ },
+ "say_blue": {
+  "gain": 1.421,
+  "start": 0,
+  "end": 1.082
+ },
+ "say_yellow": {
+  "gain": 1.343,
+  "start": 0.033,
+  "end": 1.145
+ },
+ "say_green": {
+  "gain": 1.44,
+  "start": 0.077,
+  "end": 1.141
+ },
+ "say_draw": {
+  "gain": 1.126,
+  "start": 0.054,
+  "end": 0.73
+ },
+ "say_matchpoint": {
+  "gain": 1.163,
+  "start": 0.022,
+  "end": 0.705
+ },
+ "say_ko2": {
+  "gain": 1.416,
+  "start": 0.072,
+  "end": 0.839
+ },
+ "say_ko3": {
+  "gain": 1.767,
+  "start": 0.001,
+  "end": 0.938
+ },
+ "say_ringout2": {
+  "gain": 1.317,
+  "start": 0.028,
+  "end": 0.882
+ },
+ "say_ringout3": {
+  "gain": 1.697,
+  "start": 0.032,
+  "end": 0.84
+ },
+ "say_splash2": {
+  "gain": 1.199,
+  "start": 0.047,
+  "end": 0.711
+ },
+ "say_winner2": {
+  "gain": 2.142,
+  "start": 0.051,
+  "end": 0.856
+ },
+ "say_winner3": {
+  "gain": 1.374,
+  "start": 0.048,
+  "end": 0.562
+ },
+ "say_throw2": {
+  "gain": 1.574,
+  "start": 0.051,
+  "end": 1.055
+ },
+ "say_comeback2": {
+  "gain": 1.411,
+  "start": 0.034,
+  "end": 0.885
+ },
+ "say_double2": {
+  "gain": 1.717,
+  "start": 0.067,
+  "end": 0.804
+ },
+ "say_parry": {
+  "gain": 1.882,
+  "start": 0.024,
+  "end": 0.722
+ },
+ "say_close": {
+  "gain": 1.86,
+  "start": 0,
+  "end": 0.724
+ },
+ "say_title": {
+  "gain": 1.218,
+  "start": 0.061,
+  "end": 0.848
+ },
+ "say_again": {
+  "gain": 1.724,
+  "start": 0.082,
+  "end": 0.68
+ },
+ "say_map_splash_bash": {
+  "gain": 1.08,
+  "start": 0.024,
+  "end": 0.871
+ },
+ "say_map_whirly_wharf": {
+  "gain": 1.223,
+  "start": 0.026,
+  "end": 0.839
+ },
+ "say_map_bubble_trouble": {
+  "gain": 1.479,
+  "start": 0.018,
+  "end": 0.797
+ },
+ "say_map_slippery_slope": {
+  "gain": 1.417,
+  "start": 0.002,
+  "end": 0.919
+ },
+ "say_map_backyard_birthday": {
+  "gain": 1.292,
+  "start": 0.043,
+  "end": 1.141
+ },
+ "say_map_honeydrop_heights": {
+  "gain": 1.197,
+  "start": 0.052,
+  "end": 1.018
+ },
+ "say_map_moonbloom_garden": {
+  "gain": 1.674,
+  "start": 0.018,
+  "end": 1.062
+ },
+ "say_map_lazy_river_resort": {
+  "gain": 1.426,
+  "start": 0.032,
+  "end": 1.128
+ },
+ "say_map_treasure_bay": {
+  "gain": 1.111,
+  "start": 0.061,
+  "end": 0.767
+ },
+ "say_map_waterpark": {
+  "gain": 1.413,
+  "start": 0.05,
+  "end": 0.784
+ },
+ "say_map_float_factory": {
+  "gain": 1.166,
+  "start": 0.036,
+  "end": 0.833
+ },
+ "say_map_beach_ball_blitz": {
+  "gain": 1.885,
+  "start": 0.085,
+  "end": 1.043
+ },
+ "say_map_mossbell_ruins": {
+  "gain": 1.61,
+  "start": 0.01,
+  "end": 1.145
+ },
+ "say_map_pinball_pier": {
+  "gain": 1.263,
+  "start": 0.082,
+  "end": 0.926
+ },
+ "say_map_honeydrop_battle": {
+  "gain": 1.18,
+  "start": 0.058,
+  "end": 1.005
+ },
+ "say_map_party_night": {
+  "gain": 1.15,
+  "start": 0.076,
+  "end": 0.678
+ },
+ "music_menu": {
+  "gain": 0.854,
+  "opening": 0.0,
+  "start": 14.999,
+  "end": 75.896,
+  "bpm": 112.0
+ },
+ "music_ruins": {
+  "gain": 1.172,
+  "opening": 0.0,
+  "start": 11.428,
+  "end": 73.278
+ },
+ "gust_1": {
+  "gain": 1.512,
+  "start": 0.268,
+  "end": 2.47
+ },
+ "gust_2": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 2.872
+ },
+ "updraft": {
+  "gain": 0.756,
+  "start": 0.0,
+  "end": 0.74
+ },
+ "amb_wind": {
+  "gain": 0.2344,
+  "start": 0,
+  "end": 20.0
+ },
+ "flame_1": {
+  "gain": 0.892,
+  "start": 0.0,
+  "end": 1.08
+ },
+ "flame_2": {
+  "gain": 1.457,
+  "start": 0.0,
+  "end": 1.13
+ },
+ "steam": {
+  "gain": 0.816,
+  "start": 0.028,
+  "end": 0.53
+ },
+ "hammer": {
+  "gain": 2.455,
+  "start": 0.198,
+  "end": 0.73
+ },
+ "lava": {
+  "gain": 1.75,
+  "start": 0.068,
+  "end": 2.01
+ },
+ "amb_forge": {
+  "gain": 0.4266,
+  "start": 0,
+  "end": 20.0
+ },
+ "jet": {
+  "gain": 0.847,
+  "start": 0.0,
+  "end": 1.42
+ },
+ "whirl": {
+  "gain": 2.007,
+  "start": 0.438,
+  "end": 2.37
+ },
+ "tide": {
+  "gain": 2.416,
+  "start": 0.228,
+  "end": 3.13
+ },
+ "amb_tide": {
+  "gain": 0.3388,
+  "start": 0,
+  "end": 20.0
+ },
+ "warp_up": {
+  "gain": 1.134,
+  "start": 0.0,
+  "end": 1.03
+ },
+ "warp_down": {
+  "gain": 0.568,
+  "start": 0.0,
+  "end": 0.9
+ },
+ "pull": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 2.482
+ },
+ "amb_space": {
+  "gain": 0.2427,
+  "start": 0,
+  "end": 20.0
+ },
+ "rumble": {
+  "gain": 1.234,
+  "start": 0.0,
+  "end": 2.45
+ },
+ "heave": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.2
+ },
+ "rune": {
+  "gain": 1.216,
+  "start": 0.078,
+  "end": 1.33
+ },
+ "croak": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.482
+ },
+ "sizzle": {
+  "gain": 1.84,
+  "start": 0.0,
+  "end": 1.05
+ },
+ "ball_bounce_1": {
+  "gain": 2.125,
+  "start": 0.068,
+  "end": 0.18
+ },
+ "ball_bounce_2": {
+  "gain": 1.93,
+  "start": 0.0,
+  "end": 0.15
+ },
+ "ball_kick_1": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.2
+ },
+ "ball_kick_2": {
+  "gain": 1.834,
+  "start": 0.058,
+  "end": 0.27
+ },
+ "bomb_bang": {
+  "gain": 0.803,
+  "start": 0.0,
+  "end": 1.03
+ },
+ "bomb_pass": {
+  "gain": 0.932,
+  "start": 0.008,
+  "end": 0.3
+ },
+ "bomb_tick": {
+  "gain": 1.4040000438690186,
+  "start": 0.0,
+  "end": 0.11
+ },
+ "bomb_tie": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.962
+ },
+ "bumper": {
+  "gain": 1.9800000190734863,
+  "start": 0.0,
+  "end": 0.25
+ },
+ "crown_drop": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.85
+ },
+ "crown_get": {
+  "gain": 2.177999973297119,
+  "start": 0.008,
+  "end": 0.51
+ },
+ "crown_loose": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.392
+ },
+ "goal": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 3.38
+ },
+ "replay": {
+  "gain": 1.68,
+  "start": 0.0,
+  "end": 1.18
+ },
+ "say_bomb_bang": {
+  "gain": 1.4450000524520874,
+  "start": 0.058,
+  "end": 0.53
+ },
+ "say_bomb_tie": {
+  "gain": 1.562000036239624,
+  "start": 0.018,
+  "end": 1.77
+ },
+ "say_boss_down": {
+  "gain": 1.45,
+  "start": 0.008,
+  "end": 1.94
+ },
+ "say_boss_enter": {
+  "gain": 1.146,
+  "start": 0.048,
+  "end": 1.26
+ },
+ "say_crown_five": {
+  "gain": 1.441,
+  "start": 0.018,
+  "end": 1.54
+ },
+ "say_crown_yours": {
+  "gain": 1.225,
+  "start": 0.068,
+  "end": 0.85
+ },
+ "say_goal": {
+  "gain": 1.071,
+  "start": 0.16,
+  "end": 1.6
+ },
+ "say_map_emberforge": {
+  "gain": 1.214,
+  "start": 0.008,
+  "end": 0.76
+ },
+ "say_map_galesail_peaks": {
+  "gain": 1.306,
+  "start": 0.068,
+  "end": 1.05
+ },
+ "say_map_grand_tour": {
+  "gain": 1.551,
+  "start": 0.088,
+  "end": 0.88
+ },
+ "say_map_grumblegears_toybox": {
+  "gain": 1.247,
+  "start": 0.008,
+  "end": 1.41
+ },
+ "say_map_paw_ball_park": {
+  "gain": 1.549,
+  "start": 0.058,
+  "end": 1.03
+ },
+ "say_map_rumblestone_rise": {
+  "gain": 1.322,
+  "start": 0.028,
+  "end": 1.2
+ },
+ "say_map_starfall_observatory": {
+  "gain": 1.19,
+  "start": 0.028,
+  "end": 1.32
+ },
+ "say_map_surprise_me": {
+  "gain": 1.776,
+  "start": 0.008,
+  "end": 1.2
+ },
+ "say_map_tidewhirl_temple": {
+  "gain": 1.765,
+  "start": 0.058,
+  "end": 1.08
+ },
+ "say_mode_ball": {
+  "gain": 1.319,
+  "start": 0.09,
+  "end": 1.12
+ },
+ "say_mode_boss": {
+  "gain": 1.508,
+  "start": 0.018,
+  "end": 0.78
+ },
+ "say_mode_crown": {
+  "gain": 1.053,
+  "start": 0.058,
+  "end": 0.76
+ },
+ "say_mode_stand": {
+  "gain": 1.562,
+  "start": 0.018,
+  "end": 1.07
+ },
+ "say_mode_tick": {
+  "gain": 1.097,
+  "start": 0.068,
+  "end": 0.97
+ },
+ "say_replay": {
+  "gain": 1.261,
+  "start": 0.038,
+  "end": 1.02
+ },
+ "say_toys": {
+  "gain": 1.19,
+  "start": 0.058,
+  "end": 0.97
+ },
+ "whistle": {
+  "gain": 1.004,
+  "start": 0.0,
+  "end": 0.67
+ },
+ "say_sticker": {
+  "gain": 1.469,
+  "start": 0.018,
+  "end": 1.24
+ },
+ "ui_sticker": {
+  "gain": 1.392,
+  "start": 0.0,
+  "end": 0.68
+ },
+ "ui_sticker_slap_1": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.09
+ },
+ "ui_sticker_slap_2": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.152
+ },
+ "toy_drop_1": {
+  "gain": 2.315,
+  "start": 0.328,
+  "end": 2.29
+ },
+ "toy_drop_2": {
+  "gain": 2.492,
+  "start": 0.228,
+  "end": 2.25
+ },
+ "toy_land_1": {
+  "gain": 2.251,
+  "start": 0.0,
+  "end": 0.4
+ },
+ "toy_land_2": {
+  "gain": 0.931,
+  "start": 0.068,
+  "end": 0.75
+ },
+ "toy_break_1": {
+  "gain": 1.438,
+  "start": 0.0,
+  "end": 1.05
+ },
+ "toy_break_2": {
+  "gain": 1.385,
+  "start": 0.058,
+  "end": 1.05
+ },
+ "toy_glove_hit_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.68
+ },
+ "toy_glove_hit_2": {
+  "gain": 2.053,
+  "start": 0.018,
+  "end": 0.69
+ },
+ "toy_glove_wall": {
+  "gain": 1.767,
+  "start": 0.0,
+  "end": 0.17
+ },
+ "toy_mallet_hit_1": {
+  "gain": 2.013,
+  "start": 0.158,
+  "end": 0.51
+ },
+ "toy_mallet_hit_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.262
+ },
+ "toy_mallet_slam_1": {
+  "gain": 2.366,
+  "start": 0.0,
+  "end": 0.19
+ },
+ "toy_mallet_slam_2": {
+  "gain": 1.788,
+  "start": 0.0,
+  "end": 0.16
+ },
+ "toy_pie_splat_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.172
+ },
+ "toy_pie_splat_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.212
+ },
+ "toy_chicken_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.44
+ },
+ "toy_chicken_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.44
+ },
+ "toy_chicken_3": {
+  "gain": 2.097,
+  "start": 0.098,
+  "end": 0.41
+ },
+ "toy_chicken_4": {
+  "gain": 1.376,
+  "start": 0.0,
+  "end": 0.37
+ },
+ "toy_chicken_big_1": {
+  "gain": 1.165,
+  "start": 0.0,
+  "end": 0.89
+ },
+ "toy_chicken_big_2": {
+  "gain": 1.426,
+  "start": 0.0,
+  "end": 1.03
+ },
+ "toy_chicken_wheeze_1": {
+  "gain": 1.488,
+  "start": 0.0,
+  "end": 1.37
+ },
+ "toy_chicken_wheeze_2": {
+  "gain": 1.153,
+  "start": 0.0,
+  "end": 1.39
+ },
+ "toy_chicken_wind": {
+  "gain": 1.697,
+  "start": 0.0,
+  "end": 0.48
+ },
+ "toy_cushion_1": {
+  "gain": 2.001,
+  "start": 0.138,
+  "end": 0.77
+ },
+ "toy_cushion_2": {
+  "gain": 2.468,
+  "start": 0.0,
+  "end": 0.77
+ },
+ "toy_cushion_3": {
+  "gain": 2.017,
+  "start": 0.218,
+  "end": 0.83
+ },
+ "toy_cushion_down_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.102
+ },
+ "toy_cushion_down_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.132
+ },
+ "toy_cushion_leak_1": {
+  "gain": 2.295,
+  "start": 0.248,
+  "end": 0.94
+ },
+ "toy_cushion_leak_2": {
+  "gain": 2.345,
+  "start": 0.288,
+  "end": 0.7
+ },
+ "toy_spring_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.242
+ },
+ "toy_spring_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.172
+ },
+ "toy_spring_wind_1": {
+  "gain": 1.284,
+  "start": 0.0,
+  "end": 1.02
+ },
+ "toy_spring_wind_2": {
+  "gain": 1.192,
+  "start": 0.0,
+  "end": 1.13
+ },
+ "toy_umbrella_open_1": {
+  "gain": 1.358,
+  "start": 0.46,
+  "end": 0.85
+ },
+ "toy_umbrella_open_2": {
+  "gain": 1.817,
+  "start": 0.62,
+  "end": 1.02
+ },
+ "toy_umbrella_shut_1": {
+  "gain": 1.473,
+  "start": 0.42,
+  "end": 0.85
+ },
+ "toy_umbrella_shut_2": {
+  "gain": 1.255,
+  "start": 0.5,
+  "end": 0.98
+ },
+ "toy_umbrella_block": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.12
+ },
+ "toy_bubble_1": {
+  "gain": 1.127,
+  "start": 0.078,
+  "end": 0.44
+ },
+ "toy_bubble_2": {
+  "gain": 1.051,
+  "start": 0.018,
+  "end": 0.43
+ },
+ "toy_bubble_breath_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.8
+ },
+ "toy_bubble_breath_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.8
+ },
+ "toy_bubble_catch_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.422
+ },
+ "toy_bubble_catch_2": {
+  "gain": 2.371,
+  "start": 0.308,
+  "end": 0.69
+ },
+ "toy_bubble_pop": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.102
+ },
+ "toy_bubble_bat_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.14
+ },
+ "toy_bubble_bat_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.152
+ },
+ "ball_smash_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.102
+ },
+ "ball_smash_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.112
+ },
+ "ball_save_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.112
+ },
+ "ball_save_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.122
+ },
+ "ball_nudge_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.13
+ },
+ "ball_nudge_2": {
+  "gain": 0.79,
+  "start": 0.008,
+  "end": 0.13
+ },
+ "crowd_goal_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 3.192
+ },
+ "crowd_goal_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 2.79
+ },
+ "crowd_laugh": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 1.912
+ },
+ "crowd_catch_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 1.202
+ },
+ "crowd_catch_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 1.222
+ },
+ "gate_slide": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.6
+ },
+ "gate_warn_1": {
+  "gain": 1.526,
+  "start": 0.148,
+  "end": 1.02
+ },
+ "gate_warn_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 1.212
+ },
+ "golden_1": {
+  "gain": 1.623,
+  "start": 0.0,
+  "end": 0.81
+ },
+ "golden_2": {
+  "gain": 2.295,
+  "start": 0.0,
+  "end": 0.86
+ },
+ "whistle_end": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 1.32
+ },
+ "boss_spin_1": {
+  "gain": 1.437,
+  "start": 0.158,
+  "end": 1.16
+ },
+ "boss_spin_2": {
+  "gain": 1.473,
+  "start": 0.0,
+  "end": 1.32
+ },
+ "boss_charge_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.7
+ },
+ "boss_charge_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.86
+ },
+ "boss_teeter_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.602
+ },
+ "boss_teeter_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.652
+ },
+ "boss_crash_1": {
+  "gain": 2.079,
+  "start": 0.158,
+  "end": 1.23
+ },
+ "boss_crash_2": {
+  "gain": 2.149,
+  "start": 0.038,
+  "end": 1.26
+ },
+ "boss_nose_1": {
+  "gain": 1.738,
+  "start": 0.0,
+  "end": 0.67
+ },
+ "boss_nose_2": {
+  "gain": 1.355,
+  "start": 0.0,
+  "end": 0.85
+ },
+ "boss_whizz": {
+  "gain": 1.337,
+  "start": 0.148,
+  "end": 0.78
+ },
+ "boss_lid_1": {
+  "gain": 1.416,
+  "start": 0.228,
+  "end": 0.54
+ },
+ "boss_lid_2": {
+  "gain": 1.129,
+  "start": 0.188,
+  "end": 0.47
+ },
+ "boss_knock_1": {
+  "gain": 1.34,
+  "start": 0.0,
+  "end": 0.23
+ },
+ "boss_knock_2": {
+  "gain": 2.121,
+  "start": 0.0,
+  "end": 0.27
+ },
+ "boss_dizzy_1": {
+  "gain": 1.587,
+  "start": 0.088,
+  "end": 2.18
+ },
+ "boss_dizzy_2": {
+  "gain": 1.091,
+  "start": 0.098,
+  "end": 2.21
+ },
+ "boss_shake_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.302
+ },
+ "boss_shake_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.192
+ },
+ "boss_land_1": {
+  "gain": 1.885,
+  "start": 0.448,
+  "end": 0.76
+ },
+ "boss_land_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.222
+ },
+ "boss_crank_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.602
+ },
+ "boss_crank_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.792
+ },
+ "boss_boing_1": {
+  "gain": 2.083,
+  "start": 0.0,
+  "end": 0.63
+ },
+ "boss_boing_2": {
+  "gain": 1.506,
+  "start": 0.0,
+  "end": 0.55
+ },
+ "boss_bite_1": {
+  "gain": 1.732,
+  "start": 0.158,
+  "end": 0.35
+ },
+ "boss_bite_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.25
+ },
+ "boss_tug_1": {
+  "gain": 1.053,
+  "start": 0.228,
+  "end": 0.51
+ },
+ "boss_tug_2": {
+  "gain": 0.612,
+  "start": 0.398,
+  "end": 0.56
+ },
+ "boss_tug_3": {
+  "gain": 0.818,
+  "start": 0.308,
+  "end": 0.49
+ },
+ "boss_pop": {
+  "gain": 1.899,
+  "start": 0.158,
+  "end": 0.73
+ },
+ "boss_whistle_1": {
+  "gain": 1.057,
+  "start": 0.0,
+  "end": 0.68
+ },
+ "boss_whistle_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.832
+ },
+ "boss_mouse_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.742
+ },
+ "boss_mouse_2": {
+  "gain": 0.955,
+  "start": 0.0,
+  "end": 0.68
+ },
+ "boss_mouse_3": {
+  "gain": 1.125,
+  "start": 0.0,
+  "end": 0.64
+ },
+ "boss_phase_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.54
+ },
+ "boss_phase_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.58
+ },
+ "boss_steam_1": {
+  "gain": 1.026,
+  "start": 0.0,
+  "end": 1.39
+ },
+ "boss_steam_2": {
+  "gain": 2.06,
+  "start": 0.308,
+  "end": 1.56
+ },
+ "boss_tell_1": {
+  "gain": 1.828,
+  "start": 0.048,
+  "end": 0.69
+ },
+ "boss_tell_2": {
+  "gain": 1.566,
+  "start": 0.028,
+  "end": 0.72
+ },
+ "boss_tell_3": {
+  "gain": 1.406,
+  "start": 0.028,
+  "end": 0.67
+ },
+ "boss_slam_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.242
+ },
+ "boss_slam_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.232
+ },
+ "boss_slam_3": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.25
+ },
+ "boss_slump_1": {
+  "gain": 1.355,
+  "start": 0.008,
+  "end": 1.52
+ },
+ "boss_slump_2": {
+  "gain": 1.458,
+  "start": 0.118,
+  "end": 1.47
+ },
+ "boss_beep_1": {
+  "gain": 1.176,
+  "start": 0.0,
+  "end": 0.65
+ },
+ "boss_beep_2": {
+  "gain": 1.777,
+  "start": 0.298,
+  "end": 0.53
+ },
+ "boss_sweep_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.512
+ },
+ "boss_sweep_2": {
+  "gain": 2.373,
+  "start": 0.088,
+  "end": 0.95
+ },
+ "boss_pant_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.85
+ },
+ "boss_pant_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 1.262
+ },
+ "boss_clink_1": {
+  "gain": 1.331,
+  "start": 0.0,
+  "end": 0.15
+ },
+ "boss_clink_2": {
+  "gain": 0.878,
+  "start": 0.0,
+  "end": 0.14
+ },
+ "boss_clink_3": {
+  "gain": 2.048,
+  "start": 0.0,
+  "end": 0.18
+ },
+ "boss_hurt_1": {
+  "gain": 1.921,
+  "start": 0.0,
+  "end": 0.25
+ },
+ "boss_hurt_2": {
+  "gain": 2.081,
+  "start": 0.0,
+  "end": 0.26
+ },
+ "boss_hurt_3": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.27
+ },
+ "boss_button": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.142
+ },
+ "boss_heart": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.392
+ },
+ "boss_mouse_bonk": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.28
+ },
+ "boss_mouse_pop_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.152
+ },
+ "boss_mouse_pop_2": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.142
+ },
+ "boss_mouse_bite_1": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 0.562
+ },
+ "boss_mouse_bite_2": {
+  "gain": 1.441,
+  "start": 0.0,
+  "end": 0.54
+ },
+ "boss_toy_1": {
+  "gain": 1.406,
+  "start": 0.268,
+  "end": 0.54
+ },
+ "boss_toy_2": {
+  "gain": 1.426,
+  "start": 0.288,
+  "end": 0.67
+ },
+ "boss_team_1": {
+  "gain": 1.366,
+  "start": 0.058,
+  "end": 0.82
+ },
+ "boss_team_2": {
+  "gain": 1.729,
+  "start": 0.0,
+  "end": 0.87
+ },
+ "boss_down_1": {
+  "gain": 1.257,
+  "start": 0.038,
+  "end": 1.89
+ },
+ "boss_down_2": {
+  "gain": 1.268,
+  "start": 0.0,
+  "end": 1.71
+ },
+ "boss_enter_1": {
+  "gain": 1.026,
+  "start": 0.0,
+  "end": 1.15
+ },
+ "boss_enter_2": {
+  "gain": 1.043,
+  "start": 0.008,
+  "end": 1.03
+ },
+ "burst_1": {
+  "gain": 1.273,
+  "start": 0.0,
+  "end": 1.43
+ },
+ "burst_2": {
+  "gain": 1.1,
+  "start": 0.0,
+  "end": 1.68
+ },
+ "puff_1": {
+  "gain": 1.135,
+  "start": 0.0,
+  "end": 0.51
+ },
+ "puff_2": {
+  "gain": 1.1,
+  "start": 0.0,
+  "end": 0.57
+ },
+ "boss_v_hello": {
+  "gain": 1.013,
+  "start": 0.168,
+  "end": 2.99
+ },
+ "boss_v_laugh": {
+  "gain": 1.293,
+  "start": 0.26,
+  "end": 2.9
+ },
+ "boss_v_slow": {
+  "gain": 1.467,
+  "start": 0.088,
+  "end": 1.26
+ },
+ "boss_v_oi": {
+  "gain": 1.177,
+  "start": 0.078,
+  "end": 3.05
+ },
+ "boss_v_button": {
+  "gain": 1.178,
+  "start": 0.358,
+  "end": 1.69
+ },
+ "boss_v_stuck": {
+  "gain": 1.226,
+  "start": 0.84,
+  "end": 3.86
+ },
+ "boss_v_mice": {
+  "gain": 1.329,
+  "start": 0.228,
+  "end": 2.13
+ },
+ "boss_v_mad": {
+  "gain": 1.011,
+  "start": 0.178,
+  "end": 2.22
+ },
+ "boss_v_spring": {
+  "gain": 1.339,
+  "start": 0.088,
+  "end": 3.06
+ },
+ "boss_v_dizzy": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 2.752
+ },
+ "boss_v_low": {
+  "gain": 1.0,
+  "start": 0.0,
+  "end": 3.7
+ },
+ "boss_v_awake": {
+  "gain": 0.88,
+  "start": 0.228,
+  "end": 3.31
+ },
+ "boss_v_nose": {
+  "gain": 1.176,
+  "start": 0.24,
+  "end": 2.86
+ },
+ "boss_v_again": {
+  "gain": 1.383,
+  "start": 1.84,
+  "end": 5.0
+ },
+ "boss_v_won": {
+  "gain": 1.01,
+  "start": 0.118,
+  "end": 2.79
+ },
+ "say_golden": {
+  "gain": 1.404,
+  "start": 0.0,
+  "end": 1.61
+ },
+ "say_ball_save": {
+  "gain": 1.292,
+  "start": 0.068,
+  "end": 0.82
+ },
+ "say_mode_party": {
+  "gain": 1.426,
+  "start": 0.058,
+  "end": 0.81
+ },
+ "say_party_final": {
+  "gain": 1.583,
+  "start": 0.0,
+  "end": 2.28
+ },
+ "say_party_next": {
+  "gain": 1.528,
+  "start": 0.028,
+  "end": 1.4
+ },
+ "say_party_next2": {
+  "gain": 1.6740000247955322,
+  "start": 0.038,
+  "end": 1.44
+ },
+ "say_party_over": {
+  "gain": 1.583,
+  "start": 0.078,
+  "end": 2.12
+ },
+ "say_party_start": {
+  "gain": 1.407,
+  "start": 0.058,
+  "end": 2.36
+ },
+ "say_too_soon": {
+  "gain": 1.7419999837875366,
+  "start": 0.068,
+  "end": 1.33
+ },
+ "say_too_soon2": {
+  "gain": 1.715,
+  "start": 0.068,
+  "end": 1.6
+ },
+ "say_title_christmas": {
+  "gain": 1.205,
+  "start": 0.108,
+  "end": 5.34
+ },
+ "say_goal2": {
+  "gain": 1.146,
+  "start": 0.15,
+  "end": 1.54
+ },
+ "say_goal3": {
+  "gain": 1.268,
+  "start": 0.18,
+  "end": 1.56
+ },
+ "say_ko4": {
+  "gain": 1.408,
+  "start": 0.0,
+  "end": 1.02
+ },
+ "say_ko5": {
+  "gain": 1.359,
+  "start": 0.0,
+  "end": 0.98
+ },
+ "say_ko6": {
+  "gain": 1.585,
+  "start": 0.0,
+  "end": 1.05
+ },
+ "say_ko7": {
+  "gain": 1.706,
+  "start": 0.0,
+  "end": 1.76
+ },
+ "say_ringout4": {
+  "gain": 1.346,
+  "start": 0.0,
+  "end": 0.76
+ },
+ "say_ringout5": {
+  "gain": 1.446,
+  "start": 0.0,
+  "end": 0.93
+ },
+ "say_ringout7": {
+  "gain": 1.491,
+  "start": 0.0,
+  "end": 0.98
+ },
+ "say_throw3": {
+  "gain": 1.161,
+  "start": 0.0,
+  "end": 0.69
+ },
+ "say_throw4": {
+  "gain": 1.129,
+  "start": 0.0,
+  "end": 1.34
+ },
+ "say_winner4": {
+  "gain": 1.448,
+  "start": 0.0,
+  "end": 1.43
+ },
+ "say_winner5": {
+  "gain": 1.161,
+  "start": 0.0,
+  "end": 1.29
+ },
+ "say_parry2": {
+  "gain": 1.396,
+  "start": 0.0,
+  "end": 1.12
+ },
+ "say_parry3": {
+  "gain": 1.459,
+  "start": 0.0,
+  "end": 0.9
+ },
+ "say_double3": {
+  "gain": 1.393,
+  "start": 0.0,
+  "end": 1.87
+ },
+ "say_ringout6": {
+  "gain": 1.5,
+  "start": 0.0,
+  "end": 1.3
+ },
+ "music_ball": {
+  "gain": 0.784,
+  "opening": 0.0,
+  "start": 14.768,
+  "end": 82.126
+ },
+ "music_boss": {
+  "gain": 0.858,
+  "opening": 0.0,
+  "start": 8.573,
+  "end": 78.057
+ },
+ "music_earth": {
+  "gain": 0.76,
+  "opening": 0.0,
+  "start": 2.034,
+  "end": 84.285
+ },
+ "music_fire": {
+  "gain": 0.853,
+  "opening": 0.0,
+  "start": 5.218,
+  "end": 82.642
+ },
+ "music_gravity": {
+  "gain": 1.033,
+  "opening": 0.0,
+  "start": 2.069,
+  "end": 60.904
+ },
+ "music_water": {
+  "gain": 0.761,
+  "opening": 0.0,
+  "start": 5.902,
+  "end": 85.501
+ },
+ "music_wind": {
+  "gain": 0.796,
+  "opening": 0.0,
+  "start": 7.274,
+  "end": 66.364
+ },
+ "cloud_bomb_down_1": {
+  "gain": 1.673,
+  "start": 0.438,
+  "end": 1.12
+ },
+ "cloud_bomb_down_2": {
+  "gain": 2.298,
+  "start": 0.438,
+  "end": 1.35
+ },
+ "cloud_fish_down_1": {
+  "gain": 1.3380000591278076,
+  "start": 0.288,
+  "end": 1.48
+ },
+ "cloud_fish_down_2": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.58
+ },
+ "cloud_peel_down": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.512
+ },
+ "cloud_return_1": {
+  "gain": 1.3509999513626099,
+  "start": 0.158,
+  "end": 0.65
+ },
+ "cloud_return_2": {
+  "gain": 1.3270000219345093,
+  "start": 0.078,
+  "end": 0.25
+ },
+ "cloud_slap_1": {
+  "gain": 1.3839999437332153,
+  "start": 0.278,
+  "end": 0.5
+ },
+ "cloud_slap_2": {
+  "gain": 2.0409998893737793,
+  "start": 0.328,
+  "end": 0.45
+ },
+ "cloud_slap_3": {
+  "gain": 1.2879999876022339,
+  "start": 0.478,
+  "end": 0.6
+ },
+ "cloud_slip_1": {
+  "gain": 1.92,
+  "start": 0.72,
+  "end": 1.54
+ },
+ "cloud_slip_2": {
+  "gain": 1.482,
+  "start": 0.5,
+  "end": 1.31
+ },
+ "cloud_splat_1": {
+  "gain": 1.274,
+  "start": 0.228,
+  "end": 1.18
+ },
+ "cloud_splat_2": {
+  "gain": 2.288,
+  "start": 0.268,
+  "end": 1.1
+ },
+ "cloud_throw_1": {
+  "gain": 1.4869999885559082,
+  "start": 0.048,
+  "end": 0.26
+ },
+ "cloud_throw_2": {
+  "gain": 0.997,
+  "start": 0.0,
+  "end": 0.27
+ },
+ "cloud_throw_3": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.22
+ },
+ "cloud_up_1": {
+  "gain": 1.118,
+  "start": 0.0,
+  "end": 1.2
+ },
+ "cloud_up_2": {
+  "gain": 0.95,
+  "start": 0.0,
+  "end": 1.22
+ },
+ "cloud_up_3": {
+  "gain": 1.484,
+  "start": 0.0,
+  "end": 1.35
+ },
+ "say_cloud_return": {
+  "gain": 1.525,
+  "start": 0.098,
+  "end": 1.74
+ },
+ "say_cloud_return2": {
+  "gain": 1.587,
+  "start": 0.088,
+  "end": 1.77
+ },
+ "say_cloud_slap": {
+  "gain": 1.525,
+  "start": 0.158,
+  "end": 2.26
+ },
+ "say_cloud_slap2": {
+  "gain": 1.485,
+  "start": 0.158,
+  "end": 2.28
+ },
+ "say_cloud_slip": {
+  "gain": 1.038,
+  "start": 0.178,
+  "end": 1.6
+ },
+ "say_cloud_slip2": {
+  "gain": 1.219,
+  "start": 0.058,
+  "end": 1.53
+ },
+ "say_cloud_up": {
+  "gain": 1.143,
+  "start": 0.098,
+  "end": 3.53
+ },
+ "say_cloud_up2": {
+  "gain": 1.097,
+  "start": 0.058,
+  "end": 3.5
+ },
+ "say_toy_freeze_catch": {
+  "gain": 1.356,
+  "start": 0.098,
+  "end": 1.67
+ },
+ "say_toy_freeze_catch2": {
+  "gain": 1.166,
+  "start": 0.068,
+  "end": 1.53
+ },
+ "say_toy_magnet_snatch": {
+  "gain": 1.486,
+  "start": 0.088,
+  "end": 1.37
+ },
+ "say_toy_magnet_snatch2": {
+  "gain": 1.166,
+  "start": 0.018,
+  "end": 1.36
+ },
+ "say_toy_rocket_fly": {
+  "gain": 1.342,
+  "start": 0.078,
+  "end": 1.59
+ },
+ "say_toy_rocket_fly2": {
+  "gain": 1.361,
+  "start": 0.078,
+  "end": 1.51
+ },
+ "say_toy_strike": {
+  "gain": 1.204,
+  "start": 0.098,
+  "end": 0.91
+ },
+ "say_toy_strike2": {
+  "gain": 1.351,
+  "start": 0.108,
+  "end": 1.07
+ },
+ "toy_bowl_drop_1": {
+  "gain": 1.465999960899353,
+  "start": 0.058,
+  "end": 0.62
+ },
+ "toy_bowl_drop_2": {
+  "gain": 1.295,
+  "start": 0.0,
+  "end": 0.7
+ },
+ "toy_bowl_hit_1": {
+  "gain": 1.269,
+  "start": 0.058,
+  "end": 1.02
+ },
+ "toy_bowl_hit_2": {
+  "gain": 1.3980000019073486,
+  "start": 0.0,
+  "end": 1.03
+ },
+ "toy_bowl_roll_1": {
+  "gain": 2.863,
+  "start": 0.0,
+  "end": 2.41
+ },
+ "toy_bowl_roll_2": {
+  "gain": 1.3519999980926514,
+  "start": 0.0,
+  "end": 2.48
+ },
+ "toy_freeze_catch_1": {
+  "gain": 7.5,
+  "start": 0.028,
+  "end": 0.77
+ },
+ "toy_freeze_catch_2": {
+  "gain": 8.5,
+  "start": 0.198,
+  "end": 1.01
+ },
+ "toy_freeze_zap_1": {
+  "gain": 3.646,
+  "start": 0.0,
+  "end": 0.62
+ },
+ "toy_freeze_zap_2": {
+  "gain": 2.455,
+  "start": 0.0,
+  "end": 0.65
+ },
+ "toy_ice_break_1": {
+  "gain": 1.5069999694824219,
+  "start": 0.0,
+  "end": 0.82
+ },
+ "toy_ice_break_2": {
+  "gain": 1.4019999504089355,
+  "start": 0.078,
+  "end": 0.89
+ },
+ "toy_ice_hit_1": {
+  "gain": 1.2569999694824219,
+  "start": 0.078,
+  "end": 0.75
+ },
+ "toy_ice_hit_2": {
+  "gain": 1.871999979019165,
+  "start": 0.228,
+  "end": 0.92
+ },
+ "toy_magnet_push_1": {
+  "gain": 1.444000005722046,
+  "start": 0.0,
+  "end": 0.59
+ },
+ "toy_magnet_push_2": {
+  "gain": 1.239,
+  "start": 0.0,
+  "end": 0.78
+ },
+ "toy_rocket_bang_1": {
+  "gain": 1.445,
+  "start": 0.058,
+  "end": 1.43
+ },
+ "toy_rocket_bang_2": {
+  "gain": 1.3990000486373901,
+  "start": 0.0,
+  "end": 1.25
+ },
+ "toy_rocket_fly_1": {
+  "gain": 1.022,
+  "start": 0.348,
+  "end": 1.94
+ },
+ "toy_rocket_fly_2": {
+  "gain": 0.972,
+  "start": 0.078,
+  "end": 2.22
+ },
+ "toy_rocket_out_1": {
+  "gain": 2.626,
+  "start": 0.0,
+  "end": 1.34
+ },
+ "toy_rocket_out_2": {
+  "gain": 2.773,
+  "start": 0.108,
+  "end": 1.24
+ },
+ "toy_skate_bump_1": {
+  "gain": 1.389,
+  "start": 0.128,
+  "end": 0.51
+ },
+ "toy_skate_bump_2": {
+  "gain": 1.9359999895095825,
+  "start": 0.168,
+  "end": 0.4
+ },
+ "toy_skate_on_1": {
+  "gain": 1.6679999828338623,
+  "start": 0.138,
+  "end": 1.0
+ },
+ "toy_skate_on_2": {
+  "gain": 1.3040000200271606,
+  "start": 0.158,
+  "end": 0.64
+ },
+ "toy_skate_roll_1": {
+  "gain": 4.0,
+  "start": 0.038,
+  "end": 1.0
+ },
+ "toy_skate_roll_2": {
+  "gain": 4.0,
+  "start": 0.038,
+  "end": 1.0
+ },
+ "toy_strike": {
+  "gain": 1.3980000019073486,
+  "start": 0.0,
+  "end": 1.03
+ },
+ "toy_magnet_hum": {
+  "gain": 2.26200008392334,
+  "start": 0.708,
+  "end": 2.0
+ },
+ "toy_magnet_snatch": {
+  "gain": 2.4179999828338623,
+  "start": 0.158,
+  "end": 0.31
+ },
+ "music_castle": {
+  "gain": 0.902,
+  "opening": 0.0,
+  "start": 3.871,
+  "end": 74.458
+ },
+ "king_grab": {
+  "gain": 0.934,
+  "start": 0.0,
+  "end": 0.634
+ },
+ "king_carried_1": {
+  "gain": 0.664,
+  "start": 0.0,
+  "end": 0.707
+ },
+ "king_carried_2": {
+  "gain": 0.657,
+  "start": 0.0,
+  "end": 0.8
+ },
+ "king_carried_3": {
+  "gain": 0.667,
+  "start": 0.0,
+  "end": 0.445
+ },
+ "king_eat_1": {
+  "gain": 1.025,
+  "start": 0.0,
+  "end": 1.422
+ },
+ "king_eat_2": {
+  "gain": 1.091,
+  "start": 0.0,
+  "end": 1.209
+ },
+ "king_stolen_1": {
+  "gain": 0.952,
+  "start": 0.0,
+  "end": 0.898
+ },
+ "king_stolen_2": {
+  "gain": 0.959,
+  "start": 0.0,
+  "end": 0.835
+ },
+ "king_home": {
+  "gain": 0.963,
+  "start": 0.0,
+  "end": 1.509
+ },
+ "king_point_1": {
+  "gain": 1.063,
+  "start": 0.0,
+  "end": 2.165
+ },
+ "king_point_2": {
+  "gain": 1.074,
+  "start": 0.0,
+  "end": 2.051
+ },
+ "king_pout_1": {
+  "gain": 0.777,
+  "start": 0.0,
+  "end": 0.684
+ },
+ "king_pout_2": {
+  "gain": 0.788,
+  "start": 0.0,
+  "end": 0.684
+ },
+ "king_fly": {
+  "gain": 0.855,
+  "start": 0.0,
+  "end": 1.434
+ },
+ "catapult_on_1": {
+  "gain": 0.828,
+  "start": 0.0,
+  "end": 0.752
+ },
+ "catapult_on_2": {
+  "gain": 0.818,
+  "start": 0.0,
+  "end": 0.752
+ },
+ "catapult_fire_1": {
+  "gain": 1.058,
+  "start": 0.0,
+  "end": 0.902
+ },
+ "catapult_fire_2": {
+  "gain": 1.082,
+  "start": 0.0,
+  "end": 0.768
+ },
+ "catapult_land_1": {
+  "gain": 0.997,
+  "start": 0.0,
+  "end": 0.598
+ },
+ "catapult_land_2": {
+  "gain": 1.001,
+  "start": 0.0,
+  "end": 0.534
+ },
+ "catapult_ready": {
+  "gain": 0.61,
+  "start": 0.0,
+  "end": 0.089
+ },
+ "jelly_1": {
+  "gain": 0.944,
+  "start": 0.0,
+  "end": 0.539
+ },
+ "jelly_2": {
+  "gain": 0.945,
+  "start": 0.0,
+  "end": 0.628
+ },
+ "pumpkin_lit": {
+  "gain": 0.606,
+  "start": 0.0,
+  "end": 1.14
+ },
+ "pumpkin_bang_1": {
+  "gain": 1.121,
+  "start": 0.0,
+  "end": 0.8
+ },
+ "pumpkin_bang_2": {
+  "gain": 1.148,
+  "start": 0.0,
+  "end": 0.8
+ },
+ "cake_grow": {
+  "gain": 0.554,
+  "start": 0.0,
+  "end": 0.43
+ },
+ "amb_castle": {
+  "gain": 0.6094,
+  "start": 0.0,
+  "end": 54.45
+ },
+ "say_map_crumblecake_castles": {
+  "gain": 1.114,
+  "start": 0.071,
+  "end": 1.304
+ },
+ "say_mode_castle": {
+  "gain": 1.11,
+  "start": 0.016,
+  "end": 0.942
+ },
+ "say_king_stolen": {
+  "gain": 1.479,
+  "start": 0.026,
+  "end": 1.189
+ },
+ "say_king_stolen2": {
+  "gain": 1.296,
+  "start": 0.047,
+  "end": 1.674
+ },
+ "say_king_stolen3": {
+  "gain": 1.195,
+  "start": 0.039,
+  "end": 0.907
+ },
+ "say_king_home": {
+  "gain": 1.867,
+  "start": 0.0,
+  "end": 0.965
+ },
+ "say_king_home2": {
+  "gain": 1.347,
+  "start": 0.044,
+  "end": 1.022
+ },
+ "say_king_home3": {
+  "gain": 2.002,
+  "start": 0.388,
+  "end": 1.574
+ },
+ "say_king_point": {
+  "gain": 1.478,
+  "start": 0.003,
+  "end": 1.621
+ },
+ "say_king_point2": {
+  "gain": 1.518,
+  "start": 0.03,
+  "end": 1.168
+ },
+ "say_king_point3": {
+  "gain": 1.272,
+  "start": 0.078,
+  "end": 1.216
+ },
+ "say_king_full": {
+  "gain": 1.471,
+  "start": 0.031,
+  "end": 1.581
+ },
+ "say_king_full2": {
+  "gain": 1.601,
+  "start": 0.027,
+  "end": 1.753
+ },
+ "say_king_full3": {
+  "gain": 1.864,
+  "start": 0.075,
+  "end": 1.614
+ },
+ "say_castle_golden": {
+  "gain": 1.137,
+  "start": 0.019,
+  "end": 1.092
+ },
+ "say_castle_golden2": {
+  "gain": 1.311,
+  "start": 0.056,
+  "end": 2.098
+ },
+ "sky_fish": {
+  "gain": 0.937,
+  "start": 0.0,
+  "end": 1.736
+ },
+ "sky_duck": {
+  "gain": 0.89,
+  "start": 0.0,
+  "end": 2.444
+ },
+ "sky_pinata": {
+  "gain": 0.94,
+  "start": 0.0,
+  "end": 2.175
+ },
+ "sky_duck_land": {
+  "gain": 1.171,
+  "start": 0.0,
+  "end": 1.038
+ },
+ "sky_duck_squeak_1": {
+  "gain": 0.799,
+  "start": 0.0,
+  "end": 0.878
+ },
+ "sky_duck_squeak_2": {
+  "gain": 0.801,
+  "start": 0.0,
+  "end": 0.908
+ },
+ "sky_duck_squeak_3": {
+  "gain": 0.798,
+  "start": 0.0,
+  "end": 0.938
+ },
+ "sky_duck_away": {
+  "gain": 0.898,
+  "start": 0.0,
+  "end": 1.871
+ },
+ "sky_pinata_hit_1": {
+  "gain": 0.895,
+  "start": 0.0,
+  "end": 0.439
+ },
+ "sky_pinata_hit_2": {
+  "gain": 0.901,
+  "start": 0.0,
+  "end": 0.474
+ },
+ "sky_pinata_hit_3": {
+  "gain": 0.901,
+  "start": 0.0,
+  "end": 0.424
+ },
+ "sky_pinata_burst": {
+  "gain": 1.09,
+  "start": 0.0,
+  "end": 1.661
+ },
+ "sky_candy_1": {
+  "gain": 0.562,
+  "start": 0.0,
+  "end": 0.244
+ },
+ "sky_candy_2": {
+  "gain": 0.563,
+  "start": 0.0,
+  "end": 0.195
+ },
+ "sky_fish_down_1": {
+  "gain": 0.615,
+  "start": 0.0,
+  "end": 0.444
+ },
+ "sky_fish_down_2": {
+  "gain": 0.601,
+  "start": 0.0,
+  "end": 0.549
+ },
+ "sky_fish_down_3": {
+  "gain": 0.611,
+  "start": 0.0,
+  "end": 0.469
+ },
+ "say_sky_fish": {
+  "gain": 1.133,
+  "start": 0.138,
+  "end": 2.32
+ },
+ "say_sky_fish2": {
+  "gain": 1.079,
+  "start": 0.073,
+  "end": 2.804
+ },
+ "say_sky_duck": {
+  "gain": 1.298,
+  "start": 0.093,
+  "end": 2.549
+ },
+ "say_sky_duck2": {
+  "gain": 1.278,
+  "start": 0.038,
+  "end": 3.203
+ },
+ "say_sky_pinata": {
+  "gain": 1.312,
+  "start": 0.193,
+  "end": 2.365
+ },
+ "say_sky_pinata2": {
+  "gain": 1.279,
+  "start": 0.113,
+  "end": 2.1
+ },
+ "say_sky_duck_squash": {
+  "gain": 1.71,
+  "start": 0.053,
+  "end": 1.158
+ },
+ "say_sky_duck_squash2": {
+  "gain": 1.405,
+  "start": 0.153,
+  "end": 2.569
+ },
+ "say_sky_pinata_burst": {
+  "gain": 1.468,
+  "start": 0.038,
+  "end": 1.611
+ },
+ "say_sky_pinata_burst2": {
+  "gain": 1.187,
+  "start": 0.138,
+  "end": 1.741
+ },
+ "cloud_big_ready": {
+  "gain": 0.797,
+  "start": 0.0,
+  "end": 0.639
+ },
+ "cloud_party": {
+  "gain": 0.987,
+  "start": 0.0,
+  "end": 0.993
+ },
+ "cloud_rally_1": {
+  "gain": 0.929,
+  "start": 0.0,
+  "end": 0.195
+ },
+ "cloud_rally_2": {
+  "gain": 0.958,
+  "start": 0.0,
+  "end": 0.22
+ },
+ "cloud_rally_3": {
+  "gain": 0.941,
+  "start": 0.0,
+  "end": 0.244
+ },
+ "say_cloud_big_ready": {
+  "gain": 1.22,
+  "start": 0.0,
+  "end": 1.68
+ },
+ "say_cloud_big_ready2": {
+  "gain": 1.574,
+  "start": 0.083,
+  "end": 1.631
+ },
+ "say_cloud_rally": {
+  "gain": 1.256,
+  "start": 0.232,
+  "end": 1.592
+ },
+ "say_cloud_rally2": {
+  "gain": 1.353,
+  "start": 0.173,
+  "end": 1.292
+ },
+ "say_cloud_party": {
+  "gain": 1.205,
+  "start": 0.063,
+  "end": 1.202
+ },
+ "say_cloud_party2": {
+  "gain": 1.172,
+  "start": 0.088,
+  "end": 1.492
+ },
+ "castle_alarm": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 3.15
+ },
+ "choc_rush": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 2.68
+ },
+ "choc_wave": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 2.2
+ },
+ "wafer_crack_1": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.53
+ },
+ "wafer_crack_2": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.53
+ },
+ "wafer_break_1": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.44
+ },
+ "wafer_break_2": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.44
+ },
+ "wafer_rattle": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.735
+ },
+ "pin_wind": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.69
+ },
+ "pin_roll": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.9
+ },
+ "pin_thump": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.87
+ },
+ "cream_wind": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.52
+ },
+ "cream_fire": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.98
+ },
+ "cream_splat_1": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.58
+ },
+ "cream_splat_2": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.58
+ },
+ "king_pass": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.5
+ },
+ "king_catch": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.77
+ },
+ "king_pick": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.77
+ },
+ "king_hiccup": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.325
+ },
+ "king_burp": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.15
+ },
+ "music_bakery": {
+  "gain": 1.0,
+  "opening": 0.0,
+  "start": 5.65,
+  "end": 59.88333,
+  "bpm": 144
+ },
+ "music_express": {
+  "gain": 1.0,
+  "opening": 0.0,
+  "start": 0.44,
+  "end": 58.18211,
+  "bpm": 152
+ },
+ "music_bay": {
+  "gain": 1.0,
+  "opening": 0.0,
+  "start": 6.2,
+  "end": 89.85862,
+  "bpm": 116
+ },
+ "music_factory": {
+  "gain": 1.012,
+  "opening": 0.0,
+  "start": 7.07,
+  "end": 67.97,
+  "bpm": 128
+ },
+ "music_bobbin": {
+  "gain": 1.0,
+  "opening": 0.0,
+  "start": 4.25,
+  "end": 48.00714,
+  "bpm": 168
+ },
+ "music_starfall": {
+  "gain": 1.0,
+  "opening": 0.0,
+  "start": 0.71,
+  "end": 42.32429,
+  "bpm": 168
+ },
+ "music_last_stand": {
+  "gain": 1.0,
+  "opening": 0.0,
+  "start": 0.75,
+  "end": 50.93571,
+  "bpm": 168
+ },
+ "music_chart": {
+  "gain": 1.0,
+  "opening": 0.0,
+  "start": 3.79,
+  "end": 59.69,
+  "bpm": 96
+ },
+ "music_wish": {
+  "gain": 1.0,
+  "opening": 0.0,
+  "start": 1.11,
+  "end": 50.01,
+  "bpm": 120
+ },
+ "say_castle_burp": {
+  "gain": 1.5226,
+  "start": 0.0319,
+  "end": 1.2022
+ },
+ "say_castle_frenzy": {
+  "gain": 1.1765,
+  "start": 0.0,
+  "end": 1.4003
+ },
+ "say_castle_pastry": {
+  "gain": 1.6994,
+  "start": 0.0,
+  "end": 1.5556
+ },
+ "say_castle_race": {
+  "gain": 1.1983,
+  "start": 0.0069,
+  "end": 3.2105
+ },
+ "say_castle_teammate": {
+  "gain": 1.092,
+  "start": 0.0,
+  "end": 1.2667
+ },
+ "say_map_king_of_the_plushies": {
+  "gain": 1.3749,
+  "start": 0.0072,
+  "end": 1.1168
+ },
+ "say_map_midnight_express": {
+  "gain": 1.3283,
+  "start": 0.0,
+  "end": 1.854
+ },
+ "say_map_sharkbait_bay": {
+  "gain": 1.0941,
+  "start": 0.0,
+  "end": 1.0782
+ },
+ "say_map_the_great_bakery_heist": {
+  "gain": 1.246,
+  "start": 0.0,
+  "end": 1.4019
+ },
+ "say_map_the_toy_factory": {
+  "gain": 1.1051,
+  "start": 0.0,
+  "end": 1.0331
+ },
+ "say_trip_bakery": {
+  "gain": 1.6652,
+  "start": 0.0289,
+  "end": 0.9276
+ },
+ "say_trip_bakery2": {
+  "gain": 1.4825,
+  "start": 0.0,
+  "end": 1.0412
+ },
+ "say_trip_bay": {
+  "gain": 1.4196,
+  "start": 0.0,
+  "end": 0.84
+ },
+ "say_trip_bay2": {
+  "gain": 1.5144,
+  "start": 0.0,
+  "end": 0.6828
+ },
+ "say_trip_bells": {
+  "gain": 1.0004,
+  "start": 0.0,
+  "end": 0.5992
+ },
+ "say_trip_bells2": {
+  "gain": 1.082,
+  "start": 0.0,
+  "end": 0.9497
+ },
+ "say_trip_belts": {
+  "gain": 1.2408,
+  "start": 0.0,
+  "end": 0.9108
+ },
+ "say_trip_cannon": {
+  "gain": 1.2095,
+  "start": 0.0329,
+  "end": 1.1532
+ },
+ "say_trip_catch": {
+  "gain": 1.2901,
+  "start": 0.0,
+  "end": 1.6072
+ },
+ "say_trip_crane": {
+  "gain": 1.1617,
+  "start": 0.0304,
+  "end": 1.1167
+ },
+ "say_trip_engine": {
+  "gain": 1.4803,
+  "start": 0.0,
+  "end": 0.8187
+ },
+ "say_trip_engine2": {
+  "gain": 1.1451,
+  "start": 0.0,
+  "end": 1.4642
+ },
+ "say_trip_express": {
+  "gain": 1.6554,
+  "start": 0.0,
+  "end": 0.9157
+ },
+ "say_trip_express2": {
+  "gain": 1.4243,
+  "start": 0.0,
+  "end": 1.3694
+ },
+ "say_trip_factory": {
+  "gain": 1.3179,
+  "start": 0.0,
+  "end": 0.8486
+ },
+ "say_trip_factory2": {
+  "gain": 1.4264,
+  "start": 0.047,
+  "end": 0.7975
+ },
+ "say_trip_fin": {
+  "gain": 1.8463,
+  "start": 0.0,
+  "end": 0.5858
+ },
+ "say_trip_fin2": {
+  "gain": 1.5848,
+  "start": 0.0157,
+  "end": 1.1178
+ },
+ "say_trip_final": {
+  "gain": 1.3187,
+  "start": 0.0366,
+  "end": 1.1445
+ },
+ "say_trip_free": {
+  "gain": 1.29,
+  "start": 0.0,
+  "end": 0.8655
+ },
+ "say_trip_guard": {
+  "gain": 1.4924,
+  "start": 0.0,
+  "end": 1.3723
+ },
+ "say_trip_heart": {
+  "gain": 1.4445,
+  "start": 0.0,
+  "end": 1.1892
+ },
+ "say_trip_heart2": {
+  "gain": 1.2677,
+  "start": 0.0,
+  "end": 1.0231
+ },
+ "say_trip_last": {
+  "gain": 1.6821,
+  "start": 0.0,
+  "end": 1.0909
+ },
+ "say_trip_last_light": {
+  "gain": 1.5079,
+  "start": 0.0,
+  "end": 1.0565
+ },
+ "say_trip_low": {
+  "gain": 1.4025,
+  "start": 0.0,
+  "end": 1.3185
+ },
+ "say_trip_one": {
+  "gain": 1.2876,
+  "start": 0.0,
+  "end": 1.3372
+ },
+ "say_trip_pair": {
+  "gain": 1.2252,
+  "start": 0.0,
+  "end": 1.309
+ },
+ "say_trip_rescue": {
+  "gain": 1.0345,
+  "start": 0.0,
+  "end": 1.161
+ },
+ "say_trip_rescue2": {
+  "gain": 1.8515,
+  "start": 0.0,
+  "end": 0.9979
+ },
+ "say_trip_reset": {
+  "gain": 1.1973,
+  "start": 0.0446,
+  "end": 1.4221
+ },
+ "say_trip_return": {
+  "gain": 1.1673,
+  "start": 0.0,
+  "end": 1.0476
+ },
+ "say_trip_roof": {
+  "gain": 1.2057,
+  "start": 0.0,
+  "end": 1.5637
+ },
+ "say_trip_shark": {
+  "gain": 1.5157,
+  "start": 0.0,
+  "end": 1.0913
+ },
+ "say_trip_stars": {
+  "gain": 1.3717,
+  "start": 0.0,
+  "end": 1.3044
+ },
+ "say_trip_theft": {
+  "gain": 1.4075,
+  "start": 0.0,
+  "end": 1.4043
+ },
+ "say_trip_theft2": {
+  "gain": 1.6603,
+  "start": 0.0199,
+  "end": 1.0709
+ },
+ "say_trip_throne": {
+  "gain": 1.3994,
+  "start": 0.0,
+  "end": 1.1979
+ },
+ "say_trip_throne2": {
+  "gain": 1.3374,
+  "start": 0.0102,
+  "end": 1.5252
+ },
+ "say_trip_two": {
+  "gain": 1.3602,
+  "start": 0.0,
+  "end": 1.0565
+ },
+ "say_trip_wick": {
+  "gain": 1.028,
+  "start": 0.0181,
+  "end": 0.9913
+ },
+ "say_trip_wish": {
+  "gain": 1.2566,
+  "start": 0.0,
+  "end": 1.1035
+ },
+ "buddy_up": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.77068
+ },
+ "chapter_clear": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.34043
+ },
+ "chapter_lost": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.99195
+ },
+ "ui_prepare": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.53168
+ },
+ "ui_blow": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.66
+ },
+ "ui_surprise": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.90029
+ },
+ "ui_wick": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.44449
+ },
+ "ui_shutter": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.44404
+ },
+ "ui_paper": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.55145
+ },
+ "ui_stamp": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.44864
+ },
+ "amb_bistro": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 26.0
+ },
+ "bakery_go": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.79238
+ },
+ "service_bell": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.28306
+ },
+ "bake_theft": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.81388
+ },
+ "bakery_reset": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.12952
+ },
+ "cake_returned": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.77329
+ },
+ "cake_in": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.87762
+ },
+ "heart_biscuit": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.85916
+ },
+ "bake_incoming": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.93687
+ },
+ "bake_roll": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.08601
+ },
+ "amb_rails": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 23.79472
+ },
+ "express_go": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 2.10299
+ },
+ "air_brakes": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.61
+ },
+ "loose_car": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.66701
+ },
+ "car_detached": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 2.14014
+ },
+ "last_train": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.76732
+ },
+ "ticket_punched": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.75163
+ },
+ "return_ticket": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.6971
+ },
+ "guard_out": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.71789
+ },
+ "signal_ding": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.128
+ },
+ "signal_sweep": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.71998
+ },
+ "signal_parry": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.13
+ },
+ "engine_ready": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.82889
+ },
+ "engine_bell": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.53533
+ },
+ "amb_rigging": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 31.0
+ },
+ "bay_go": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.56095
+ },
+ "all_hands": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.33916
+ },
+ "hull_low": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.169
+ },
+ "shark_fin": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.60136
+ },
+ "light_fuse": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.01798
+ },
+ "shark_leap": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.70224
+ },
+ "chomp": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.91651
+ },
+ "shark_away": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.5398
+ },
+ "deck_hit": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.98356
+ },
+ "deck_gun": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.99937
+ },
+ "gun_smoke": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.50798
+ },
+ "powder_save": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.74905
+ },
+ "big_splash": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.6622
+ },
+ "pump_stroke": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.15399
+ },
+ "seal_done": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.80744
+ },
+ "bilge_bubble_1": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.49601
+ },
+ "bilge_bubble_2": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.67417
+ },
+ "hull_lost": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 2.21515
+ },
+ "pirate_out": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.50336
+ },
+ "amb_works": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 23.39998
+ },
+ "factory_go": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.58692
+ },
+ "stamp_warn": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.39737
+ },
+ "owl_echo": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.27698
+ },
+ "stamp_down_1": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.83444
+ },
+ "stamp_down_2": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.71374
+ },
+ "ram_rope": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.879
+ },
+ "boar_rush": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.80782
+ },
+ "rope_skip": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.19399
+ },
+ "rope_trip": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.43399
+ },
+ "stamp_hit": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.55299
+ },
+ "switch_hit": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.608
+ },
+ "motor_stop": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.359
+ },
+ "crate_star": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.81814
+ },
+ "claw_lock": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.49388
+ },
+ "claw_miss": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.55705
+ },
+ "claw_catch": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.8207
+ },
+ "claw_free": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.82138
+ },
+ "claw_drop": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.49798
+ },
+ "shaft_fall": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.21619
+ },
+ "amb_pendulum": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 26.61429
+ },
+ "king_greet": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.13277
+ },
+ "spring_ready": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.65399
+ },
+ "spring_twist": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.91299
+ },
+ "king_slam_1": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.72776
+ },
+ "king_slam_2": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.71984
+ },
+ "king_sweep": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.88549
+ },
+ "royal_block": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.389
+ },
+ "royal_skip": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.41762
+ },
+ "king_inhale": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.91111
+ },
+ "royal_roar_1": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.87256
+ },
+ "royal_roar_2": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.82444
+ },
+ "overbalance": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.99474
+ },
+ "royal_bow": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.99029
+ },
+ "king_rise": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.86299
+ },
+ "heart_opens": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.82395
+ },
+ "heart_strike_1": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.66968
+ },
+ "heart_strike_2": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.66968
+ },
+ "heart_together": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.76113
+ },
+ "heart_break": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.16345
+ },
+ "royal_fury": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.91921
+ },
+ "royal_tear": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.42132
+ },
+ "drawer_fall_1": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.4451
+ },
+ "drawer_fall_2": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.4451
+ },
+ "star_shower": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.88
+ },
+ "royal_wish": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.37701
+ },
+ "wish_caught": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.502
+ },
+ "wish_returned": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.752
+ },
+ "wish_fall": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.45748
+ },
+ "candle_out": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.7871
+ },
+ "candle_lit": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.99068
+ },
+ "king_unravels": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.39902
+ },
+ "royal_spin": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.27778
+ },
+ "bobbin_small": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.60025
+ },
+ "crown_drops": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.34964
+ }
+}

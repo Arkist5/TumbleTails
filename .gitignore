@@ -1,0 +1,27 @@
+# Local editor, recordings and exported games
+.godot/
+**/.godot/
+builds/
+shots/
+qa/
+__pycache__/
+*.pyc
+*.tmp
+*.log
+*.pck
+*.exe
+*.zip
+*.app/
+*.dmg
+*.avi
+*.mov
+.env
+.env.*
+*.p12
+*.pfx
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

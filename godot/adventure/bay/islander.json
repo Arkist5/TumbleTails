@@ -1,0 +1,97 @@
+{
+  "deck": [
+    [-15.25, 3.45, 1.0],
+    [-14.0, 4.69, 1.0],
+    [-11.0, 5.31, 1.0],
+    [-8.0, 5.69, 0.0],
+    [-4.0, 5.76, 0.0],
+    [4.0, 5.76, 0.0],
+    [8.0, 5.52, 0.0],
+    [10.7, 4.79, 0.85],
+    [12.4, 3.93, 0.85],
+    [13.8, 2.39, 0.85],
+    [14.55, 0.78, 0.85]
+  ],
+  "waterline": -3.25,
+  "keel": -5.9,
+  "masts": [
+    {
+      "at": [-4.9, 0.0, 0.0],
+      "radius": 0.52
+    },
+    {
+      "at": [5.4, 0.0, 0.0],
+      "radius": 0.46
+    }
+  ],
+  "helm": {
+    "at": [-12.55, 1.0, 0.0],
+    "half": [0.61, 1.22]
+  },
+  "cannons": [
+    [-3.65, 0.0, -4.5],
+    [3.65, 0.0, -4.5],
+    [-3.65, 0.0, 4.5],
+    [3.65, 0.0, 4.5]
+  ],
+  "opening": 2.15,
+  "repairs": [
+    [-6.95, 0.0, -4.878375],
+    [0.0, 0.0, -4.93],
+    [6.95, 0.0, -4.753],
+    [-6.95, 0.0, 4.878375],
+    [0.0, 0.0, 4.93],
+    [6.95, 0.0, 4.753]
+  ],
+  "pivots": {
+    "wheel": [-12.764, 2.238, 0.0],
+    "rudder": [-15.095, -2.38, 0.0],
+    "lantern_aft_port": [-15.499, 3.233, -3.489],
+    "lantern_aft_starboard": [-15.499, 3.233, 3.489],
+    "lantern_fore_port": [12.609, 2.657, -4.277],
+    "lantern_fore_starboard": [12.609, 2.657, 4.277]
+  },
+  "groups": {
+    "fixed": [
+      "hull",
+      "deck",
+      "rudder"
+    ],
+    "rails": [
+      "port",
+      "starboard"
+    ],
+    "stern": [
+      "helm",
+      "wheel",
+      "lantern_aft_port",
+      "lantern_aft_starboard"
+    ],
+    "bow": [
+      "figurehead",
+      "lantern_fore_port",
+      "lantern_fore_starboard"
+    ],
+    "feet": [
+      "main_foot",
+      "fore_foot"
+    ],
+    "upper": [
+      "main_mast",
+      "fore_mast"
+    ],
+    "rigging": [
+      "port_lines",
+      "starboard_lines",
+      "stays"
+    ],
+    "sails": [
+      "mainsail",
+      "foresail",
+      "jib"
+    ],
+    "flags": [
+      "pennants"
+    ]
+  }
+}
