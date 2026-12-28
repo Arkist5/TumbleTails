@@ -63,6 +63,8 @@ var _open_from := 0.5
 var _mark: Fighter
 var _last_mark: Fighter
 var _held := 0.0
+## Picked once, before it lifts: the height to fly at depends on the way there.
+var _hole := Vector3.ZERO
 var _shake := 0.0
 var _touch := Vector3.ZERO
 var _knocks := 0
@@ -189,17 +191,17 @@ func advance(dt: float) -> void:
 			if done:
 				if prize or loot:
 					_change(Move.LIFT, LIFT)
-					_to = Vector3(hub.x, _ride_height(aim, arena.map.hole_for(aim)) + HANGS, hub.z)
+					_hole = arena.map.hole_for(aim)
+					_to = Vector3(hub.x, _ride_height(aim, _hole) + HANGS, hub.z)
 				else:
 					_give_back()
 					_change(Move.RISE, RISE)
 		Move.LIFT:
 			hub = _from.lerp(_to, ease_by)
 			if done:
-				var hole := arena.map.hole_for(aim)
 				var pace := lerpf(CARRY_SPEED.x, CARRY_SPEED.y, arena.eagerness())
-				_change(Move.CARRY, maxf(0.8, Vector2(hole.x - hub.x, hole.z - hub.z).length() / pace))
-				_to = Vector3(hole.x, hub.y, hole.z)
+				_change(Move.CARRY, maxf(0.8, Vector2(_hole.x - hub.x, _hole.z - hub.z).length() / pace))
+				_to = Vector3(_hole.x, hub.y, _hole.z)
 		Move.CARRY:
 			# Slow away, then steady: the whole way there is time to be saved.
 			hub = _from.lerp(_to, lerpf(t, ease_by, 0.6))
@@ -413,10 +415,24 @@ func _carry(dt: float) -> void:
 		return
 	for who in Fighter.all:
 		if who != prize and who.is_ally(prize) and who.is_tapped(Fighter.GRAB):
-			var gap := now - who.driver.global_position
-			if gap.y < 1.15 and Vector2(gap.x, gap.z).length() < HELP:
+			if _can_reach(who):
 				_free(who, true)
 				return
+
+
+func _can_reach(who: Fighter) -> bool:
+	var gap := prize.driver.global_position - who.driver.global_position
+	return gap.y < 1.15 and Vector2(gap.x, gap.z).length() < HELP
+
+
+## What a friend underneath should press: up first, then grab.
+func help_from(who: Fighter) -> StringName:
+	if prize == null or who == prize or not who.is_ally(prize) or not who.in_control():
+		return &""
+	if _can_reach(who):
+		return &"grab"
+	var gap := prize.driver.global_position - who.driver.global_position
+	return &"jump" if gap.y < 3.2 and Vector2(gap.x, gap.z).length() < HELP and who.is_grounded() else &""
 
 
 ## A friend needs one good hit, a rival two.

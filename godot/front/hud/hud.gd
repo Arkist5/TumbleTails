@@ -389,12 +389,21 @@ func _need(fighter: Fighter, at: Vector2) -> bool:
 		Glyphs.draw_for(self,at,device,&"guard",size)
 		return true
 	if fighter.state in [Fighter.State.KNOCKED_OUT, Fighter.State.HELD, Fighter.State.HANGING, Fighter.State.SNARED]:
+		var loose := game.arena.wriggle(fighter)
+		if loose >= 0.0:
+			# Fills up with every tug.
+			draw_circle(at, 38.0, Look.INK, true, -1, true)
+			draw_arc(at, 31.0, -PI * 0.5, PI * 1.5, 40, Color("46557a"), 10.0, true)
+			if loose > 0.01:
+				draw_arc(at, 31.0, -PI * 0.5, -PI * 0.5 + TAU * loose, 40, Color("5cf07a"), 10.0, true)
 		var beat := 1.0 + 0.16 * maxf(0.0, sin(_clock * (18.0 if fighter.state != Fighter.State.HANGING else 7.0)))
 		draw_set_transform(at, 0.0, Vector2.ONE * beat)
 		Glyphs.draw_for(self, Vector2.ZERO, device, &"jump", 44.0)
 		draw_set_transform(Vector2.ZERO)
 		return true
-	var key := fighter.hand.prompt()
+	var key := game.arena.tag_prompt(fighter)
+	if not key:
+		key = fighter.hand.prompt()
 	if not key:
 		key = game.mode.tag_prompt(fighter,self,_pane.seat)
 	if key:

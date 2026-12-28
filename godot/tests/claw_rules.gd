@@ -81,6 +81,7 @@ func _run() -> void:
 	await kit.until(func() -> bool: return claw.prize == me and claw.move >= 5, 6.0)
 	friend.spawn(Vector3(me.global_position.x + 0.4, me.global_position.y - 0.5, me.global_position.z), 0.0)
 	await kit.frames(1)
+	kit.check(arena.tag_prompt(friend) == &"grab" and arena.tag_prompt(rival) == &"" and arena.wriggle(me) >= 0.0 and arena.wriggle(friend) < 0.0, "the friend is told to grab, nobody else")
 	friend.intent.grab = true
 	await kit.frames(4)
 	friend.intent.grab = false

@@ -102,6 +102,14 @@ func chances() -> Array[Chance]:
 	return out
 
 
+func wriggle(who: Fighter) -> float:
+	return clampf(claw.progress, 0.0, 1.0) if claw.prize == who else -1.0
+
+
+func tag_prompt(who: Fighter) -> StringName:
+	return claw.help_from(who)
+
+
 func eagerness() -> float:
 	return smoothstep(EAGER.x, EAGER.y, map.clock)
 

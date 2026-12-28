@@ -40,3 +40,13 @@ func path_step(_from: Vector3, to: Vector3) -> Vector3:
 ## throw somebody into. Only list what would work this moment.
 func chances() -> Array[Chance]:
 	return []
+
+
+## Held by the place itself: how close this one is to getting loose, 0 to 1. Below 0 when they are not.
+func wriggle(_who: Fighter) -> float:
+	return -1.0
+
+
+## The button that would do somebody good here and now, for the badge beside their tag.
+func tag_prompt(_who: Fighter) -> StringName:
+	return &""
