@@ -37,6 +37,7 @@ func _init(from: ToyDrops, with: Toy, to: Vector3) -> void:
 func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_hanky = ToyArt.part(&"chute")
+	_hanky.set_instance_shader_parameter(&"melts", 1.0)
 	add_child(_hanky)
 	_mark = make_mark()
 	add_child(_mark)

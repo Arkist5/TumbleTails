@@ -141,7 +141,8 @@ func _size_opening(ms: float, goal_ms: float, views: int) -> void:
 
 
 func _process(delta: float) -> void:
-	if not Settings.values.auto or DisplayServer.get_name() == "headless" and not always or not (always or get_window().has_focus()):
+	# A film is written as slowly as it needs. That says nothing about this computer.
+	if not Settings.values.auto or Engine.get_write_movie_path() or DisplayServer.get_name() == "headless" and not always or not (always or get_window().has_focus()):
 		_restart()
 		return
 	var step := Tempo.real(delta)

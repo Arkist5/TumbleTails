@@ -7,6 +7,9 @@ render_mode cull_back;
 instance uniform vec3 flop = vec3(0.0);
 /// Washes it with light just before it falls apart, and when it is picked up.
 instance uniform float flash : hint_range(0.0, 1.0) = 0.0;
+/// Something as big as a giant duck opens up between a player and their own camera, like a wall.
+/// Never for what is held in a paw.
+instance uniform float melts = 0.0;
 
 varying vec3 spot;
 
@@ -31,7 +34,12 @@ void vertex() {
 	VERTEX.y -= dot(flop.xz, flop.xz) * bend * up * 0.5 + flop.y * bend;
 }
 
+#include "res://front/camera/foreground.gdshaderinc"
+
 void fragment() {
+	if (melts > 0.5 && !IN_SHADOW_PASS && in_the_way(VERTEX, FRAGCOORD.xy, CAMERA_VISIBLE_LAYERS, VIEW_MATRIX[1].xyz)) {
+		discard;
+	}
 	float fluff = UV.y;
 	float near = clamp(1.0 - length(fwidth(spot)) * 90.0, 0.0, 1.0);
 	float grain = noise(spot * 70.0) - 0.5;

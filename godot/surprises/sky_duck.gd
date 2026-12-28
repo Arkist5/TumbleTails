@@ -67,7 +67,7 @@ func _ready() -> void:
 	rotation.y = randf_range(-0.8, 0.8)
 	_hull(Vector3(0, 0.79, -0.05), Vector3(WIDE, 0.78, LONG))
 	_hull(Vector3(0, 2.05, 0.62), Vector3(0.72, 0.74, 0.74))
-	_art = SkyArt.part(&"duck")
+	_art = SkyArt.big(&"duck")
 	add_child(_art)
 	_mark = SkyArt.mark(Color("ffcf1f"), 1.75)
 	add_child(_mark)

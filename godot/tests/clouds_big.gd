@@ -80,6 +80,8 @@ func _each(toys: bool) -> void:
 		var on_prey := hits.filter(func(hit: Dictionary) -> bool: return hit.on == prey)
 		print("  ..  %s: %d blows, %d on the prey, strongest %.1f, phase %d" % [kind, hits.size(), on_prey.size(), on_prey.map(func(hit: Dictionary) -> float: return hit.power).reduce(func(a: float, b: float) -> float: return maxf(a, b), 0.0), game.phase])
 		kit.check(on_prey.size() > 0, "%s hits whoever stands there" % kind)
+		if not credit:
+			print("  last hit by ", prey.last_hit_by, " state ", prey.state, " ", hits.map(func(hit: Dictionary) -> String: return "%s %.1f on %d" % [hit.move, hit.power, hit.on.seat]))
 		kit.check(credit, "and P1 gets the credit")
 		kit.check(me.charge == 0, "but it does not pay for the next: %d" % me.charge)
 		if kind == &"party":

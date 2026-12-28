@@ -252,7 +252,8 @@ func _meet(from: Vector3, now: Vector3, ahead: Vector3) -> bool:
 			return true
 		if kind == &"bomb":
 			# Bonk, and it drops at their feet.
-			other.take_hit(null, &"prop", 2.4, now, flat)
+			if other.take_hit(null, &"prop", 2.4, now, flat):
+				other.note_hit(by)
 			_land(-flat * 0.2)
 			return true
 		if other.take_hit(null, &"toy_fish", CloudTuning.FISH.power * (1.0 + CloudTuning.RALLY.harder * rally), now, (flat + Vector3.UP * 0.25).normalized()):

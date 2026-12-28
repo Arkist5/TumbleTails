@@ -23,6 +23,13 @@ static func part(called: StringName) -> MeshInstance3D:
 	return node
 
 
+## The same, for the big ones that can stand in front of a whole animal.
+static func big(called: StringName) -> MeshInstance3D:
+	var node := part(called)
+	node.set_instance_shader_parameter(&"melts", 1.0)
+	return node
+
+
 ## The ring on the floor that closes in on where something comes down.
 static func mark(tint: Color, wide: float) -> MeshInstance3D:
 	var ring := ToyChute.make_mark()

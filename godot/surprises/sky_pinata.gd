@@ -44,9 +44,9 @@ func _ready() -> void:
 	box.size = Vector3(1.4, 1.9, 2.0)
 	node.shape = box
 	add_child(node)
-	_body = SkyArt.part(&"pinata")
+	_body = SkyArt.big(&"pinata")
 	add_child(_body)
-	_balloons = SkyArt.part(&"balloons")
+	_balloons = SkyArt.big(&"balloons")
 	_balloons.position.y = LOOP
 	add_child(_balloons)
 	_mark = SkyArt.mark(Color("ff6fb5"), 0.9)
