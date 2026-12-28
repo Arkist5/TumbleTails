@@ -116,6 +116,17 @@ def gravity():
     return post, span, 1
 
 
+def claw():
+    pink, chrome, bulb = ink("ff4f9a"), ink("d5dcf0"), ink("fff0b0")
+    post, span = Kit(), Kit()
+    turned(post, [(0, 0), (0.17, 0.0), (0.17, 0.05), (0.09, 0.09), (0.075, 0.14), (0.075, 0.68), (0.11, 0.72), (0.11, 0.78), (0, 0.78)], (0, 0, 0), chrome, 16)
+    turned(post, [(0, 0.76), (0.09, 0.79), (0.13, 0.88), (0.09, 0.97), (0, 1.0)], (0, 0, 0), bulb, 16)
+    pole(span, straight(0.70), 0.075, pink, 12)
+    pole(span, straight(0.42), 0.04, chrome, 8)
+    pole(span, straight(0.20), 0.04, chrome, 8)
+    return post, span, 1
+
+
 def earth():
     bark, pale, rope = ink("8a5c38"), ink("d9ac72"), ink("e9d7ac")
     post, span = Kit(), Kit()
@@ -131,7 +142,7 @@ def earth():
 def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     objects = []
-    for make in (ruins, wind, fire, water, gravity, earth):
+    for make in (ruins, wind, fire, water, gravity, earth, claw):
         post, span, _ = make()
         tree = tree_of([post, span])
         for name, kit in (("post", post), ("span", span)):

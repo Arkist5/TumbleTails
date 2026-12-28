@@ -74,7 +74,7 @@ func _test() -> void:
 	setup.mode = &"stand"
 	await _print(setup,"last")
 	settings.values.tips = true
-	kit.check(sent == 19,"every destination prints and clears")
+	kit.check(sent == setups.LEVELS.size() + 13,"every destination prints and clears")
 	if not short:
 		await _live()
 	await kit.finish()

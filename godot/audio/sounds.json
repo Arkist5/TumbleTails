@@ -4084,5 +4084,87 @@
   "gain": 1.0,
   "start": 0,
   "end": 0.90363
+ },
+ "prize_knock_1": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.28041
+ },
+ "prize_knock_2": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.30508
+ },
+ "prize_bounce_1": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.29263
+ },
+ "prize_bounce_2": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.30209
+ },
+ "claw_light": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.79438
+ },
+ "claw_ready": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.8
+ },
+ "claw_turn": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.33544
+ },
+ "claw_loot": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.26417
+ },
+ "amb_claw": {
+  "gain": 0.74,
+  "start": 0,
+  "end": 19.0
+ },
+ "say_claw_catch": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.97814
+ },
+ "say_claw_drop": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.16274
+ },
+ "say_claw_free": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.07088
+ },
+ "say_claw_save": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.94728
+ },
+ "say_claw_turn": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.84424
+ },
+ "say_map_claw_machine": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.87383
+ },
+ "music_claw": {
+  "gain": 0.69,
+  "opening": 0.0,
+  "start": 13.3,
+  "end": 57.8364,
+  "bpm": 132
  }
 }

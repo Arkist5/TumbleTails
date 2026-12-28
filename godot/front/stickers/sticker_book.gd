@@ -75,6 +75,10 @@ const ALL := [
 	{id = &"snow_return", title = "Return to Sender", how = "Block one of Flurry's snowballs just as it lands", hue = "fb4560"},
 	{id = &"snow_mail", title = "Snow Express", how = "Hit Flurry with a snowball that has a friend inside", hue = "ffcf36"},
 	{id = &"snow_boop", title = "Boop!", how = "Win The Big Shake with a punch on Flurry's nose", hue = "a966eb"},
+	{id = &"at_claw", title = "Top Shelf", how = "Win a match in the Claw Machine", hue = "ff5fa8"},
+	{id = &"claw_loose", title = "Slippery Customer", how = "Wriggle out of the claw", hue = "30dbd1"},
+	{id = &"claw_friend", title = "Not for Sale", how = "Pull a teammate out of the claw", hue = "5dc94f"},
+	{id = &"claw_winner", title = "Grand Prize", how = "Steer the claw and drop a rival down a hole", hue = "ffcf36"},
 ]
 const PERFECTS := 3
 const SWEEP := 4

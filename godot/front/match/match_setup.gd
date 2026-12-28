@@ -10,6 +10,7 @@ const LEVELS := [
 	{id = &"fire", title = "Emberforge", scene = "res://levels/fire/fire.tscn", hue = "f26b3a", tip = "Grates that glow are about to roar"},
 	{id = &"water", title = "Tidewhirl Temple", scene = "res://levels/water/water.tscn", hue = "3f9fe0", tip = "High tide pulls you to the waterfall. Get up high"},
 	{id = &"gravity", title = "Starfall Observatory", scene = "res://levels/gravity/gravity.tscn", hue = "9a7be8", tip = "Hit the star dial to change gravity"},
+	{id = &"claw", title = "Claw Machine", scene = "res://levels/claw/claw.tscn", hue = "ff5fa8", tip = "Get out of the light before the claw drops"},
 ]
 
 ## Animal of each person, in seat order.

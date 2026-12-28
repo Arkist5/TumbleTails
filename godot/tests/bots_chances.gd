@@ -6,6 +6,7 @@ extends SceneTree
 ## What each place should offer at some moment, found by the start of the name.
 const WANTED := {
 	ruins = ["bell", "prop"], earth = ["rune", "prop"], wind = ["cannon", "vent", "lee", "prop"],
+	claw = ["chute", "prop"],
 	fire = ["Lever", "anvil", "prop"], water = ["frog", "high", "raft", "prop"], gravity = ["dial", "stomp", "star", "prop"],
 }
 var kit: RefCounted

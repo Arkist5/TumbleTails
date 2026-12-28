@@ -21,7 +21,8 @@ const GAPS := {
 const REMARKS := {"cloud_return": 10.0, "cloud_slap": 45.0, "cloud_slip": 45.0, "cloud_up": 120.0,
 	"toy_strike": 6.0, "toy_freeze_catch": 45.0, "toy_rocket_fly": 45.0, "toy_magnet_snatch": 45.0,
 	"sky_duck_squash": 20.0, "sky_pinata_burst": 6.0,
-	"cloud_big_ready": 60.0, "cloud_rally": 15.0, "cloud_party": 20.0}
+	"cloud_big_ready": 60.0, "cloud_rally": 15.0, "cloud_party": 20.0,
+	"claw_turn": 45.0, "claw_catch": 40.0, "claw_save": 15.0, "claw_drop": 20.0, "claw_free": 30.0}
 ## What falls from the sky once a round. The announcer says what is coming in every mode.
 const SKY := ["sky_fish", "sky_duck", "sky_pinata"]
 

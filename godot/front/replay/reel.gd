@@ -49,6 +49,10 @@ func new_round() -> void:
 	_settled = false
 	_last_copy = -10.0
 	var mode := _show.game.mode
+	if _show.game.arena is ClawCabinet:
+		var claw := (_show.game.arena as ClawCabinet).claw
+		if not claw.let_go.is_connected(_claw):
+			claw.let_go.connect(_claw)
 	if mode is CastleMode:
 		for king in (mode as CastleMode).kings:
 			if not king.relay.caught.is_connected(_catch):
@@ -322,6 +326,15 @@ func _continuous(play: ReplayMoment) -> void:
 			return
 		later = pos
 		before = step
+
+
+func _claw(who: Fighter, helper: Fighter, escaped: bool) -> void:
+	if helper and helper.is_ally(who):
+		_action(who, &"claw_save", "Hands off my friend", &"claw", 3.4, 1.1, 1.0, helper)
+	elif escaped:
+		_action(who, &"claw_free", "The great escape", &"claw", 2.5, 1.1, 1.0)
+	else:
+		_action(who, &"claw_drop", "Lucky dip", &"claw", 3.0, 1.2, 1.1)
 
 
 func broadside(who: Fighter, threat: BayAttack, at: Vector3, guard: bool, tracer: Node3D = null) -> void:

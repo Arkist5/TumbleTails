@@ -12,6 +12,8 @@ const BIG_NAMES := {duck = "Giant duck!", storm = "Fish storm!", party = "Bomb p
 const BIG_ICONS := {duck = "duck", storm = "fish", party = "bomb"}
 const BIG_COLOURS := {duck = Color("ff9d1f"), storm = Color("1f8fff"), party = Color("d8404f")}
 
+const CLAW := Color("ff7ac0")
+
 ## Seconds since each became ready, for the pop. Keyed by seat and kind.
 static var _ready_for := {}
 static var _popped := {}
@@ -32,6 +34,8 @@ static func docks(hud: Hud, club: CloudClub, seat: int) -> Array[Rect2]:
 			var big := index == 3
 			var half := Vector2(58, 81) if big else Vector2(44, 58)
 			areas.append(Rect2(spots[index] + Vector2(0, 18) - half, half * 2))
+		if rider.claw:
+			areas.append(Rect2(claw_spot(hud.area(), spots) + Vector2(-58, -58), Vector2(116, 150)))
 	return areas
 
 
@@ -81,8 +85,12 @@ static func _person(hud: Hud, rider: CloudRider, delta: float) -> void:
 		var kind := CloudTuning.KINDS[index]
 		_chip(hud, rider, kind, spots[index], come, device, delta)
 	_big(hud, rider, spots[3], come, device)
+	if rider.claw:
+		_claw(hud, rider, claw_spot(area, spots), device)
 	if rider.splatted > 0.0:
 		_words(hud, over, "Splatted! %d" % ceili(rider.splatted), Look.CORAL, 1.0)
+	elif rider.claw:
+		_words(hud, over, "Steer the claw!", CLAW, Look.ease_back(clampf(rider.claw_for / 0.3, 0.0, 1.0)) * (1.0 + 0.05 * sin(rider.claw_for * 9.0)))
 	elif rider.incoming():
 		_words(hud, over, "Hit it back!", Color("8fe8ff"), 1.0 + 0.08 * sin(Time.get_ticks_msec() * 0.03))
 	elif rider.charge >= rider.needs():
@@ -115,6 +123,14 @@ static func buttons(area: Rect2, under: Vector2, side: float) -> PackedVector2Ar
 	return PackedVector2Array([row + Vector2.LEFT * APART, row, row + Vector2.RIGHT * APART, row + Vector2(-side * (APART * 2.0 + 24.0), -10.0)])
 
 
+## Above the row, or beside the small square: whichever way the middle of the screen is.
+static func claw_spot(area: Rect2, spots: PackedVector2Array) -> Vector2:
+	if Pane.now.size() < 2 and area.size.x >= 1320.0:
+		return spots[1] + Vector2(0, -APART - 26.0)
+	var middle := (spots[0] + spots[1]) * 0.5
+	return middle + Vector2(172.0 if middle.x < area.get_center().x else -172.0, 6.0)
+
+
 ## Three hits fill it. Then it jumps about until it is thrown.
 static func _big(hud: Hud, rider: CloudRider, at: Vector2, come: float, device: Device) -> void:
 	var needs := rider.needs()
@@ -139,6 +155,19 @@ static func _big(hud: Hud, rider: CloudRider, at: Vector2, come: float, device: 
 	if full and rider.splatted <= 0.0:
 		hud.draw_set_transform(at + Vector2(0, BIG + 16.0), 0.0, Vector2.ONE * maxf(0.01, come))
 		Glyphs.draw_for(hud, Vector2.ZERO, device, CloudTuning.BIG_BUTTON, 44.0)
+	hud.draw_set_transform(Vector2.ZERO)
+
+
+## Only while it is this rider's turn: the button that drops the claw.
+static func _claw(hud: Hud, rider: CloudRider, at: Vector2, device: Device) -> void:
+	var pop := Look.ease_back(clampf(rider.claw_for / 0.3, 0.0, 1.0)) * (1.0 + 0.06 * sin(rider.claw_for * 8.0))
+	hud.draw_set_transform(at, 0.0, Vector2.ONE * maxf(0.01, pop))
+	hud.draw_circle(Vector2(0, 4), BIG + 5.0, Look.INK, true, -1, true)
+	hud.draw_circle(Vector2.ZERO, BIG, CLAW.darkened(0.12), true, -1, true)
+	hud.draw_arc(Vector2.ZERO, BIG - 6.0, -PI * 0.5, TAU * clampf(1.0 - rider.claw_for / ClawMachine.TURN, 0.0, 1.0) - PI * 0.5, 40, Look.SUN, 9.0, true)
+	hud.draw_texture_rect(Icons.get_icon("claw", Color.WHITE), Rect2(-29, -29, 58, 58), false)
+	hud.draw_set_transform(at + Vector2(0, BIG + 12.0), 0.0, Vector2.ONE * maxf(0.01, pop))
+	Glyphs.draw_for(hud, Vector2.ZERO, device, CloudTuning.CLAW_BUTTON, 44.0)
 	hud.draw_set_transform(Vector2.ZERO)
 
 

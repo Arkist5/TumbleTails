@@ -67,6 +67,10 @@ var _on_face: MeshInstance3D
 var _scale := 1.0
 var _floor_there := false
 var _warm := 0.6
+## Its turn to steer the claw, and it said drop this very tick.
+var claw := false
+var pulled := false
+var claw_for := 0.0
 # For bots.
 var _prey: Fighter
 var _want: StringName
@@ -178,7 +182,26 @@ func rise(at_slot: int) -> void:
 	Bus.arena_moment.emit(&"cloud_up", aim, 0.35 if me.is_bot else 0.7)
 
 
+## The claw follows the ring from now on.
+func take_claw() -> void:
+	claw = true
+	claw_for = 0.0
+	_was[&"claw"] = true
+	_want = &""
+	_prey = null
+	if not me.is_bot:
+		Bus.arena_moment.emit(&"claw_turn", aim, 0.8)
+		if club.game.players:
+			club.game.players.buzz(me.seat, 0.5, 0.3, 0.2)
+
+
+func give_claw() -> void:
+	claw = false
+	pulled = false
+
+
 func leave() -> void:
+	give_claw()
 	if where == Seat.UP:
 		where = Seat.LEAVING
 		age = 0.0
@@ -187,6 +210,7 @@ func leave() -> void:
 
 func vanish() -> void:
 	where = Seat.AWAY
+	give_claw()
 	_wake(false)
 
 
@@ -213,6 +237,8 @@ func _first_aim() -> Vector3:
 ## Once a physics tick while the fight is on.
 func play(dt: float) -> void:
 	since += dt
+	pulled = false
+	claw_for += dt
 	ready_for = ready_for + dt if charge >= needs() else 0.0
 	splatted = maxf(0.0, splatted - dt)
 	for kind in CloudTuning.KINDS:
@@ -228,8 +254,8 @@ func play(dt: float) -> void:
 	var view := eye()
 	_swats = false
 	if me.is_bot:
-		move = _think(dt)
-		pressed = _want if _ready_in <= 0.0 else &""
+		move = _steer() if claw else _think(dt)
+		pressed = _want if _ready_in <= 0.0 and not claw else &""
 	elif club.game.players:
 		club.game.players.fill(_intent, me.seat, view.global_rotation.y if view else 0.0)
 		move = Vector3(_intent.move.x, 0, _intent.move.y)
@@ -245,6 +271,9 @@ func play(dt: float) -> void:
 		if on and not _was[&"big"] and charge >= needs():
 			pressed = &"big"
 		_was[&"big"] = on
+		var yank: bool = _intent.get(CloudTuning.CLAW_BUTTON)
+		pulled = claw and yank and not _was.get(&"claw", false)
+		_was[&"claw"] = yank
 	aim += move * CloudTuning.AIM_SPEED * dt
 	_keep_in_view(view)
 	_floor_under()
@@ -436,6 +465,23 @@ func _think(dt: float) -> Vector3:
 	if thrown and since < dt * 1.5:
 		_want = &""
 	return (gap * 0.6).limit_length(1.0)
+
+
+## With the claw: over somebody, and drop once they are in the light.
+func _steer() -> Vector3:
+	var skill: Dictionary = Persona.LEVELS[club.game.setup.level]
+	if not is_instance_valid(_prey) or club.game.fallen.has(_prey):
+		var foes := club.foes(me)
+		if foes.is_empty():
+			return Vector3.ZERO
+		_prey = foes.pick_random()
+		_turn = randf() * TAU
+	var speed := _prey.velocity()
+	var gap: Vector3 = _prey.global_position + Vector3(speed.x, 0, speed.z) * 0.8 * skill.lead - aim
+	gap += Vector3(sin(_turn), 0, cos(_turn)) * skill.aim * 2.4
+	gap.y = 0.0
+	pulled = claw_for > 0.7 + skill.react * 2.0 and gap.length() < 0.7
+	return (gap * 0.55).limit_length(0.85)
 
 
 # ---- Looks ------------------------------------------------------------------------------

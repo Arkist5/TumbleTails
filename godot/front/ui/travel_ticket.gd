@@ -88,6 +88,8 @@ static func _hint(mode: StringName, id: StringName, hard: bool) -> Array:
 			return [&"jump", "Jump to high ground at high tide.", "The current leads to the waterfall."]
 		&"gravity":
 			return [&"punch", "Punch the star dial.", "The whole observatory changes gravity."]
+		&"claw":
+			return [&"jump", "Mash it to wriggle out of the claw.", "A friend can jump and grab you, too."]
 		&"bakery":
 			return [&"punch", "Punch both bells to unlock the cake.", "Eight seconds between bells!" if hard else "Grab it and run back to the van."]
 		&"express":

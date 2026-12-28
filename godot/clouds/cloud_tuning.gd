@@ -16,6 +16,8 @@ const MOST := {fish = 12, peel = 7, bomb = 3}
 const BIGS: Array[StringName] = [&"duck", &"storm", &"party"]
 const BIG := {needs = 3, bots_need = 5, duck_warn = 1.9, storm = 3.6, storm_gap = 0.1, storm_wide = 2.3, storm_falls = 0.95, bombs = 5, bombs_wide = 2.1}
 const BIG_BUTTON := &"jump"
+## In the claw machine riders take turns with the claw.
+const CLAW_BUTTON := &"guard"
 
 const AIM_SPEED := 11.0
 ## Seconds from being out to sitting on a cloud.

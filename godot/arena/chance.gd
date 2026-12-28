@@ -18,6 +18,8 @@ var delay := 0.0
 var worth := 0.0
 ## (spot, seconds from now) -> how badly somebody there gets it, 0 to 1.
 var catches := Callable()
+## (who) -> may this one? Left out: anybody.
+var only := Callable()
 ## (own spot) -> how much of `worth` counts for somebody who is there now. Left out: all of it.
 var suits := Callable()
 

@@ -5,7 +5,7 @@ extends Node3D
 ## Any arena can have them: a style, a list made by art/arena/make_railings.py, and its stones.
 
 const ART := "res://arena/meshes/railings.glb"
-const METAL: Array[StringName] = [&"fire", &"gravity"]
+const METAL: Array[StringName] = [&"fire", &"gravity", &"claw"]
 const LONG := 1.3
 const TALL := 0.8
 ## Slower than this outward and it only creaks.

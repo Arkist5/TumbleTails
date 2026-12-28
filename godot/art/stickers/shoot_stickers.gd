@@ -72,6 +72,10 @@ const SHOTS := {
 	snow_rolled = {cast = [[2, "startle", 0.25, "scared", 8, Vector3(0, 0.95, 0)]], snow = [[Vector3(0, 0.72, 0.1), 1.08]]},
 	snow_return = {cast = [[7, "guard", 0.4, "smug", 40, Vector3(-0.7, 0, 0)]], snow = [[Vector3(0.75, 1.35, 0.5), 0.62]]},
 	snow_mail = {cast = [[0, "cheer", 0.5, "happy", 16, Vector3(-0.95, 0, 0.7)], [3, "startle", 0.25, "happy", -8, Vector3(0.55, 1.15, -0.3)]], snow = [[Vector3(0.55, 0.85, -0.2), 1.15]]},
+	at_claw = {cast = [[8, "victory_cat", 0.6, "happy", 14, Vector3(-0.55, 0, 0.4)]], claw = [Vector3(0.75, 2.75, -0.5), 0.62, 1.0, 0.5], prize = ["bear", Vector3(0.85, 0.1, 0.4), 1.0, -0.35, "ffb21f"]},
+	claw_loose = {cast = [[9, "air", 0.3, "happy", 16, Vector3(-0.55, 0.0, 0.8)]], claw = [Vector3(0.5, 2.7, -0.5), 0.7, 1.0, 0.5]},
+	claw_friend = {cast = [[4, "cheer", 0.5, "happy", 18, Vector3(-0.95, 0, 0.8)], [1, "air", 0.3, "scared", -8, Vector3(0.6, 0.62, 0)]], claw = [Vector3(0.6, 2.68, 0), 0.8, 0.35, 0.5]},
+	claw_winner = {cast = [[7, "air", 0.3, "scared", 6, Vector3(0, 0, 0)]], claw = [Vector3(0, 2.45, 0), 1.0, 0.3, 0.52]},
 	snow_boop = {cast = [[8, "punch", 0.12, "smug", 68, Vector3(-0.98, 0.35, 0.9)]], yeti = [Vector3(0.55, -0.35, -0.6), 0.42, -0.35]},
 	castle_heave = {cast = [[4, "hold", 0.3, "happy", 70, Vector3(-1.35, 0, 0)], [9, "hold", 0.3, "happy", -70, Vector3(1.35, 0, 0)]], kings = [[Vector3(0, 1.45, 0.1), 1, 2, 3]]},
 }
@@ -144,6 +148,10 @@ func _run() -> void:
 			made.append(_snowball(ball))
 		if shot.has("yeti"):
 			made.append(_yeti(shot.yeti))
+		if shot.has("claw"):
+			made.append(_claw(shot.claw))
+		if shot.has("prize"):
+			made.append(_prize(shot.prize))
 		if shot.has("dip"):
 			made[0].skin.set_dipped(shot.dip)
 		if shot.has("heart"):
@@ -218,6 +226,44 @@ func _snowball(what: Array) -> Node3D:
 	ball.scale = Vector3.ONE * what[1]
 	ball.rotation = Vector3(0.4, 0.7, 0.2)
 	return ball
+
+
+## [part, where, size, turn, dye].
+func _prize(what: Array) -> Node3D:
+	var paint := ShaderMaterial.new()
+	paint.shader = load("res://levels/claw/claw_made.gdshader")
+	var piece := MeshInstance3D.new()
+	piece.mesh = load("res://levels/claw/claw_builder.gd").load_art()[what[0]]
+	piece.material_override = paint
+	root.add_child(piece)
+	piece.position = what[1]
+	piece.scale = Vector3.ONE * what[2]
+	piece.rotation.y = what[3]
+	piece.set_instance_shader_parameter(&"dye", Color(what[4]))
+	return piece
+
+
+## [where the hub is, size, how far open, turn].
+func _claw(what: Array) -> Node3D:
+	var art: Dictionary = load("res://levels/claw/claw_builder.gd").load_art()
+	var paint := ShaderMaterial.new()
+	paint.shader = load("res://levels/claw/claw_made.gdshader")
+	var hub := Node3D.new()
+	root.add_child(hub)
+	var parts := [["claw_hub", Transform3D.IDENTITY]]
+	for i in 3:
+		var bend := Basis(Vector3.RIGHT, -deg_to_rad(lerpf(4.0, 34.0, what[2])))
+		parts.append(["claw_finger", Transform3D(Basis(Vector3.UP, TAU * i / 3.0)) * Transform3D(bend, Vector3(0, -0.28, 0.62))])
+	for part: Array in parts:
+		var piece := MeshInstance3D.new()
+		piece.mesh = art[part[0]]
+		piece.material_override = paint
+		hub.add_child(piece)
+		piece.transform = part[1]
+	hub.position = what[0]
+	hub.scale = Vector3.ONE * what[1]
+	hub.rotation.y = what[3]
+	return hub
 
 
 ## Dizzy, with his nose out.

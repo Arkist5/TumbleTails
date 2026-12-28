@@ -369,7 +369,7 @@ func _spy_chance() -> bool:
 
 
 func _value_of(offer: Chance) -> float:
-	if offer.move == &"trap" or _taken(offer.id):
+	if offer.move == &"trap" or _taken(offer.id) or offer.only.is_valid() and not offer.only.call(me):
 		return 0.0
 	var way := _way_to(offer)
 	if way > 9.0:
@@ -449,6 +449,11 @@ func _use_way(intent: Intent) -> Vector3:
 		&"stomp":
 			_tap(&"jump", 0.24)
 			_goal_until = _now + 1.0
+		&"rescue":
+			# Up, and pull them down on the way.
+			_tap(&"jump", 0.2)
+			_tap(&"grab", 0.1, 0.16)
+			_goal_until = _now + 0.8
 		&"grab":
 			_tap(&"grab", 0.9)
 			_goal_until = _now + 0.7

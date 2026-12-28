@@ -146,7 +146,7 @@ func _pages() -> void:
 	main.go(&"stickers")
 	await kit.seconds(0.6)
 	var page: Control = main.page
-	kit.check(page.stops.size() == 68 and page._open == 0, "68 places, open at the front")
+	kit.check(page.stops.size() == 72 and page._open == 0, "72 places, open at the front")
 	for turn in 8:
 		await kit.pad(JOY_BUTTON_DPAD_RIGHT)
 	kit.check(page._open == 1 and page.at == 24, "eight to the right turns the page")
@@ -155,7 +155,7 @@ func _pages() -> void:
 	for turn in 8:
 		await kit.pad(JOY_BUTTON_DPAD_RIGHT)
 	kit.check(page._open == 2 and page.at == 48, "and again to the castle page")
-	kit.check(page.stops.filter(func(stop: Control) -> bool: return stop.visible).size() == 20, "20 on the last one")
+	kit.check(page.stops.filter(func(stop: Control) -> bool: return stop.visible).size() == 24, "24 on the last one")
 	await kit.seconds(0.6)
 	for turn in 9:
 		await kit.pad(JOY_BUTTON_DPAD_RIGHT)

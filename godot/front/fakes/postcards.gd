@@ -22,7 +22,7 @@ func _run() -> void:
 	for index in levels.size():
 		if args and not args[0].split(",").has(String(levels[index].id)):
 			continue
-		await kit.fight([0, 1], [3, 4, 5, 9, 10, 11], {wins = 9, arena = index}, true)
+		await kit.fight([], [0, 1, 3, 4, 5, 9, 10, 11], {wins = 9, arena = index}, true)
 		var main: Node = kit.main
 		await kit.seconds(2.2)
 		main.hud.hide()

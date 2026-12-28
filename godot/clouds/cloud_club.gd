@@ -101,6 +101,8 @@ func _physics_process(dt: float) -> void:
 		if _coming[fighter] <= 0.0:
 			_coming.erase(fighter)
 			seat(fighter)
+	if game.arena is ClawCabinet:
+		(game.arena as ClawCabinet).welcome(self)
 	for rider: CloudRider in riders.values():
 		if rider.where == CloudRider.Seat.UP:
 			if rider.me.is_bot and rider.slot < 0:

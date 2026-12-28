@@ -1,0 +1,70 @@
+{
+ "about": "Made by art/claw/make_layout.py. Do not edit by hand.",
+ "worn_from": 45,
+ "runs": [
+  {
+   "chunk": "core",
+   "y": 0.0,
+   "from": [
+    -2.0,
+    4.18
+   ],
+   "to": [
+    -0.75,
+    4.18
+   ],
+   "out": [
+    0,
+    1
+   ]
+  },
+  {
+   "chunk": "core",
+   "y": 0.0,
+   "from": [
+    0.75,
+    4.18
+   ],
+   "to": [
+    2.0,
+    4.18
+   ],
+   "out": [
+    0,
+    1
+   ]
+  },
+  {
+   "chunk": "front_left",
+   "y": 0.0,
+   "from": [
+    -2.22,
+    4.6
+   ],
+   "to": [
+    -2.22,
+    7.2
+   ],
+   "out": [
+    1,
+    0
+   ]
+  },
+  {
+   "chunk": "front_right",
+   "y": 0.0,
+   "from": [
+    2.22,
+    4.6
+   ],
+   "to": [
+    2.22,
+    7.2
+   ],
+   "out": [
+    -1,
+    0
+   ]
+  }
+ ]
+}
