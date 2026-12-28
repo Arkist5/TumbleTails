@@ -53,7 +53,7 @@ func _run() -> void:
 		await kit.finish()
 		return
 	kit.check(chart.crew.size() == 2 and chart.chapter == 0 and not main.stage.visible and chart.studio, "two ready at Bakery")
-	kit.check(chart.studio.islands.size() == 5, "five carved ports")
+	kit.check(chart.studio.islands.size() == 6, "six carved ports")
 	kit.check(main.sound.music.track == "music_chart", "chart gets its own tune")
 	for port: MeshInstance3D in chart.studio.islands:
 		for face in port.mesh.get_surface_count():
@@ -75,24 +75,24 @@ func _run() -> void:
 	await _shot("06_shared")
 	await kit.pad(JOY_BUTTON_Y)
 	await _shot("06_split")
-	for n in 5:
+	for n in 6:
 		if out:
 			chart._choose(n, false)
 			await kit.seconds(.65)
 			await _shot("06_story_%d"%n)
-		main.passport.stamp(n, false, 2, [7, 4, 1, 3, 6][n], 95 if n == 2 else 37500)
+		main.passport.stamp(n, false, 2, [7, 4, 1, 3, 6, 3][n], 95 if n == 2 else 37500)
 		if not n % 2:
 			main.passport.stamp(n, true, 2, 2, 86 if n == 2 else 48300)
 	chart._choose(0, false)
 	await kit.pad(JOY_BUTTON_X)
 	kit.check(chart.hard, "X to play Hard")
-	for n in 5:
+	for n in 6:
 		await kit.seconds(0.47)
 		await _shot("07_hard_%d" % n)
 		await kit.pad(JOY_BUTTON_RIGHT_SHOULDER)
 	kit.check(chart.chapter == 0, "bumper wraps around")
 	await kit.seconds(0.4)
-	await _click(chart._offset + Vector2(920, 604))
+	await _click(chart._offset + Vector2(905, 668))
 	kit.check(chart.chapter == 2, "click the ship")
 	await kit.seconds(0.55)
 	await _click(chart._paper + Vector2(164, 715))

@@ -58,7 +58,7 @@ func _place(seat: int, expected: Vector2) -> void:
 	for pos in spots:
 		fit = fit and area.grow(-58).has_point(pos) and area.has_point(pos + Vector2.DOWN * 90.0)
 	kit.check(fit and spots.size() == 4 and chips._ready_for.has("%dfish" % seat), "P%d has all four buttons inside their picture" % (seat + 1))
-	if panes.now:
+	if panes.now.size() == 2:
 		# The trigger keycap and its shadow extend 72 px below the peel. The ready star
 		# reaches 72 px above its centre, and a bomb can pop at the same time.
 		var clear := spots[3].y - spots[1].y >= 148 and spots[3].x - spots[2].x >= 122
@@ -183,13 +183,39 @@ func _split() -> void:
 	game.hand_to_bot(0)
 	await kit.frames(3)
 	kit.check(first.slot >= 0 and first.slot != _rider(3).slot and not first._ring.visible, "a bot taking over a cloud gets a free corner and no ring")
-	_private(first)
+	kit.check(panes.now.size() == 1 and panes.now[0].seat == 1 and not kit.main.split.is_split(), "the remaining player owns the picture")
+	_single_dock(4)
+	_place(1, Vector2(0.915, 0.45))
 	game.finish_round(game.fighters[2])
 	await kit.seconds(1.0)
 	kit.check(panes.now.is_empty() and not root.disable_3d and not second.visible, "the split and clouds go away for the result")
 	await kit.until(func() -> bool: return game.phase == 3, 20.0)
-	kit.check(panes.now.size() == 2 and game.clouds._room == 0.0 and not second.is_up() and goodies.all.is_empty(), "the cameras return without the clouds or throws")
+	kit.check(panes.now.size() == 1 and panes.of_seat(1) and game.clouds._room == 0.0 and not second.is_up() and goodies.all.is_empty(), "the personal view returns without the clouds or throws")
 	await _last_two()
+
+
+func _single_dock(expected: int) -> void:
+	var full: RefCounted = panes.of_seat(1)
+	if full == null:
+		kit.check(false, "P2 has a camera")
+		return
+	var eye: Camera3D = full.camera
+	var size: Vector2 = kit.main.hud.size
+	kit.check(full.area(size) == Rect2(Vector2.ZERO, size) and eye.get_viewport().size == root.size, "the remaining view fills the screen at the current resolution")
+	var used: Array[Rect2] = []
+	var clear := true
+	for rider: Node in game.clouds.riders.values():
+		if not rider.is_up() or not rider.me.is_bot:
+			continue
+		var parts := rider.find_children("*", "VisualInstance3D", true, false)
+		clear = clear and rider.eye() == eye and parts.size() > 2 and parts.all(func(node: VisualInstance3D) -> bool: return (node.layers & eye.cull_mask) != 0)
+		var center: Vector2 = full.place(rider.global_position, size)
+		var cloud := Rect2(center - Vector2(78, 128), Vector2(156, 182))
+		clear = clear and full.area(size).grow(-8).encloses(cloud)
+		for other in used:
+			clear = clear and not cloud.intersects(other)
+		used.append(cloud)
+	kit.check(clear and used.size() == expected, "all %d bot riders fit on the remaining camera" % expected)
 
 
 func _last_two() -> void:
@@ -199,8 +225,8 @@ func _last_two() -> void:
 	for seat in [1, 3, 4, 5, 6, 7]:
 		game.fighters[seat].fall_out()
 	await kit.seconds(1.9)
-	_dock(5)
-	_place(1, Vector2(0.86, 0.43))
+	_single_dock(5)
+	_place(1, Vector2(0.915, 0.45))
 	var show: Node = kit.main._replay_show
 	game.fighters[2].fall_out()
 	await kit.until(func() -> bool: return game.phase == 4, 2.0)
@@ -208,7 +234,7 @@ func _last_two() -> void:
 	var playing: bool = await kit.until(func() -> bool: return show.state == 2, 5.0)
 	kit.check(playing and not root.disable_3d and panes.now.is_empty() and not kit.main.hud.visible and not _rider(1).visible, "the replay has a clean camera and no throw controls")
 	await kit.until(func() -> bool: return game.phase == 3, 12.0)
-	kit.check(kit.main.hud.visible and panes.now.size() == 2 and not _rider(1)._ring.visible, "both views return with no stray ring")
+	kit.check(kit.main.hud.visible and panes.now.size() == 1 and panes.of_seat(1) and not _rider(1)._ring.visible, "P2 returns with no stray ring")
 
 
 func _height(rider: Node) -> float:

@@ -476,6 +476,11 @@ func _touched() -> bool:
 	return i.move.length_squared() > 0.01 or i.jump or i.punch or i.kick or i.headbutt or i.grab or i.guard
 
 
+## Something is stuck in the fur: it gets shaken off at the next quiet moment.
+func itch() -> void:
+	_soaked = 1.0
+
+
 ## Left alone: drying off, celebrating, small fidgets, and after a good while something bigger.
 func _keep_busy(delta: float, touched: bool) -> void:
 	_soaked = minf(1.0, _soaked + delta * 1.6) if inputs.water > 0.3 else maxf(0.0, _soaked - delta * 0.13)

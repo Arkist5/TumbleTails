@@ -63,7 +63,7 @@ func _process(delta: float) -> void:
 		Foreground.shared(view,true)
 	for fighter: Fighter in _rings:
 		var ring := _rings[fighter]
-		var there := not closing and not game.fallen.has(fighter) and game.phase != Match.Phase.IDLE
+		var there := not closing and not fighter.is_bot and not game.fallen.has(fighter) and game.phase != Match.Phase.IDLE
 		var feet := fighter.center()
 		var down := space.intersect_ray(PhysicsRayQueryParameters3D.create(feet, feet + Vector3.DOWN * 12.0, 1)) if there else {}
 		ring.visible = not down.is_empty()

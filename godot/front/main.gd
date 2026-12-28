@@ -38,7 +38,7 @@ var _ticket := ReelTicket.new()
 var _results: Screen
 ## Films and tests run behind other windows.
 var pause_when_away := true
-var _paused_by: Device
+var _interrupted_pause := false
 ## Another window is in front, and the fight has not been paused for it yet.
 var _away := false
 var _prepared := false
@@ -58,6 +58,8 @@ func prepare_window(window: Window) -> void:
 		Settings.file = "user://bench_highlights.cfg"
 	elif Bench.wanted() and OS.get_cmdline_user_args().has("trail"):
 		Settings.file = "user://bench_trail.cfg"
+	elif Preview.wanted() >= 0:
+		Preview.open_save()
 	Settings.read()
 	Settings.apply_picture(window)
 
@@ -72,6 +74,7 @@ func _ready() -> void:
 		add_child(part)
 	honours.read(book)
 	passport.read()
+	Preview.pack(passport)
 	honours.travelled(passport)
 	stage.effects = effects
 	stage.beat = sound.music.beat
@@ -145,6 +148,8 @@ func _make_pages() -> void:
 	pages[&"postcard"].cover = wipe
 	pages[&"practice"].cover = wipe
 	pages[&"practice"].effects = effects
+	pages[&"guide"].cover = wipe
+	pages[&"guide"].passport = passport
 	chart.passport = passport
 	chart.depart.connect(start_match)
 	var landing: ChapterEnd = pages[&"chapter_end"]
@@ -165,7 +170,7 @@ func _make_pages() -> void:
 			go(&"place"))
 	lineup.shown.connect(stage.show_picks)
 	var lost: LostScreen = pages[&"lost"]
-	lost.rejoined.connect(func(_seat: int) -> void: _carry_on())
+	lost.rejoined.connect(func(seat: int) -> void: _seat_filled(players.seats[seat]))
 	lost.give_to_bot.connect(_give_to_bot)
 
 
@@ -173,7 +178,7 @@ func _make_pages() -> void:
 
 ## A page asks to go somewhere.
 func go(to: StringName) -> void:
-	# A mouse can still reach the buttons while the curtain closes.
+	# A second request can arrive in the frame in which the curtain starts.
 	if wipe.busy:
 		return
 	match to:
@@ -183,7 +188,8 @@ func go(to: StringName) -> void:
 			_carry_on()
 		&"camera":
 			_carry_on()
-			dials.open()
+			if not get_tree().paused:
+				dials.open()
 		&"restart":
 			_change(func() -> void:
 				_replay_show.close()
@@ -215,7 +221,7 @@ func go(to: StringName) -> void:
 		&"chart":
 			_change(_open_chart)
 		&"postcard":
-			if page==pages[&"chart"] and passport.cleared(4) and not page.crew.is_empty():
+			if page==pages[&"chart"] and passport.cleared(Trail.PARTY) and not page.crew.is_empty():
 				_change(_open_postcard)
 		&"home", &"lineup", &"crew", &"adventure":
 			if to == &"adventure":
@@ -259,6 +265,9 @@ func go(to: StringName) -> void:
 			_show_page(to)
 		&"practice":
 			if page == pages[&"guide"] and place == Place.MENU and not game:
+				var wanted := (page as GuideScreen).lesson()
+				if wanted >= 0:
+					pages[&"practice"].choice = wanted
 				_change(func() -> void:
 					stage.exit()
 					book.follow(null)
@@ -273,8 +282,15 @@ func go(to: StringName) -> void:
 					stage.enter()
 					stage.cut_to(&"home"))
 		&"settings", &"guide", &"pause":
+			if to == &"pause" and page == pages[&"lost"]:
+				_pause_card(players.latest)
+				return
 			if to != &"pause":
 				pages[to].set(&"from_pause", place == Place.FIGHT)
+			if to == &"guide":
+				(pages[to] as GuideScreen).prepare(game if place==Place.FIGHT else null)
+			if to == &"pause" and page == pages[&"guide"]:
+				(pages[to] as PauseScreen).returning = true
 			_show_page(to)
 
 
@@ -419,12 +435,20 @@ func pause(by: Device = null) -> void:
 	if place != Place.FIGHT or get_tree().paused or wipe.busy or game.phase == Match.Phase.DONE:
 		return
 	dials.close()
-	_paused_by = by
-	pages[&"pause"].set(&"who", _paused_by)
-	pages[&"pause"].set(&"game", game)
 	get_tree().paused = true
 	sound.ui("pause", 0.6)
 	sound.mixer.muffle(true)
+	_pause_card(by)
+
+
+## A reconnect is already paused. It still needs the current match, the
+## right chapter exit and the controls of the returning player.
+func _pause_card(by: Device) -> void:
+	var card: PauseScreen = pages[&"pause"]
+	card.who = by
+	card.game = game
+	if by:
+		players.latest = by
 	_show_page(&"pause")
 
 
@@ -750,9 +774,11 @@ func _check_devices() -> void:
 			_on_lost(seat)
 
 
-func _on_lost(seat: int) -> void:
+func _on_lost(seat: int, resuming := false) -> void:
 	if place != Place.FIGHT:
 		return
+	if page != pages[&"lost"]:
+		_interrupted_pause = not resuming and get_tree().paused and page != null
 	dials.close()
 	get_tree().paused = true
 	sound.mixer.muffle(true)
@@ -763,23 +789,27 @@ func _on_lost(seat: int) -> void:
 
 func _on_found(seat: int) -> void:
 	if page == pages[&"lost"] and (pages[&"lost"] as LostScreen).seat == seat:
-		pause(players.seats[seat])
-		get_tree().paused = true
-		pages[&"pause"].set(&"who", players.seats[seat])
-		_show_page(&"pause")
+		_pause_card(players.seats[seat])
+
+
+func _seat_filled(by: Device) -> void:
+	if _interrupted_pause:
+		_pause_card(by)
+	else:
+		_carry_on()
 
 
 func _give_to_bot(seat: int) -> void:
 	players.sit(seat, null)
 	game.hand_to_bot(seat)
-	_carry_on()
+	_seat_filled(players.latest)
 
 
 ## Back to the fight, unless the other controller is missing too.
 func _carry_on() -> void:
 	for seat in players.seats.size():
 		if players.seats[seat] and not players.seats[seat].connected:
-			_on_lost(seat)
+			_on_lost(seat, true)
 			return
 	resume()
 
@@ -836,6 +866,8 @@ func _process(delta: float) -> void:
 	_veil.visible = _veil_amount > 0.01
 	(_veil.material as ShaderMaterial).set_shader_parameter(&"amount", _veil_amount)
 	var on_mouse := Input.mouse_mode
-	var want_mouse := Input.MOUSE_MODE_HIDDEN if place == Place.FIGHT and page == null or players.latest.is_pad() else Input.MOUSE_MODE_VISIBLE
+	var fighting := place == Place.FIGHT and page == null
+	var on_pad := players.latest.is_pad() and not players.pointer_active
+	var want_mouse := Input.MOUSE_MODE_HIDDEN if fighting or on_pad else Input.MOUSE_MODE_VISIBLE
 	if on_mouse != want_mouse:
 		Input.mouse_mode = want_mouse

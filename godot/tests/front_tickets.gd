@@ -48,9 +48,11 @@ func _test() -> void:
 	for n in setups.LEVELS.size():
 		setup.arena = n
 		await _print(setup,setups.LEVELS[n].id)
-	setup.arena = 0
 	for id: String in ["castle","ball","boss","crown","tick"]:
 		setup.mode = StringName(id)
+		# Preserve the ordinary arena selection on the three single-map
+		# games. The ticket and the match must agree on their destination.
+		setup.arena = setups.LEVELS.size() - 1 if id in ["castle","ball","boss"] else 0
 		if id=="tick":
 			setup.tour = true
 		await _print(setup,id)

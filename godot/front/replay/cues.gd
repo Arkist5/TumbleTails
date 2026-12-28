@@ -27,7 +27,7 @@ const CHAPTER := {
 	&"crate_star": "crate_star", &"claw_save": "claw_free", &"claw_free": "claw_free",
 	&"claw_drop": "claw_drop", &"factory": "motor_stop",
 	&"king_parry": "royal_block", &"royal_leap": "royal_skip", &"wish_caught": "wish_caught",
-	&"heart_together": "heart_together", &"heart_break": "heart_break", &"throne": "king_unravels",
+	&"heart_together": "heart_together", &"heart_break": "heart_break", &"throne": "king_unravels", &"globe": "king_unravels",
 }
 ## Secondary sounds land on the recorded picture, including variable flight
 ## times. Keep machinery in unrelated lanes out of a close-up.
@@ -38,13 +38,14 @@ const BACKING := {
 	&"pump_stroke": [&"seal_done"], &"claw_catch": [&"claw_free", &"claw_save", &"claw_drop"],
 	&"ram_rope": [&"double_dutch"], &"king_sweep": [&"royal_leap", &"king_parry"],
 	&"king_slam": [&"king_parry"], &"wish_returned": [&"wish_caught"], &"candle_lit": [&"wish_caught"],
-	&"royal_spin": [&"throne"], &"bobbin_small": [&"throne"], &"crown_drops": [&"throne"],
+	&"royal_spin": [&"throne"], &"bobbin_small": [&"throne"], &"flurry_happy": [&"globe"], &"flurry_ouch": [&"heart_break", &"heart_together", &"globe"],
+	&"snow_burst": [&"heart_break"], &"crown_drops": [&"throne"],
 }
 ## A knock from the scenery is recorded as "prop". The supper roll and
 ## swinging arm can start moving well before the actual impact.
 const HAZARDS := [
 	&"bake_roll", &"signal_sweep", &"chomp", &"deck_hit", &"rope_trip", &"stamp_hit",
-	&"royal_bow", &"king_slam", &"king_sweep", &"royal_roar", &"wish_fall",
+	&"royal_bow", &"king_slam", &"king_sweep", &"royal_roar", &"wish_fall", &"snow_splat", &"flurry_slide",
 ]
 
 class Note:
@@ -101,7 +102,7 @@ func _chapter(play: ReplayMoment, tape: ReplayTape) -> void:
 		&"semaphore":
 			if play.by >= 0:
 				lead = "bell_toll"
-		&"heart_together", &"heart_break", &"throne":
+		&"heart_together", &"heart_break", &"throne", &"globe":
 			_add(at - .148, "swing", .34, .84)
 			_add(at, "heart_strike", .41, .81)
 		&"claw_save", &"buddy_up":

@@ -15,6 +15,11 @@ const DIALS := {
 	turn = ["Turning speed", 1.0, 10.0, 0.5, 5.0, ""],
 	swing = ["Turns by itself", 0.0, 10.0, 0.5, 4.0, ""],
 }
+## Ordinary ConfigFile comments. An interrupted save can end on a valid
+## line boundary, leaving a readable volume but no wardrobe or records.
+const BEGIN_SAVE := "; Tumble Tails\n"
+const END_SAVE := "; End of save\n"
+
 const FPS := [0, 60, 90, 120, 144, 165, 240]
 
 static var values := DEFAULTS.duplicate()
@@ -98,21 +103,54 @@ static func write() -> void:
 	keep(config, file)
 
 
-## Saves next to the old file first and then takes its place, so that a computer that goes off
-## halfway leaves one of the two whole.
+## Settings and stickers keep their original file format. Set aside the
+## last intact version only after reading back the complete replacement.
 static func keep(config: ConfigFile, path: String) -> void:
-	# The performance tour changes the lineup, quality and sometimes records.
-	# Its only persistent output should be its own benchmark report.
 	if OS.get_cmdline_user_args().has("bench"):
 		return
-	if config.save(path + ".new") == OK:
-		DirAccess.rename_absolute(ProjectSettings.globalize_path(path + ".new"), ProjectSettings.globalize_path(path))
+	var current := ProjectSettings.globalize_path(path)
+	var next := current + ".new"
+	var good := _read_copy(ConfigFile.new(), path)
+	if not good and _read_copy(ConfigFile.new(), path + ".new"):
+		# This was the only complete save at startup. Secure it before
+		# reusing the staging path, even if another write gets cut short.
+		if DirAccess.rename_absolute(next, current) != OK:
+			return
+		good = true
+	var text := BEGIN_SAVE + config.encode_to_text() + "\n" + END_SAVE
+	var output := FileAccess.open(next, FileAccess.WRITE)
+	if not output:
+		return
+	var written := output.store_string(text)
+	output.close()
+	if not written or FileAccess.get_file_as_string(next) != text:
+		return
+	if good and DirAccess.rename_absolute(current, current + ".prev") != OK:
+		return
+	DirAccess.rename_absolute(next, current)
 
 
 static func fetch(config: ConfigFile, path: String) -> bool:
-	if FileAccess.file_exists(path):
-		return config.load(path) == OK
-	return FileAccess.file_exists(path + ".new") and config.load(path + ".new") == OK
+	for suffix: String in ["", ".new", ".prev"]:
+		if _read_copy(config, path + suffix):
+			return true
+	config.clear()
+	return false
+
+
+static func _read_copy(config: ConfigFile, path: String) -> bool:
+	if not FileAccess.file_exists(path):
+		return false
+	var source := FileAccess.open(path, FileAccess.READ)
+	if not source or source.get_length() == 0 or source.get_length() > 262144:
+		return false
+	var text := source.get_as_text()
+	source.close()
+	if text.begins_with(BEGIN_SAVE) and not text.ends_with(END_SAVE):
+		return false
+	# Older releases have no markers. Load those through the same parser.
+	config.clear()
+	return config.load(path) == OK and not config.get_sections().is_empty()
 
 
 ## The best time under this name, or 0.

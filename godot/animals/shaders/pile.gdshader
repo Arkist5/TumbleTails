@@ -43,6 +43,9 @@ void fragment() {
 	tall *= mix(0.35, 1.0, smoothstep(0.001, 0.014, seam));
 	tall *= mix(1.0, COLOR.a, open);
 	tall = mix(tall, smoothstep(0.38, 0.62, pile.b) * 1.1, wet * 0.85);
+	float snow = snow_here(dot(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz), pile.b);
+	// Packed snow fills the gaps between the strands.
+	tall = mix(tall, 0.62 + 0.38 * pile.b, snow);
 	tall = min(tall * smoothstep(0.05, 0.14, marks.w), 0.96);
 	float edge = max(fwidth(tall), 0.02);
 	ALPHA = clamp((tall - layer * 0.92) / edge + 0.5, 0.0, 1.0);
@@ -51,7 +54,8 @@ void fragment() {
 	ALPHA_TEXTURE_COORDINATE = rest.xy * 512.0;
 	vec3 c = coat_tint(pile.g, COLOR.r);
 	c *= fur_shade(tall, pile.g);
-	ALBEDO = mix(soaked(c, wet), glow.rgb, glow.a);
+	c = mix(soaked(c, wet), SNOW * mix(0.72, 1.0, tall), snow);
+	ALBEDO = mix(c, glow.rgb, glow.a);
 	ROUGHNESS = 0.95;
 	AO = COLOR.g * mix(0.75, 1.0, tall);
 	AO_LIGHT_AFFECT = 0.4;

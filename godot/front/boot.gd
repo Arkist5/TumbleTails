@@ -35,7 +35,8 @@ func _cover() -> bool:
 	_cloth.set_shader_parameter(&"print_aspect", image.get_width() / float(image.get_height()))
 	var mat := TextureRect.new()
 	mat.material = _cloth
-	mat.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# A click on the cover must never land on a button underneath it.
+	mat.mouse_filter = Control.MOUSE_FILTER_STOP
 	mat.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	mat.stretch_mode = TextureRect.STRETCH_SCALE
 	mat.texture = ImageTexture.create_from_image(image)
@@ -70,6 +71,9 @@ func _enter(painted: bool) -> void:
 	tree.root.add_child(home)
 	tree.current_scene = home
 	if painted:
+		# A first draw can take seconds on a cold GPU. The OS then delivers
+		# a burst of presses made while there was no visible choice.
+		home.players.set_process_input(false)
 		await tree.process_frame
 		await tree.process_frame
 		var tween := create_tween()
@@ -77,6 +81,8 @@ func _enter(painted: bool) -> void:
 		tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		tween.tween_property(_cloth, "shader_parameter/cover", 0., .285)
 		await tween.finished
+		if is_instance_valid(home):
+			home.players.set_process_input(true)
 	queue_free()
 
 

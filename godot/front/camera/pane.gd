@@ -14,6 +14,8 @@ var seat := -1
 # are loaded by themselves too, before there is a Bus.
 var tags: Dictionary[Node3D, Vector2] = {}
 var plates: Dictionary[Node3D, Rect2] = {}
+## A name that would cover a face in one view can stay in the other.
+var name_alpha: Dictionary[Node3D, float] = {}
 var raised: Dictionary[Node3D, float] = {}
 var raise: Dictionary[Node3D, float] = {}
 

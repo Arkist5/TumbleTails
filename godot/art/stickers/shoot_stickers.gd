@@ -69,6 +69,10 @@ const SHOTS := {
 	sky_bowl = {cast = [[6, "kick", 0.19, "smug", 50, Vector3(-1.15, 0, 0.5)]], sky = [["duck", Vector3(0.55, 0, 0), 0.68, 0.5]]},
 	sky_pinata = {cast = [[7, "punch", 0.12, "happy", 60, Vector3(-0.85, 0, 0.3)]], sky = [["pinata", Vector3(0.6, 1.3, 0), 1.15, -0.7]]},
 	sky_bat = {cast = [[4, "punch", 0.12, "focused", 55, Vector3(-0.5, 0, 0)]], fish = Vector3(0.75, 1.35, 0.4)},
+	snow_rolled = {cast = [[2, "startle", 0.25, "scared", 8, Vector3(0, 0.95, 0)]], snow = [[Vector3(0, 0.72, 0.1), 1.08]]},
+	snow_return = {cast = [[7, "guard", 0.4, "smug", 40, Vector3(-0.7, 0, 0)]], snow = [[Vector3(0.75, 1.35, 0.5), 0.62]]},
+	snow_mail = {cast = [[0, "cheer", 0.5, "happy", 16, Vector3(-0.95, 0, 0.7)], [3, "startle", 0.25, "happy", -8, Vector3(0.55, 1.15, -0.3)]], snow = [[Vector3(0.55, 0.85, -0.2), 1.15]]},
+	snow_boop = {cast = [[8, "punch", 0.12, "smug", 68, Vector3(-0.98, 0.35, 0.9)]], yeti = [Vector3(0.55, -0.35, -0.6), 0.42, -0.35]},
 	castle_heave = {cast = [[4, "hold", 0.3, "happy", 70, Vector3(-1.35, 0, 0)], [9, "hold", 0.3, "happy", -70, Vector3(1.35, 0, 0)]], kings = [[Vector3(0, 1.45, 0.1), 1, 2, 3]]},
 }
 
@@ -136,6 +140,10 @@ func _run() -> void:
 			fish.scale = Vector3.ONE * 1.6
 			fish.rotation = Vector3(-0.5, 1.1, 0.3)
 			made.append(fish)
+		for ball: Array in shot.get("snow", []):
+			made.append(_snowball(ball))
+		if shot.has("yeti"):
+			made.append(_yeti(shot.yeti))
 		if shot.has("dip"):
 			made[0].skin.set_dipped(shot.dip)
 		if shot.has("heart"):
@@ -198,6 +206,33 @@ func _ball(at: Vector3) -> Node3D:
 	ball.position = at
 	ball.rotation = Vector3(0.5, 0.4, 0.2)
 	return ball
+
+
+func _snowball(what: Array) -> Node3D:
+	var village: Node3D = (load("res://adventure/globe/village.glb") as PackedScene).instantiate()
+	var ball: MeshInstance3D = village.find_child("ball", true, false).duplicate()
+	village.free()
+	root.add_child(ball)
+	ball.material_override = load("res://adventure/globe/snow_globe.gd")._cloth()
+	ball.position = what[0]
+	ball.scale = Vector3.ONE * what[1]
+	ball.rotation = Vector3(0.4, 0.7, 0.2)
+	return ball
+
+
+## Dizzy, with his nose out.
+func _yeti(what: Array) -> Node3D:
+	var holder := Node3D.new()
+	root.add_child(holder)
+	holder.position = what[0]
+	holder.scale = Vector3.ONE * what[1]
+	holder.rotation.y = what[2]
+	var yeti: Node3D = load("res://adventure/globe/flurry.gd").new()
+	holder.add_child(yeti)
+	yeti.build()
+	var moves: GDScript = load("res://adventure/globe/flurry_move.gd")
+	yeti.dress(moves.new(moves.Kind.GREET, 0, false, Vector3.ZERO, Vector3.BACK, 0.0).picture(1.99, 1.1).merged({daze = 1.0, open = 0.0, jaw = 24.0, brow = -0.8}, true))
+	return holder
 
 
 func _heart(at: Vector3) -> Node3D:

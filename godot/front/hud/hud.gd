@@ -175,6 +175,7 @@ func _draw() -> void:
 			_docks.append(Rect2(size.x * .5 - 518, 12, 1036, 102))
 			_docks.append(Rect2(size.x * .5 - 333, 112, 666, 75))
 		if game.phase != Match.Phase.IDLE:
+			_leave_faces_clear()
 			_draw_tags(true)
 	if not game.mode.own_score:
 		_draw_scores()
@@ -212,6 +213,23 @@ func _look_through(pane: Pane) -> void:
 
 
 # ---- Tags -------------------------------------------------------------------------------
+
+## A player can duck or get tossed behind someone nearer the camera.
+## Let a bot's name give way before it covers the player's expression.
+func _leave_faces_clear() -> void:
+	for fighter: Fighter in game.fighters:
+		if fighter.is_bot or game.fallen.has(fighter) or not fighter.visible or not fighter.skin.visible:
+			continue
+		var head := Anatomy.head(fighter)
+		if camera.is_position_behind(head):
+			continue
+		var middle := project(head)
+		var radius := clampf(middle.distance_to(project(head + camera.global_basis.x * 0.45)), 16.0, 156.0)
+		var half := Vector2(radius, radius * 0.88)
+		var face := Rect2(middle - half, half * 2.0)
+		if face.intersects(area()):
+			_docks.append(face)
+
 
 func _draw_tags(bots: bool) -> void:
 	for index in range(game.fighters.size() - 1, -1, -1):
@@ -398,14 +416,23 @@ func _bot_tag(fighter: Fighter, at: Vector2) -> void:
 	_pane.raise[fighter] = _room_above(fighter, plate)
 	_pane.plates[fighter] = plate
 	plate.position.y -= _pane.raised.get(fighter, 0.0)
-	var seen := _clear_of_faces(plate)
-	for dock in _docks:
-		var apart := (dock.get_center() - plate.get_center()).abs() - (dock.size + plate.size) * 0.5
-		seen = minf(seen, smoothstep(-3.0, 12.0, maxf(apart.x, apart.y)))
+	# Hide promptly, return over a few frames so a tussle at the
+	# boundary doesn't flash a name on and off.
+	var before: float = _pane.name_alpha.get(fighter, 1.0)
+	var seen := minf(_name_room(plate), before + 7.5 * Tempo.real(get_process_delta_time()))
+	_pane.name_alpha[fighter] = seen
 	if seen <= 0.0:
 		return
 	draw_style_box(Look.box(Color(colour, (0.82 if fighter.team < 0 else 0.94) * seen), 11, 2.0, Color(Look.INK, 0.85 * seen)), plate)
 	_words(Look.title, plate.get_center(), name, 21, Color(1, 1, 1, 0.95 * seen))
+
+
+func _name_room(plate: Rect2) -> float:
+	var seen := _clear_of_faces(plate)
+	for dock in _docks:
+		var apart := (dock.get_center() - plate.get_center()).abs() - (dock.size + plate.size) * 0.5
+		seen = minf(seen, smoothstep(-3.0, 12.0, maxf(apart.x, apart.y)))
+	return seen
 
 
 ## A bot's name goes away before it slides under the row of faces.
@@ -421,7 +448,7 @@ func names() -> Array[Rect2]:
 	var all: Array[Rect2] = []
 	for pane in _panes():
 		for fighter in pane.plates:
-			if is_instance_valid(fighter):
+			if is_instance_valid(fighter) and pane.name_alpha.get(fighter, 1.0) > 0.1:
 				var plate := pane.plates[fighter]
 				all.append(Rect2(plate.position - Vector2(0, pane.raised.get(fighter, 0.0) if fighter.is_bot else 0.0), plate.size))
 	return all

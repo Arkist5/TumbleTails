@@ -10,6 +10,9 @@ uniform float sheen = 0.5;
 instance uniform float wet : hint_range(0.0, 1.0) = 0.0;
 // Fresh out of a chocolate river: 1 from the ears down, less and less of it as it runs off.
 instance uniform float dipped : hint_range(0.0, 1.0) = 0.0;
+// Snow caught in the pile, in clods that shrink as they melt.
+instance uniform float snowy : hint_range(0.0, 1.0) = 0.0;
+const vec3 SNOW = vec3(0.86, 0.92, 1.0);
 const vec3 CHOCOLATE = vec3(0.085, 0.032, 0.014);
 instance uniform vec4 glow : source_color = vec4(1.0, 1.0, 1.0, 0.0);
 
@@ -57,6 +60,17 @@ vec3 soaked(vec3 c, float amount) {
 		out_ = mix(out_, CHOCOLATE * (0.8 + 2.2 * dot(c, vec3(0.33))), smoothstep(-0.02, 0.02, dipped * 2.4 - 0.15 - rest.y + drip) * 0.96);
 	}
 	return out_;
+}
+
+// How deep the snow lies here. It settles on whatever faces the sky, in small clods, and thins out below.
+float snow_here(float up, float tuft) {
+	if (snowy <= 0.0) {
+		return 0.0;
+	}
+	vec3 p = rest * 37.0 + sin(rest.yzx * 53.0) * 0.8;
+	float clods = 0.5 + 0.19 * (sin(p.x) * cos(p.y) + sin(p.y * 1.3) * cos(p.z * 1.2) + 0.6 * sin(p.z * 2.1 + p.x * 1.7));
+	float bar = 0.66 * (0.5 - 0.5 * up) + 0.40 * clods - 0.22 * (tuft - 0.5);
+	return smoothstep(-0.04, 0.14, snowy * 0.86 - bar);
 }
 
 // marks hold metres to each border, so edges stay crisp however coarse the mesh is.

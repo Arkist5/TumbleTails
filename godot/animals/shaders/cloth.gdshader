@@ -10,6 +10,7 @@ instance uniform vec3 hang = vec3(0.0, -1.0, 0.0);
 instance uniform vec4 glow : source_color = vec4(0.0);
 instance uniform float wet = 0.0;
 instance uniform float dipped = 0.0;
+instance uniform float snowy = 0.0;
 
 varying vec3 rest;
 varying vec3 trim_tint;
@@ -91,6 +92,9 @@ void fragment() {
 	}
 	c *= mix(1.0, 0.5, wet);
 	c = mix(c, vec3(0.085, 0.032, 0.014), smoothstep(0.3, 0.7, dipped) * 0.92);
+	if (snowy > 0.0) {
+		c = mix(c, vec3(0.86, 0.92, 1.0) * mix(0.85, 1.0, shade), smoothstep(-0.04, 0.14, snowy * 0.86 - 0.33 + 0.33 * dot(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz) - 0.2 - 0.2 * sin(rest.x * 43.0 + sin(rest.y * 37.0)) * cos(rest.y * 41.0 + rest.z * 33.0)));
+	}
 	ROUGHNESS = mix(ROUGHNESS, 0.3, wet * 0.8);
 	ALBEDO = mix(c * mix(0.42, 1.0, shade), glow.rgb, glow.a);
 	AO = mix(0.6, 1.0, shade);

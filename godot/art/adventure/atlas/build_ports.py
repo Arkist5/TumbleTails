@@ -1,4 +1,4 @@
-"""Five carved souvenirs for the Adventure chart.
+"""Carved souvenirs for the Adventure chart.
 
 Run from the repository root with Blender 5.2.
     blender -b --factory-startup --threads 2 -P godot/art/adventure/atlas/build_ports.py
@@ -601,7 +601,66 @@ def throne():
     return g
 
 
-PORTS = (bakery, express, bay, factory, throne)
+def globe():
+    """The last present: a snow globe with a yeti in it, half out of its wrapping."""
+    g = base(BLUE, WHITE, n=28)
+    toy = Toy()
+    # Turned stand with brass bands and a name plate.
+    toy.turned((0, 0, 0), [(0, 0.17), (0.655, 0.17), (0.69, 0.205), (0.672, 0.30), (0.585, 0.375),
+                           (0.604, 0.45), (0.56, 0.50), (0, 0.50)], RUBY, ENAMEL, n=36)
+    toy.hoop((0, 0.215, 0), 0.69, 0.031, GOLD, n=36)
+    toy.hoop((0, 0.468, 0), 0.60, 0.029, GOLD, n=36)
+    toy.plaque((0, 0.315, 0.668), [(-.2, -.062), (.2, -.062), (.235, 0), (.2, .062), (-.2, .062), (-.235, 0)],
+               0.055, GOLD, 0.012, GILT, turn(pitch=-0.32))
+    toy.star((0, 0.32, 0.705), 0.054, BUTTER, GILT, spin=turn(pitch=-0.32))
+    # An open cage of glass: brass meridians with a pale back half, so the scene still reads.
+    c = 1.115
+    rim = [(0.655*math.sin(t), c-0.655*math.cos(t)) for t in np.linspace(0.36, 1.30, 7)]
+    toy.turned((0, 0, 0), [(0, rim[0][1]), *rim, (0.60, rim[-1][1]+.004), (0, rim[-1][1]-.05)], ICE, ENAMEL, n=36)
+    for side in (-1, 1):
+        arc = [(side*0.672*math.sin(t), c-0.672*math.cos(t), 0) for t in np.linspace(0.36, math.pi, 15)]
+        toy.pipe(soft_path(arc, 2), 0.026, ICE, ENAMEL, 8, caps=False)
+    arc = [(0, c-0.672*math.cos(t), -0.672*math.sin(t)) for t in np.linspace(0.36, math.pi, 15)]
+    toy.pipe(soft_path(arc, 2), 0.026, ICE, ENAMEL, 8, caps=False)
+    toy.drum((0, c+0.692, 0), 0.105, 0.06, GOLD, 0.015, GILT, n=16)
+    toy.orb((0, c+0.795, 0), 0.085, RED, ENAMEL, n=16, rows=10)
+    # Snow and the pond.
+    toy.orb((0, 0.92, 0), (0.60, 0.115, 0.60), WHITE, SATIN, n=28, rows=8)
+    toy.drum((0.03, 1.025, 0.13), 0.35, 0.03, AQUA, 0.008, ENAMEL, n=28)
+    for x, z, k in [(-0.38, -0.19, 1.0), (0.41, -0.22, 0.78)]:
+        for j in range(3):
+            w = (0.185-0.042*j)*k
+            toy.turned((x, 0.985+0.125*j*k, z), [(0, 0), (w, 0), (w*0.93, 0.03), (w*0.35, 0.175*k), (0, 0.20*k)], JADE, SATIN, n=14)
+        toy.orb((x, 1.445 if k == 1 else 1.355, z), 0.034, GOLD, GILT, n=8, rows=5)
+    # Flurry, both paws up.
+    toy.orb((0.0, 1.185, -0.02), (0.205, 0.215, 0.18), WHITE, SATIN, n=20, rows=12)
+    toy.orb((0.0, 1.43, 0.01), (0.175, 0.155, 0.155), WHITE, SATIN, n=20, rows=12)
+    toy.orb((0.0, 1.415, 0.105), (0.122, 0.098, 0.075), BLUE, SATIN, n=16, rows=9)
+    toy.orb((0.0, 1.40, 0.18), (0.035, 0.027, 0.024), ROSE, ENAMEL, n=10, rows=6)
+    toy.hoop((0, 1.305, 0.0), 0.14, 0.045, RED, SATIN, n=20)
+    for side in (-1, 1):
+        toy.orb((0.05*side, 1.452, 0.165), (0.024, 0.029, 0.018), WHITE, ENAMEL, n=10, rows=6)
+        toy.orb((0.048*side, 1.449, 0.18), (0.012, 0.015, 0.010), INK, ENAMEL, n=8, rows=5)
+        toy.beam((0.02*side, 1.485, 0.172), (0.088*side, 1.507, 0.158), 0.028, 0.03, NIGHT, SATIN)
+        arm = [(0.15*side, 1.25, 0.02), (0.285*side, 1.36, 0.04), (0.315*side, 1.52, 0.06)]
+        toy.pipe(soft_path(arm, 4), 0.058, WHITE, SATIN, 10)
+        toy.orb((0.318*side, 1.545, 0.065), (0.075, 0.072, 0.066), ICE, SATIN, n=12, rows=8)
+        toy.pipe(soft_path([(0.11*side, 1.54, -0.01), (0.19*side, 1.59, -0.01), (0.20*side, 1.675, 0)], 4), 0.030, COCOA, ENAMEL, 9)
+        toy.orb((0.093*side, 1.012+.03, 0.115), (0.078, 0.05, 0.10), ICE, SATIN, n=12, rows=7)
+    for i in range(13):
+        a = i*2.4
+        p = circle(a, 0.24+0.24*((i*5) % 7)/7, 1.20+0.38*((i*3) % 8)/8)
+        toy.orb(p, 0.018+0.006*(i % 3), WHITE, ENAMEL, n=6, rows=4)
+    g.place(toy, (0, 0, -0.03), turn(0.222))
+    # Torn paper and a ribbon round the foot, and a stack of snowballs.
+    for a, w, paint in [(-1.15, 0.30, RED), (-0.62, 0.24, VERMILION), (1.02, 0.29, RED)]:
+        g.box(circle(a, 0.80, 0.232), (w, 0.05, 0.17), paint, 0.02, SATIN, turn(a)@turn(pitch=0.28))
+    for p, r in [((0.60, 0.275, 0.55), 0.105), ((0.755, 0.262, 0.40), 0.090), ((0.665, 0.405, 0.475), 0.080)]:
+        g.orb(p, r, WHITE, SATIN, n=16, rows=10)
+    return g
+
+
+PORTS = (bakery, express, bay, factory, throne, globe)
 
 
 def main():
@@ -635,7 +694,7 @@ def main():
     if "proof" in args:
         proof(objects, args)
         return
-    assert len(objects) == 5
+    assert len(objects) == 6
     OUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=str(OUT), export_format="GLB", export_yup=True,
                               export_materials="EXPORT", export_animations=False, export_cameras=False,

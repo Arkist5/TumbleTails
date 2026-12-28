@@ -32,29 +32,50 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var other := players.seats[1 - seat]
-	var tall := 470.0 if other else 380.0
+	var helper := other != null and other.connected
+	var tall := 502.0 if helper else 394.0
 	var t := Look.ease_back(clampf(clock / 0.28, 0.0, 1.0))
 	var card := Rect2(Vector2(size.x * 0.5 - 480, (size.y - tall) * 0.5 + (1.0 - t) * 200.0), Vector2(960, tall))
 	draw_card(card)
-	var middle := card.get_center().x
-	draw_texture_rect(Icons.get_icon("plug", Look.PEOPLE[seat]), Rect2(middle - 48, card.position.y + 30 + sin(clock * 3.0) * 5.0, 96, 96), false)
-	draw_centred(Look.title, Vector2(middle, card.position.y + 176), "Player %d lost their controller" % (seat + 1), 50)
-	draw_centred(Look.strong, Vector2(middle, card.position.y + 238), "Plug it back in, or pick up another one.", 30, Look.MUTED)
-	_line(Vector2(middle, card.position.y + 312), _joiner(), &"ok", "to carry on")
-	if other:
-		_line(Vector2(middle, card.position.y + 392), other, &"back", "to let a bot take over")
+	var top := Vector2(card.get_center().x, card.position.y)
+	draw_texture_rect(Icons.get_icon("plug", Look.PEOPLE[seat]), Rect2(top + Vector2(-48, 30 + sin(clock * 3.0) * 5.0), Vector2(96, 96)), false)
+	draw_centred(Look.title, top + Vector2(0, 176), "Player %d lost their controller" % (seat + 1), 50)
+	draw_centred(Look.strong, top + Vector2(0, 238), "Reconnect it, or join on a free controller or keyboard.", 30, Look.MUTED)
+	_join_buttons(top + Vector2(0, 318), other)
+	if helper:
+		var rule := top + Vector2(0, 384)
+		draw_line(rule - Vector2(384, 0), rule + Vector2(384, 0), Color(Look.INK, 0.13), 4.0)
+		_helper_buttons(top + Vector2(0, 438), other)
 
 
-func _joiner() -> Device:
-	for pad: Device in players.pads.values():
-		if pad.connected and players.seat_of(pad) != 1 - seat:
-			return pad
-	return Device.new(Device.Kind.PAD, 0) if players.seats[seat] == null or players.seats[seat].is_pad() else players.seats[seat]
+## The remaining player must not give up their own half of the keyboard.
+func _join_buttons(middle: Vector2, other: Device) -> void:
+	var buttons := ["A"]
+	var wide := 54.0
+	for half in players.halves:
+		if half != other:
+			buttons.append(half.cap(&"ok"))
+			wide += 80.0 + Glyphs.width(buttons.back(), 54)
+	var cursor := middle - Vector2(wide * 0.5, 0)
+	Glyphs.draw(self, cursor + Vector2(27, 0), "A", 54)
+	cursor.x += 54
+	for i in range(1, buttons.size()):
+		draw_centred(Look.strong, cursor + Vector2(40, 0), "or", 28, Look.MUTED)
+		var button: String = buttons[i]
+		var width := Glyphs.width(button, 54)
+		Glyphs.draw_key(self, cursor + Vector2(80 + width * 0.5, 0), button, 54)
+		cursor.x += 80 + width
 
 
-func _line(middle: Vector2, device: Device, button: StringName, words: String) -> void:
-	var wide := Glyphs.width(device.cap(button), 48)
-	var text := Look.strong.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 32).x
-	var x := middle.x - (wide + text + 14) * 0.5
-	Glyphs.draw_for(self, Vector2(x + wide * 0.5, middle.y), device, button, 48)
-	draw_string(Look.strong, Vector2(x + wide + 14, middle.y + 11), words, HORIZONTAL_ALIGNMENT_LEFT, -1, 32, Look.INK)
+func _helper_buttons(middle: Vector2, other: Device) -> void:
+	# Here Escape goes to the pause menu. Only the physical headbutt
+	# button on the other player's device can ask for a substitute.
+	var width := Glyphs.width(other.cap(&"headbutt"), 46)
+	var label := "Player %d" % (2 - seat)
+	var words := "Let a bot take over"
+	var before := Look.title.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 32).x
+	var after := Look.strong.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 32).x
+	var button := middle + Vector2((before - after) * 0.5, 0)
+	draw_centred(Look.title, button - Vector2((before + width) * 0.5 + 22, 0), label, 32)
+	Glyphs.draw_for(self, button, other, &"headbutt", 46)
+	draw_centred(Look.strong, button + Vector2((width + after) * 0.5 + 22, 0), words, 32, Look.INK if clock > DEAF else Look.MUTED)

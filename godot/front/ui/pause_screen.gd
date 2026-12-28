@@ -9,6 +9,7 @@ const DEAF := 0.8
 var who: Device
 var game: Match
 var plan_open := false
+var returning := false
 var _map := CastlePlan.new()
 
 var _camera: Chunky
@@ -33,18 +34,25 @@ func _ready() -> void:
 
 
 func open() -> void:
-	at = 0
-	plan_open = is_instance_valid(game) and game.mode is Expedition
+	var journey := is_instance_valid(game) and game.mode is Expedition
+	if not returning:
+		at = 0
+		plan_open = journey
+	returning = false
 	var chooser := stops[4] as Chunky
-	chooser.text = "Chapter map" if plan_open else "New animals"
-	chooser.icon = "compass" if plan_open else "paw"
+	chooser.text = "Chapter map" if journey else "New animals"
+	chooser.icon = "compass" if journey else "paw"
 	# Only where people have a camera to set.
 	_camera.visible = MovesCard.camera
 	super()
 
 
 func press(action: StringName, device: Device) -> void:
-	if clock < DEAF and who and device != who and action in [&"ok", &"back", &"pause", &"more"]:
+	if clock < DEAF and who and device != who and action in [&"ok", &"back", &"pause", &"more", &"alt"]:
+		return
+	if action == &"alt":
+		sound.ui("ok",.52)
+		leave.emit(&"guide")
 		return
 	if action == &"more" and _has_map():
 		_flip()
@@ -62,6 +70,13 @@ func _input(event: InputEvent) -> void:
 	if _has_map() and _other().has_point(make_input_local(event).position):
 		get_viewport().set_input_as_handled()
 		_flip()
+	elif _book().has_point(make_input_local(event).position):
+		get_viewport().set_input_as_handled()
+		press(&"alt",who)
+
+
+func _book() -> Rect2:
+	return Rect2(size.x-397,size.y-98,319,76)
 
 
 func _flip() -> void:
@@ -124,3 +139,7 @@ func _draw() -> void:
 			Glyphs.draw_for(self, label - Vector2(78, 0), device, &"more", 36)
 			draw_centred(Look.title, label + Vector2(19, 0), title, 27)
 	hint_bar(hints)
+	var book := _book()
+	draw_style_box(Look.box(Look.TEAL_TOP,32,5),book)
+	Glyphs.draw_for(self,book.get_center()-Vector2(108,1),device,&"alt",45)
+	draw_centred(Look.title,book.get_center()+Vector2(30,0),"How to play",34)

@@ -2,7 +2,7 @@
 
     blender -b --factory-startup -t 2 -P godot/art/adventure/stitch/sew.py
     ... -- shortcake roulade         # selected wardrobe items
-    ... -- dry                       # validate all ten without exporting
+    ... -- dry                       # validate them all without exporting
 
 The regular wardrobe tailor packs one mesh and one cloth draw per piece.
 The matching script try_on.py can read the finished GLBs back for fitting.
@@ -21,6 +21,7 @@ from needle import (BERRY, BISQUE, BRASS, DARK, FACE, FELT, FLUFF, GLOSS, GOLD, 
                     along, angles, applique, ball, bezel, box, egg, export, fluffy, frame,
                     jewel, lathe, mould, radial, ring, rounded, seam, sewn_sheet, soft_star,
                     stuffed, thread, tube, turn, v3)
+import frost  # noqa: E402
 
 
 # The little strawberry bakery ---------------------------------------------------------------
@@ -765,11 +766,13 @@ PIECES = {
     "winch": ("back", winch),
     "majesty": ("skull", majesty),
     "mantle": ("neck", mantle),
+    "yeti": ("skull", frost.yeti),
+    "snowdome": ("back", frost.snowdome, frost.dome),
 }
 
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
     for name in [a for a in args if a != "dry"] or PIECES:
-        anchor, designer = PIECES[name]
-        export(name, anchor, designer(), dry="dry" in args)
+        anchor, designer, *glass = PIECES[name]
+        export(name, anchor, designer(), dry="dry" in args, glass=glass[0]() if glass else ())

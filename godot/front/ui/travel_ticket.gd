@@ -23,7 +23,11 @@ var coaching := true
 func _init(setup: MatchSetup, players: Players, stop: int, mix := -1) -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
 	size = PAPER
-	var card: Dictionary = setup.places()[stop]
+	# A saved arena number can carry across to a game with just one
+	# destination. Wrap it just as MatchSetup.place() does for the fight.
+	var choices := setup.places()
+	stop = posmod(stop, choices.size())
+	var card: Dictionary = choices[stop]
 	venue = card.title
 	dye = Color(card.hue)
 	var rules := Modes.named(setup.mode)
@@ -96,6 +100,8 @@ static func _hint(mode: StringName, id: StringName, hard: bool) -> Array:
 			return [&"punch", "Hold, then let go for a haymaker.", "One charged punch lights two lamps."]
 		&"throne":
 			return [&"guard", "Parry just as a falling star lands.", "You can relight one candle per shower." if hard else "It flies right back at King Bobbin!"]
+		&"globe":
+			return [&"punch", "Roll a snowball, then punch it.", "The bigger it is, the harder he falls."]
 	return [&"punch", "Hold for a haymaker.", "Let go when your paw sparkles."]
 
 
@@ -104,7 +110,7 @@ static func _objective(setup: MatchSetup, card: Dictionary, mix: int) -> Array[S
 	var result: Array[String] = []
 	if setup.mode == Trail.MODE.id:
 		var chapter := Trail.STOPS.find(card)
-		var goal: String = ["Bring the cake back to the van", "Reach the bell on the engine", "Survive three broadsides", "Shut down all three presses", "Dethrone King Bobbin"][chapter]
+		var goal: String = ["Bring the cake back to the van", "Reach the bell on the engine", "Survive three broadsides", "Shut down all three presses", "Dethrone King Bobbin", "Win a snowball fight with a yeti"][chapter]
 		result.assign([goal, "%d seconds   •   %s" % [
 			Trail.duration(chapter, setup.level == 2, setup.people.size()), card.reward]])
 	else:

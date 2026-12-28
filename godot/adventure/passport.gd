@@ -4,6 +4,8 @@ class_name Passport
 ## with separate books for Normal and Hard. The ship measures hull instead.
 
 const EMPTY := {rank = 0, stars = 0, best = [0, 0, 0, 0]}
+## Stops added after families had saves. Left out of the file until won.
+const ADDED := [&"globe"]
 
 var pages: Array[Dictionary] = []
 var file: KeepsakeFile
@@ -53,8 +55,12 @@ func stars() -> int:
 	return n
 
 
+## Everything on the road to the birthday. Later stops never take the gold back.
 func perfect() -> bool:
-	return stars() == Trail.STOPS.size() * 3 and clears(true) == Trail.STOPS.size()
+	for index in Trail.PARTY + 1:
+		if not cleared(index, true) or pages[index].stars != 7:
+			return false
+	return true
 
 
 func best(chapter: int, hard: bool, count: int) -> int:
@@ -92,7 +98,9 @@ func stamp(chapter: int, hard: bool, count: int, bits: int, score: int, substitu
 		page.best[(2 if hard else 0) + count - 1] = score
 	var data := {}
 	for index in pages.size():
-		data[String(Trail.STOPS[index].id)] = pages[index]
+		var id: StringName = Trail.STOPS[index].id
+		if id not in ADDED or cleared(index):
+			data[String(id)] = pages[index]
 	file.save(data)
 	report.gift = Closet.grant(stop.pieces)
 	if report.gift:
@@ -103,10 +111,13 @@ func stamp(chapter: int, hard: bool, count: int, bits: int, score: int, substitu
 ## Require a contiguous route and exactly four bounded records. Recover a
 ## previous good copy when the newest one has only part of the route.
 static func _valid(data: Dictionary) -> bool:
-	if data.size() != Trail.STOPS.size():
-		return false
 	var reached := true
+	var known := 0
 	for stop: Dictionary in Trail.STOPS:
+		if stop.id in ADDED and not data.has(String(stop.id)):
+			reached = false
+			continue
+		known += 1
 		var raw: Variant = data.get(String(stop.id))
 		if not raw is Dictionary:
 			return false
@@ -125,4 +136,4 @@ static func _valid(data: Dictionary) -> bool:
 			if not KeepsakeFile.whole(value, cap) or value > 0 and page.rank <= i / 2:
 				return false
 		reached = page.rank > 0
-	return true
+	return data.size() == known

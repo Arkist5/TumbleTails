@@ -17,9 +17,9 @@ func _init(in_tree: SceneTree, name: String) -> void:
 func open_game() -> void:
 	var settings: GDScript = load("res://front/app/settings.gd")
 	settings.file = "user://front_test_%s.cfg" % _name
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(settings.file))
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(settings.file.get_basename() + "_stickers.cfg"))
 	for suffix: String in ["", ".prev", ".new"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(settings.file + suffix))
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(settings.file.get_basename() + "_stickers.cfg" + suffix))
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(settings.file.get_basename() + "_honours.json" + suffix))
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(settings.file.get_basename() + "_adventure.json" + suffix))
 	await resume_game()

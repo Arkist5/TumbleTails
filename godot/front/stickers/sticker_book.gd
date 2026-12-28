@@ -71,6 +71,10 @@ const ALL := [
 	{id = &"sky_bowl", title = "Rubber Ducky Derby", how = "Shove the giant duck into a rival", hue = "ff8b2f"},
 	{id = &"sky_pinata", title = "Party Popper", how = "Land the blow that bursts the piñata", hue = "ff4f70"},
 	{id = &"sky_bat", title = "Catch of the Day", how = "Hit a falling fish back into the fight", hue = "5dc94f"},
+	{id = &"snow_rolled", title = "Snowman", how = "Get rolled up in a big snowball in The Big Shake", hue = "8fd8f0"},
+	{id = &"snow_return", title = "Return to Sender", how = "Block one of Flurry's snowballs just as it lands", hue = "fb4560"},
+	{id = &"snow_mail", title = "Snow Express", how = "Hit Flurry with a snowball that has a friend inside", hue = "ffcf36"},
+	{id = &"snow_boop", title = "Boop!", how = "Win The Big Shake with a punch on Flurry's nose", hue = "a966eb"},
 ]
 const PERFECTS := 3
 const SWEEP := 4

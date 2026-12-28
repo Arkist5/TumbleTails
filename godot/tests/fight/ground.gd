@@ -101,16 +101,29 @@ func _platforms() -> void:
 func _pushes() -> void:
 	await fresh()
 	var f := fighter(Vector3.ZERO)
-	var g := fighter(Vector3(4, 0, 0))
+	var left := fighter(Vector3(-4, 0, 0))
+	var right := fighter(Vector3(4, 0, 0))
+	var calm := fighter(Vector3(0, 0, -5))
 	await step(0.1)
-	g.hurt.knock_out(4.0, null)
+	for animal in [left, right, calm]:
+		animal.hurt.knock_out(4.0, null)
 	await step(0.6)
-	var from := g.center()
+	# A knockout is still toppling backwards here. How far the chest rolls
+	# along Z varies between physics builds, even with no wind. Blow across
+	# the fall in both directions and compare with an unforced animal.
+	var a := left.body.mass_center().x
+	var b := right.body.mass_center().x
+	var c := calm.body.mass_center().x
 	await step(1.0, func(_t: float) -> void:
 		f.push(Vector3(0, 0, 12))
-		g.push(Vector3(0, 0, 12)))
+		left.push(Vector3.LEFT * 12.0)
+		right.push(Vector3.RIGHT * 12.0))
 	check(f.global_position.z > 0.4 and f.global_position.z < 3.0, "wind moves someone standing %.2f m in a second" % f.global_position.z)
-	check(g.center().z - from.z > 0.5, "and someone lying down %.2f m" % (g.center().z - from.z))
+	var drift := calm.body.mass_center().x - c
+	var west := a - left.body.mass_center().x
+	var east := right.body.mass_center().x - b
+	check(west > 0.5 and west + drift > 0.5, "limp in a left gust %.2f m, calm drift %+.2f m" % [west, drift])
+	check(east > 0.5 and east - drift > 0.5, "limp in a right gust %.2f m, calm drift %+.2f m" % [east, drift])
 	await step(0.3, func(_t: float) -> void: f.push(Vector3.UP * 45.0))
 	check(f.global_position.y > 0.5, "an updraft lifts them %.2f m" % f.global_position.y)
 

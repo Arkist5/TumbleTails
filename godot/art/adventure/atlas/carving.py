@@ -1,4 +1,4 @@
-"""The little joinery shop shared by the five stops on the adventure map.
+"""The little joinery shop shared by the six stops on the adventure map.
 
 Dimensions and rotations are in Godot space, Y up, Z toward the visitor.
 The palette lives on the vertices. All the toys share just three materials.

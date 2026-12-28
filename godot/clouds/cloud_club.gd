@@ -87,7 +87,8 @@ func clear() -> void:
 
 func _process(_delta: float) -> void:
 	for pane in Pane.now:
-		var mask := (pane.camera.cull_mask & ~BOTH) | (LEFT << pane.seat)
+		var visible_layers := BOTH if Pane.now.size() == 1 else LEFT << pane.seat
+		var mask := (pane.camera.cull_mask & ~BOTH) | visible_layers
 		if pane.camera.cull_mask != mask:
 			pane.camera.cull_mask = mask
 

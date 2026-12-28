@@ -68,6 +68,9 @@ func _init() -> void:
 	physics_material_override.bounce = 0.35
 	physics_material_override.friction = 0.6
 	process_priority = 10
+	art.top_level = true
+	art.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	add_child(art)
 
 
 func _enter_tree() -> void:
@@ -76,9 +79,6 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
-	art.top_level = true
-	art.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	add_child(art)
 	build()
 	for fighter in Fighter.all:
 		_pass_through(fighter, true)

@@ -19,7 +19,7 @@ func _run() -> void:
 	var start := Wardrobe.open_from_start().size()
 	var party := Wardrobe.PIECES.values().filter(func(piece: Dictionary) -> bool: return not piece.get("adventure", false)).size()
 	_check(party >= 24 and absi(start * 2 - party) <= 2, "about half of the party pieces are open at the start")
-	_check(Wardrobe.PIECES.size() - party == 10, "five pairs new to Adventure")
+	_check(Wardrobe.PIECES.size() - party == 12, "six pairs new to Adventure")
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 1051
 	for n in 180:

@@ -1,6 +1,6 @@
 class_name Trail
 ## A missing birthday invitation takes us from the patisserie roof to
-## Bobbin's throne. The same chapter data drives the
+## Bobbin's throne, and into the last present. The same chapter data drives the
 ## chart, countdown, pause sheet, rule book and end of the expedition.
 
 const STOPS := [
@@ -68,10 +68,25 @@ const STOPS := [
 		reward = "Royal regalia", pieces = [&"majesty", &"mantle"],
 		seconds = [180, 120], guards = [0, 0, 0, 0], pace = 90,
 	},
+	{
+		id = &"globe", title = "The Big Shake", short = "Snow globe", hue = "8fdcff",
+		scene = "res://adventure/globe/globe.tscn", rules = "res://adventure/globe/globe.gd",
+		story = "One present was left after the party.\nSomebody shook it. We’re inside it now.",
+		teaser = "There’s one more present on the table. It’s cold, and it growls.",
+		job = "Roll snowballs until they’re huge, then punch them at Flurry. Boop his nose while he’s dizzy!",
+		tip = "Roll a snowball bigger, then punch it at Flurry. Hold guard when he tips the globe!",
+		hard_tip = "Parry his snowballs to send them back. Never stand near the edge!",
+		twist = "Steeper tips, faster slides and a much tougher yeti",
+		stars = ["Land a giant snowball in every act", "Nobody falls off the ice", "Finish in 90 seconds"],
+		reward = "Yeti friend", pieces = [&"yeti", &"snowdome"],
+		seconds = [180, 135], guards = [0, 0, 0, 0], pace = 90,
+	},
 ]
+## The birthday belongs to Bobbin's throne, however far the trail goes on.
+const PARTY := 4
 
 const MODE := {
-	id = &"adventure", title = "Adventure", line = "One team, five chapters",
+	id = &"adventure", title = "Adventure", line = "One team, six chapters",
 	icon = "star", hue = "ffc944", sides = "teams", roams = true, arenas = STOPS,
 }
 

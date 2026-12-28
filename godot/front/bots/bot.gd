@@ -12,6 +12,9 @@ const PUFFED := 24.0
 const RESTED := 46.0
 ## No more than this many bots on one animal while there are plenty to go round.
 const GANG := 2
+## With this many others in arm's reach a fight has become a heap, and one of them backs out.
+const HEAP := 3
+const REACH := 2.5
 ## A thrown or drop-kicked animal needs this much floor to land on.
 const TOSS := 6.0
 ## What a chance has to be worth before a bot bothers.
@@ -46,6 +49,7 @@ var _mash_in := 0.0
 var _emote := 0
 var _emote_until := 0.0
 var _guard_until := 0.0
+var _leaving_until := 0.0
 var _swerve := 0.0
 var _aim_off := 0.0
 var _was_out := -99.0
@@ -105,6 +109,7 @@ func begin_round() -> void:
 	_act_in = randf_range(0.2, 0.9)
 	_bored_of = null
 	_guard_until = 0.0
+	_leaving_until = 0.0
 	_emote_until = 0.0
 	_was_out = -99.0
 	_commit_until = 0.0
@@ -133,6 +138,7 @@ func back() -> void:
 	_press_at.clear()
 	_act_in = randf_range(0.2, 0.5)
 	_guard_until = 0.0
+	_leaving_until = 0.0
 	_commit_until = 0.0
 	_was_carrying = false
 	_landing = Vector3.INF
@@ -234,6 +240,12 @@ func _choose() -> void:
 	goal = Goal.FIGHT
 	if _spy_chance() or _frenzy():
 		return
+	if _near(me) >= HEAP and not _someone_leaves():
+		goal = Goal.WANDER
+		_goal_until = _now + randf_range(1.0, 1.8)
+		_leaving_until = _goal_until
+		_spot = _quiet_spot()
+		return
 	var far := _distance(rival)
 	if _style.shy > 0.0 and not rival.is_limp() and far < 4.5 and randf() < (0.22 if me.stamina < 60.0 or _hunters() > 1 else 0.07):
 		# Off it scampers. Whoever follows into a corner finds out that it kicks.
@@ -266,6 +278,8 @@ func _pick_rival() -> Fighter:
 		var cost := far + rivals * 9.0
 		if rivals >= GANG and game.living().size() > 4:
 			cost += 14.0
+		if not _frenzy():
+			cost += maxi(0, _near(other) - 1) * 3.0
 		if not other.is_bot:
 			if _now < _skill.grace and not _frenzy():
 				cost += 30.0
@@ -297,6 +311,19 @@ func _pick_rival() -> Fighter:
 	if best and least > 14.0 and game.living().size() > 3 and _style.chase < 0.9 and not _frenzy():
 		return null
 	return best
+
+
+## How many others stand within reach of this one, not counting me.
+func _near(who: Fighter) -> int:
+	var count := 0
+	for other in game.living():
+		if other != who and other != me and other.center().distance_to(who.center()) < REACH:
+			count += 1
+	return count
+
+
+func _someone_leaves() -> bool:
+	return game.bots.any(func(bot: Bot) -> bool: return bot != self and _now < bot._leaving_until and _distance(bot.me) < REACH * 1.6)
 
 
 func _frenzy() -> bool:

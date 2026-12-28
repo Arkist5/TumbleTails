@@ -19,7 +19,7 @@ var view: FightCamera
 var replay: Replay
 ## Each has a FollowCamera. They never share, only while the fight is introduced and decided.
 var always := false
-## 0 one picture, 1 two.
+## 0 shared camera, 1 personal camera(s).
 var amount := 0.0
 
 var _panes: Array[Pane] = []
@@ -31,6 +31,7 @@ var _line := Control.new()
 var _apart := false
 var _since := 9.0
 var _diverge := 0.0
+var _solo := -1
 
 
 static func is_wanted(in_game: Match) -> bool:
@@ -105,7 +106,7 @@ func _exit_tree() -> void:
 func _measure() -> void:
 	var big := get_window().size
 	for index in 2:
-		_ports[index].size = Vector2i(ceili(big.x * 0.5), big.y)
+		_ports[index].size = big if index == _solo else Vector2i(ceili(big.x * 0.5), big.y)
 	set_quality(0)
 
 
@@ -132,7 +133,27 @@ func _seat(left: int, right: int) -> void:
 
 
 func is_split() -> bool:
-	return amount > 0.0
+	return amount > 0.0 and _solo < 0
+
+
+## Only after someone explicitly gives up a seat. Keep the remaining
+## player's heading, controls and score, even when that is Player 2.
+func _give_screen_to(seat: int) -> void:
+	_show(false)
+	_solo = seat
+	_line.hide()
+	_pictures[1 - seat].hide()
+	_brains[1 - seat].set_process(false)
+	if not always:
+		# The wide camera can now follow the only human on its own.
+		_brains[seat].set_process(false)
+		amount = 0.0
+		set_process(false)
+		return
+	game.eyes.erase(1 - seat)
+	(_brains[seat] as FollowCamera).roomier = 1.0
+	_panes[seat].share = Rect2(0, 0, 1, 1)
+	_measure()
 
 
 func _is_shared_moment() -> bool:
@@ -140,6 +161,10 @@ func _is_shared_moment() -> bool:
 
 
 func _process(delta: float) -> void:
+	if _solo < 0 and game.fighters[0].is_bot != game.fighters[1].is_bot:
+		_give_screen_to(1 if game.fighters[0].is_bot else 0)
+		if not always:
+			return
 	var step := minf(Tempo.real(delta), 0.05) if not get_tree().paused else 0.0
 	_since += step
 	var was := _apart
@@ -163,7 +188,7 @@ func _process(delta: float) -> void:
 		var crossed := _x(_panes[0].seat) > _x(_panes[1].seat)
 		# A return to a checkpoint can swap sides instantly. Let the two
 		# crops follow their own riders as they settle into the wide shot.
-		if (crossed and not game.mode is Expedition) or (replay and replay.is_on()) or game.mode and game.mode.closing:
+		if (_solo < 0 and crossed and not game.mode is Expedition) or (replay and replay.is_on()) or game.mode and game.mode.closing:
 			amount = 0.0
 	_show(amount > 0.0)
 	if amount > 0.0:
@@ -198,11 +223,12 @@ func _show(yes: bool) -> void:
 	_layer.visible = yes
 	get_tree().root.disable_3d = yes
 	if yes:
-		Pane.now = _panes
+		Pane.now = [_panes[_solo]] as Array[Pane] if _solo >= 0 else _panes
 	else:
 		Pane.now = []
-	for port in _ports:
-		port.render_target_update_mode = SubViewport.UPDATE_ALWAYS if yes else SubViewport.UPDATE_DISABLED
+	for index in 2:
+		var active := yes and (_solo < 0 or _solo == index)
+		_ports[index].render_target_update_mode = SubViewport.UPDATE_ALWAYS if active else SubViewport.UPDATE_DISABLED
 
 
 ## Half open, each side shows its half of the shared picture. From there each glides over to its own person.
@@ -210,12 +236,16 @@ func _slide() -> void:
 	var t := smoothstep(0.0, 1.0, amount)
 	var big := Vector2(get_window().size)
 	for index in 2:
+		if _solo >= 0 and _solo != index:
+			continue
 		var part := _panes[index].area(_line.size)
 		_pictures[index].position = part.position
 		_pictures[index].size = part.size
 		var eye := _panes[index].camera
 		eye.global_transform = view.global_transform.interpolate_with(_brains[index].global_transform, t)
-		if t == 1.0:
+		if _solo >= 0:
+			eye.set_perspective(lerpf(view.fov, _brains[index].fov, t), 0.2, 400.0)
+		elif t == 1.0:
 			# Consumers such as the rider's hands and fur use this eye's field of view.
 			eye.set_perspective(_brains[index].fov, 0.2, 400.0)
 		else:

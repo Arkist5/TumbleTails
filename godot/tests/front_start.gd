@@ -36,11 +36,26 @@ func _run() -> void:
 	kit.main = current_scene
 	kit.main.pause_when_away = false
 	kit.check(kit.page() == "home", "Boot goes straight to Home")
+	if DisplayServer.get_name() != "headless":
+		# These presses can be queued by the OS during the first shader
+		# compile. The cover is still opaque and the player sees no menu.
+		kit.pad_state(JOY_BUTTON_DPAD_RIGHT, true)
+		kit.pad_state(JOY_BUTTON_DPAD_RIGHT, false)
+		kit.key_state(KEY_SPACE, true)
+		kit.key_state(KEY_SPACE, false)
+		Input.flush_buffered_events()
+		kit.check(kit.page() == "home" and kit.main.page.at == 0 and not kit.main.wipe.busy,
+			"buttons held over from the loading screen cannot choose a game")
 	await kit.frames(10)
 	await _snap("02_handoff")
 	await kit.frames(72)
 	kit.check(opening.get_ref() == null, "Opening art retired")
 	await _snap("03_home")
+	if kit.page() != "home" or kit.main.page.at != 0:
+		kit.check(false, "the visible home page still starts at Play")
+		current_scene = null
+		await kit.finish()
+		return
 	await kit.pad(JOY_BUTTON_DPAD_RIGHT)
 	await kit.pad(JOY_BUTTON_A)
 	await kit.until(func() -> bool: return kit.page() != "home" and not kit.main.wipe.busy)

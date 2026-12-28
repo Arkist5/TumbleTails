@@ -24,9 +24,10 @@ WARDROBE = ANIMALS/"wardrobe"
 FITS = json.loads((WARDROBE/"fits.json").read_text())
 CAST = tuple(FITS)
 SETS = {"shortcake": ("roulade", "neck"), "conductor": ("whistle", "neck"),
-        "reef": ("loot", "back"), "tinbot": ("winch", "back"), "majesty": ("mantle", "neck")}
+        "reef": ("loot", "back"), "tinbot": ("winch", "back"), "majesty": ("mantle", "neck"),
+        "yeti": ("snowdome", "back")}
 EARS = {"shortcake": (.62, .94, .85), "conductor": (.75, .90, .95), "reef": (0, .02, 0),
-        "tinbot": (0, .02, 0), "majesty": (.65, .94, .91)}
+        "tinbot": (0, .02, 0), "majesty": (.65, .94, .91), "yeti": (0, .02, 0)}
 REST = np.array((.416, .333, .372))
 ARGS = {k: v for k, v in (arg.split("=", 1) for arg in sys.argv if "=" in arg)}
 LOOKS = [s for s in (ANIMALS/"looks.gd").read_text().splitlines() if "{light = " in s]

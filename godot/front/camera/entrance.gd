@@ -6,6 +6,7 @@ extends Node
 
 ## [where the camera starts, what it looks at, the bend its way up goes through].
 const SIGHTS := {
+	&"globe": [Vector3(-4.6,1.5,11.4),Vector3(.4,3.7,.0),Vector3(-9.5,6.4,20.)],
 	&"throne": [Vector3(3.36,1.95,16.14),Vector3(-.5,3.498,-4.6),Vector3(-3.9,6.43,19.7)],
 	&"factory": [Vector3(-8.49, 5.42, 12.06), Vector3(-12.57, 5.15, 3.17), Vector3(-16.5, 11.0, 19.46)],
 	&"bay": [Vector3(25.3, 1.3, 22.85), Vector3(6.06, .91, 1.65), Vector3(9.47, 8.02, 24.67)],

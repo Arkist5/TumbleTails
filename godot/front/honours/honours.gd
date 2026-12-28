@@ -13,9 +13,9 @@ const PRIZES := [
 	{id = "ball", title = "Net result", how = "Score 3 goals yourself in one Paw Ball match.", goal = 3, hue = "55ca95", icon = "ball"},
 	{id = "king", title = "Cake smuggler", how = "Deliver a king in Royal Rumpus.", goal = 1, hue = "f5944d", icon = "crown"},
 	{id = "boss", title = "Out of order", how = "Beat Grumblegear on Rowdy.", goal = 1, hue = "e66db4", icon = "boss"},
-	{id = "stickers", title = "Cover to cover", how = "Complete the sticker book.", goal = 64, hue = "30c8c0", icon = "book"},
-	{id = "adventure", title = "There and back", how = "Clear all 5 adventures.", goal = 5, hue = "49b2f2", icon = "paw"},
-	{id = "summit", title = "Top of the world", how = "Earn all 15 stars and 5 Hard clears.", goal = 20, hue = "ffa33e", icon = "star"},
+	{id = "stickers", title = "Cover to cover", how = "Collect 64 stickers.", goal = 64, hue = "30c8c0", icon = "book"},
+	{id = "adventure", title = "There and back", how = "Clear 5 adventures.", goal = 5, hue = "49b2f2", icon = "paw"},
+	{id = "summit", title = "Top of the world", how = "Earn 15 stars and 5 Hard clears.", goal = 20, hue = "ffa33e", icon = "star"},
 ]
 const KEEP := 24
 const TOTALS := ["p1", "p2", "other", "joint", "together", "run", "leader"]
@@ -163,8 +163,8 @@ func record(game: Match, passport: Passport = null) -> void:
 
 
 func travelled(passport: Passport) -> void:
-	_offer("adventure", passport.clears())
-	_offer("summit", passport.stars() + passport.clears(true))
+	_offer("adventure", mini(5, passport.clears()))
+	_offer("summit", mini(15, passport.stars()) + mini(5, passport.clears(true)))
 
 
 func _face_off(game: Match, people: Array[Fighter]) -> void:

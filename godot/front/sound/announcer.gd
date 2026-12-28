@@ -27,7 +27,7 @@ const TAKES := {
 	"trip_heart": ["trip_heart", "trip_heart2"], "trip_rescue": ["trip_rescue", "trip_rescue2"],
 	"trip_bakery": ["trip_bakery", "trip_bakery2"], "trip_express": ["trip_express", "trip_express2"],
 	"trip_bay": ["trip_bay", "trip_bay2"], "trip_factory": ["trip_factory", "trip_factory2"],
-	"trip_throne": ["trip_throne", "trip_throne2"],
+	"trip_throne": ["trip_throne", "trip_throne2"], "trip_globe": ["trip_globe", "trip_globe2"],
 }
 ## Remarks about a game that is full of moments: this many seconds between any two of them.
 const APART := 6.0

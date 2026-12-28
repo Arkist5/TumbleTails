@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; script-src 'unsafe-inline'; media-src data:">
+<title>Tumble Tails • The couch guide</title>
+<style>
+@font-face{font-family:Lilita;src:url(~lilita-one-latin-400~) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Nunito;src:url(~nunito-latin-700~) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Nunito;src:url(~nunito-latin-900~) format("woff2");font-weight:900;font-display:swap}
+:root{--ink:#12294b;--muted:#3b5572;--sun:#ffcb3a;--tide:#38ded0;--light:#f8f6ee;--rule:#b9cddd;--hot:#c42b50;--blue:#0065b4;--sheet:#fffefa;--navy:#142e53}
+*{box-sizing:border-box}
+body{margin:0;min-width:260px;color:var(--ink);font:700 17px/1.46 Nunito,"Segoe UI",sans-serif;background-color:#e7f3f5;background-image:linear-gradient(45deg,#ffffff35 25%,transparent 25%,transparent 75%,#ffffff35 75%),linear-gradient(45deg,#ffffff35 25%,transparent 25%,transparent 75%,#ffffff35 75%);background-size:16px 16px;background-position:0 0,8px 8px}
+.wrap{max-width:1088px;width:94%;margin:0 auto}
+a{color:var(--blue)}
+header{background:#0d274b;color:white;border-bottom:4px solid #0b1b33}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0 18px}
+.wordmark{display:flex;align-items:center;font:400 26px/.9 Lilita,Impact,sans-serif;letter-spacing:.4px;text-transform:uppercase;color:white;transform:rotate(-4deg);text-shadow:0 3px 0 #070c22}
+.wordmark span{display:block;color:var(--sun);font-size:34px}
+.wordmark svg{width:49px;height:49px;margin-right:10px;transform:rotate(-12deg)}
+.device,.row,nav,.bar,.timeline,.tips{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.device>span{color:#c5e8ff;font-size:14px;margin-right:4px}
+button,summary,select{font:900 15px/1.2 Nunito,"Segoe UI",sans-serif;cursor:pointer;color:var(--ink)}
+button,select{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:white;padding:9px 14px;border-radius:14px;border:2px solid var(--ink);min-height:43px;box-shadow:0 3px 0 var(--ink);transition:background .15s}
+button[aria-pressed=true],button.lit,button.cta{background:var(--sun)}
+button:hover{background:#aef1e6}button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+button:disabled{opacity:.52;cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid #007edb;outline-offset:4px}
+nav button,.device button{background:#23436c;color:white;border-color:#45658c;box-shadow:0 3px 0 #081d37}
+nav button[aria-pressed=true],.device button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.device button[aria-pressed=true]{background:var(--tide)}
+nav button:hover,.device button:hover{color:var(--ink)}
+nav{padding:2px 0 18px;gap:7px}
+nav button{flex:1;white-space:nowrap}
+main{margin-top:25px}
+section{background:var(--sheet);border:3px solid var(--ink);box-shadow:0 6px 0 #25416522;border-radius:27px;overflow:hidden}
+article,.pad{padding:clamp(18px,3.2vw,38px)}
+h1,h2,h3,p,ol,ul{margin:0}h1,h2,h3{font:400 32px/1.07 Lilita,Impact,sans-serif;text-wrap:balance}
+h1{font-size:clamp(35px,5vw,53px)}h2{font-size:clamp(26px,3vw,35px)}h3{font-size:23px}
+p{margin:.55em 0;color:var(--muted)}strong,b{font-weight:900}p strong{color:var(--ink)}
+small,.sub{font-size:14px;color:var(--muted)}
+.eyebrow{text-transform:uppercase;letter-spacing:.135em;font:900 13px/1.35 Nunito,sans-serif;color:var(--blue);margin-bottom:8px}
+.hero{display:grid;grid-template-columns:.88fr 1.12fr;align-items:stretch;background:#fff8e7;border-bottom:2px dashed var(--rule)}
+.hero figure{margin:0;min-height:267px;position:relative}
+.hero img{object-fit:cover;object-position:66% 52%;width:100%;height:100%;position:absolute;display:block}
+.hero .row{margin:19px 0 2px}
+.launch{padding-bottom:22px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:21px}
+.card>picture,.photo{display:block;margin-bottom:14px;overflow:hidden;border-radius:16px;border:2px solid var(--ink);background:#c2d4e6}
+picture img,.photo img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.card p{font-size:16px}
+kbd{display:inline-flex;align-items:center;justify-content:center;min-width:1.9em;padding:2px 6px;font:900 .9em/1.3 Nunito,"Segoe UI",sans-serif;color:white;background:var(--ink);border:1px solid #0b1a30;border-radius:7px;white-space:nowrap;box-shadow:0 2px 0 #96acc2;margin:0 2px .15em;vertical-align:baseline}
+kbd[data-color]{border-radius:20px;min-width:1.82em}
+kbd[data-color=A]{background:#087049}kbd[data-color=Y]{background:#ffd44f;color:#162841}kbd[data-color=X]{background:#1765b8}kbd[data-color=B]{background:#b52b44}
+.notice{margin-top:17px;padding:13px 17px;background:#def7f2;border-radius:13px;border-left:5px solid #198074;color:#123752}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 32px}
+.steps>div{border-top:2px dashed #c3d3df;padding-top:16px}
+.steps h3{display:flex;justify-content:space-between;align-items:center}
+.steps p{font-size:16px;margin-bottom:0}
+.bar{margin:20px 0 23px;gap:9px}.bar button{font-size:15px;flex:auto}
+.col{display:grid;grid-template-columns:1fr 1fr;gap:23px;align-items:start}
+.col.watch{grid-template-columns:minmax(0,1.7fr) minmax(200px,1fr)}
+.cinema{margin:0;border:3px solid var(--ink);border-radius:17px;background:var(--navy);overflow:hidden}
+video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--navy)}
+.transport{padding:14px 15px;color:white}
+.transport .row{gap:8px}
+.transport button,.transport select{padding:7px 11px;min-height:38px;border:none;border-radius:10px;font-size:15px}
+.timeline{flex-wrap:nowrap;font-variant-numeric:tabular-nums;font-size:14px;margin-bottom:9px}
+.timeline input{width:50%;flex:auto;cursor:pointer;accent-color:var(--sun);height:28px;margin:0}
+.timeline span{min-width:75px;text-align:right}
+#cue{color:#ffdd66;margin-left:auto;font-size:16px}
+.lamps{display:grid;gap:10px;margin-top:16px}
+.lamp{display:flex;align-items:center;justify-content:space-between;border-radius:12px;border:2px solid #a4bdd1;background:#f1f6fa;padding:11px 12px;color:var(--ink)}
+.lamp span{margin-right:auto;margin-left:12px}.lamp i{height:12px;width:12px;border:2px solid #6e879d;border-radius:50%;background:white}
+.lamp.on{border-color:var(--ink);background:var(--sun);box-shadow:0 2px 0 var(--ink)}.lamp.on i{background:var(--ink);border-color:var(--ink)}
+.lamp.on span:after{content:" ●";font-size:12px}
+.tips{margin-top:22px;padding-top:16px;border-top:2px dashed var(--rule)}
+.notes{list-style:none;margin:13px 0;padding:0}
+.notes li{padding:9px 0;border-bottom:1px dashed var(--rule)}
+.notes li:last-child{border-bottom:none}
+.notes li:before{content:"✦";color:#957001;margin-right:9px}
+details{margin-top:16px;border:2px dashed var(--rule);border-radius:16px;padding:12px 17px}
+summary{font-size:17px;line-height:1.35}
+details[open] summary{margin-bottom:13px}
+.stops details{margin-top:15px}
+.stops summary{font:400 23px/1.4 Lilita,sans-serif}
+.stops summary span{font:900 14px/1 Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-right:11px}
+.stops details[open]{background:#fff8e7;border-style:solid;border-color:#eabe42}
+.stops .notes li:before{content:"★"}
+#sheet h3{margin-top:17px}
+footer{padding:17px 0 35px}
+footer details{border:none;padding:0;margin:1em 0}
+footer summary{color:var(--muted);font-size:14px}
+pre{font:700 12px/1.5 Nunito,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.printout,[hidden]{display:none!important}
+@media(max-width:820px){.col.watch,.hero{grid-template-columns:1fr}.hero figure{height:auto;min-height:0;aspect-ratio:16/7;grid-row:1}.hero img{object-position:65% 67%}.top{align-items:flex-start}.device{justify-content:flex-end}.device>span{display:none}.cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:35% auto;gap:0 16px;align-items:start}.card picture{grid-row:1/4;margin:0}.card h3{margin:0}.card p{margin-bottom:0}.col{grid-template-columns:1fr 1fr;gap:17px}.bar button{flex-basis:29%}.wordmark svg{display:none}}
+@media(max-width:620px){body{font-size:16px}.wrap{width:94%}.top{align-items:center;gap:13px}.wordmark{font-size:18px}.wordmark span{font-size:23px}.device{gap:4px}.device button{padding:6px 8px;min-height:36px;font-size:13px;border-width:1px;border-radius:10px}nav{gap:6px}nav button{flex-basis:30%;min-height:36px;font-size:14px;padding:6px}main{margin-top:17px}.steps,.col{grid-template-columns:1fr}.bar{gap:7px}.bar button{flex-basis:43%;padding:6px 8px;font-size:14px}.card{display:block}.card picture{margin-bottom:12px}.transport{padding:10px}.transport .row{gap:6px}.transport button,.transport select{font-size:14px;padding:7px}.stops summary span{display:block;margin:5px 0}#cue{font-size:14px}.stops details{padding:13px}.hero figure{aspect-ratio:16/8}.hero .row button{padding:8px 10px}.notice{padding:12px}.stops .col{gap:0}}
+@media(max-width:365px){.wordmark{display:none}.device{margin:auto}nav button{font-size:13px}.wrap{width:96%}section{border-radius:19px}article,.pad{padding:14px}.bar button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){button{transition:none!important}}
+@media print{@page{margin:13mm}body{background:white;font-size:11pt;color:black}.wrap{width:100%}header,footer,main{display:none!important}.printout{display:block!important}.printout h1{font-size:25pt}.printout p{color:black}.printout table{width:100%;border-collapse:collapse;margin:15px 0}.printout td,.printout th{text-align:left;border-bottom:1px solid #bbb;padding:4px}.printout h3{font-size:15pt;margin-top:14px}}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="top">
+<div class="wordmark"><svg viewBox="0 0 60 60" aria-hidden="true" fill="#ffcc36"><ellipse cx="12" cy="23" rx="7" ry="10" transform="rotate(-21,12,23)"/><ellipse cx="26" cy="14" rx="7" ry="10"/><ellipse cx="43" cy="16" rx="7" ry="10" transform="rotate(20,43,16)"/><ellipse cx="53" cy="31" rx="6" ry="9" transform="rotate(29,53,31)"/><path d="M30 26C39 26 51 43 45 51S34 51 27 51 14 57 9 50C2 40 21 26 30 26"/></svg><div>Tumble<span>Tails</span></div></div>
+<div class="device" role="group" aria-label="Your controls"><span>Show buttons for</span><button data-device="0">Xbox</button><button data-device="1" aria-label="Left half of the keyboard">WASD</button><button data-device="2" aria-label="Right half of the keyboard">Arrows</button></div>
+</div>
+<nav aria-label="Guide pages"></nav>
+</div></header>
+<div class="wrap"><main><section id="page" aria-label="Guide"></section></main>
+<footer><div class="row"><button id="print">Print both players’ controls</button><span class="sub">Christmas edition · Works offline · Local play for one or two</span></div>
+<details><summary>About this guide and font credits</summary><p>These photos and six silent demonstrations were recorded inside Tumble Tails. The buttons change here to help you read along. Change the game’s settings inside the game. This guide doesn’t read or write save files.</p><pre>~licenses~</pre></details></footer>
+<div class="printout"></div>
+</div><script type="application/json" id="book">~book~</script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const book=JSON.parse($("#book").textContent);
+$("#book").remove();
+const words=["Start here","Controls","Moves","Games","Adventure","Keepsakes"];
+const keymap={
+ stick:["Left stick","WASD","Arrows"],jump:["Y","Space","I"],run:["LT","Left Shift","Right Shift"],
+ grab:["RT","E","O"],guard:["RB","X","B"],punch:["X","F","J"],kick:["A","G","K"],
+ headbutt:["B","H","L"],look:["Right stick","Q / R","U / P"],pause:["Menu","Esc","Esc"],
+ emotes:["D-pad","1 – 4","7 – 0"],view:["View","C","C"],ok:["A","Space","I"],back:["B","H / Esc","L / Esc"],
+ more:["Y","E","O"],prev:["LB","Q","U"],next:["RB","R","P"],alt:["X","F","J"],hold_punch:["X","F","J"]
+};
+let dev=0, tab=0, move=0, match=4, frame=0, callback=null;
+const page=$("#page"), esc=value=>String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+function key(name,side=dev){
+ const map=keymap[name];if(!map) return "";
+ const val=map[side],color=side===0&&/^[XYAB]$/.test(val)?' data-color="'+val+'"':"";
+ return '<kbd data-key="'+name+'"'+color+'>'+esc(val)+'</kbd>';
+}
+function photo(id,alt){
+ return '<picture data-art="'+id+'"><img alt="'+esc(alt)+'"></picture>';
+}
+function photos(){all("[data-art]").forEach(el=>el.querySelector("img").src=book.art[el.dataset.art])}
+function items(list){return '<ul class="notes">'+list.map(([name,t])=>'<li>'+key(name)+' '+esc(t)+'</li>').join("")+'</ul>'}
+function flag(t){return '<div class="eyebrow">'+esc(t)+'</div>'}
+function note(t){return '<div class="notice">'+t+'</div>'}
+function turn(id,t){return '<button data-go="'+id+'">'+esc(t)+'</button>'}
+function choice(list,selected,kind){return '<div class="bar" role="group" aria-label="'+(kind==="game"?"Games":"Lessons")+'">'+list.map((t,i)=>'<button data-'+kind+'="'+i+'" aria-pressed="'+(i===selected)+'">'+esc(t)+'</button>').join("")+'</div>'}
+function block(id,title,copy){return '<div class="card">'+photo(id,title)+'<h3>'+title+'</h3><p>'+copy+'</p></div>'}
+function start(){
+ return '<div class="hero"><article>'+flag("The couch guide")+'<h1>Pick your paws.</h1>'+
+ '<p>Open <strong>Tumble Tails.exe</strong>. Pick <strong>Play</strong> for a match or <strong>Adventure</strong> for the birthday trail. Press '+key("ok")+' to choose.</p>'+
+ '<p>At the animal lineup, a second player can join with <strong>A</strong> on a controller, <strong>Space</strong> on the left keyboard or <strong>I</strong> on the right.</p>'+
+ '<div class="row">'+turn(1,"My buttons")+turn(2,"Watch a move")+'</div></article>'+
+ '<figure><img id="party" alt="Five plush animals under the rainbow on the home stage"></figure></div>'+
+ '<article class="launch">'+flag("Three ways to start")+'<div class="cards">'+
+ block("castle","Steal a king","Choose <strong>Play → Royal Rumpus</strong>. Bring a friend to the river. Pass the hamster over the chocolate while your teammate holds "+key("grab")+" to catch him.")+
+ block("bakery","Try a heist","Choose <strong>Adventure</strong>. Take a bell each, then meet at the cake. Carry it to the van. One of you can keep the baker busy.")+
+ block("ball_play","Pick a rivalry","Choose <strong>Play → Paw Ball</strong>. Set the teams in Options. Use "+key("kick")+" to shoot. A friend on the other side can move your keeper.")+
+ '</div>'+note('<strong>First time together?</strong> Choose your animals, open the closet with '+key("more")+' before you’re ready, then confirm with '+key("ok")+'. On setup or the chapter map, '+key("more")+' changes the camera. Try Follow for your own view or Shared to see the whole fight.')+'</article>';
+}
+function controls(){
+ let rows=book.combat.map(([title,cap,info])=>'<div><h3>'+esc(title)+' '+key(cap)+'</h3><p>'+esc(info)+'</p></div>').join("");
+ return '<article>'+flag("In a match")+'<h1>Know your buttons</h1><p>Use Xbox, WASD or Arrows above to change every prompt. In menus, choose with '+key("ok")+' and go back with '+key("back")+'.</p><div style="margin-top:20px" class="steps">'+rows+'</div>'+
+ note('<b>Lost your bearings?</b> Press '+key("view")+' in a fight to adjust the camera, then again to save.'+(dev===0?' Click the right stick to face forward. Click and hold the left stick to run, or use LT.':' Use the Shift key on your own half of the keyboard.'))+
+ '<div id="sheet">'+[2,3,4].map(i=>'<details><summary>'+esc(book.extras[i][0])+'</summary>'+items(book.extras[i][5])+'<p>'+esc(book.extras[i][6])+'</p></details>').join("")+'</div>'+
+ '<div class="tips">'+turn(2,"See the timing")+'<span>Try all six moves in the practice ring.</span></div></article>';
+}
+function moves(){
+ const lesson=book.moves[move],hint=book.tips[move],film=book.films[move];
+ const names=[["First tap","Second tap"],["Hold","Release"],["Run","Kick"],["Hold","Throw"],["Block"],["Block"]][move];
+ const lamps=names.map((label,i)=>'<div class="lamp">'+key(film.spans[i]?.[0]||"punch")+'<span>'+label+'</span><i aria-hidden="true"></i></div>').join("");
+ return '<article>'+flag("Practice ring  /  Six lessons")+'<h1>Watch the paws</h1><p>These are real moves at half speed. The gold buttons show what to press. Pause and use the arrows below to step one frame at a time.</p>'+
+ choice(book.moves.slice(0,6).map(x=>x.title),move,"lesson")+
+ '<div class="col watch"><figure class="cinema"><video muted playsinline preload="auto" aria-label="Silent demo of '+esc(lesson.title)+'"></video><figcaption class="transport"><div class="timeline"><input id="seek" type="range" aria-label="Frame" value="0" min="0" max="'+(film.frames-1)+'"><span id="counter"></span></div>'+
+ '<div class="row"><button id="play" class="cta">Play</button><button id="before" aria-label="Previous frame">−1</button><button id="after" aria-label="Next frame">+1</button>'+
+ '<select aria-label="Playback speed" id="rate"><option value=".5">¼ speed</option><option value="1" selected>½ speed</option><option value="2">Full speed</option></select><span id="cue"></span></div></figcaption></figure>'+
+ '<div><h2>'+esc(lesson.title)+'</h2><p>'+esc(hint[2])+'</p><div class="lamps">'+lamps+'</div><p>'+esc(hint[3])+'</p><div class="row"><button id="at">Show the moment</button></div></div></div>'+
+ '<p hidden id="movieError" role="alert">This viewer can’t play the film. Open this file in Edge or Chrome, or watch in the game under How to play → Moves.</p>'+
+ note('<b>Now try it.</b> From Home, open <b>How to play → Moves</b>. Choose '+esc(lesson.title)+' and press '+key("alt")+' to go straight to the ring. '+key("prev")+' resets the animals. For a second player, choose Free sparring.')+'</article>';
+}
+function paint(n){
+ const film=book.films[move];
+ frame=Math.max(0,Math.min(film.frames-1,Math.round(n)));
+ $("#seek").value=frame;$("#counter").textContent=(frame+1)+" / "+film.frames;
+ $("#before").disabled=frame===0;$("#after").disabled=frame===film.frames-1;
+ let cue="";
+ for(const [f,word] of film.cues) if(frame>=f)cue=word;
+ $("#cue").textContent=frame>=film.landed&&frame<film.landed+15?book.moves[move].done:cue;
+ all(".lamp").forEach((el,i)=>{
+   const span=film.spans[i];
+   const lit=span?frame>=span[1]&&frame<span[2]:frame>=film.spans[0][2]&&frame<film.landed;
+   el.classList.toggle("on",lit);
+ });
+}
+function closeFilm(){
+ const film=$("video");if(!film)return;
+ if(callback!=null&&film.cancelVideoFrameCallback)film.cancelVideoFrameCallback(callback);
+ callback=null;film.pause();film.removeAttribute("src");film.load();
+}
+function cinema(){
+ const v=$("video"), f=book.films[move], seek=$("#seek"), play=$("#play");
+ const alive=()=>v.isConnected&&v===$("video");
+ const jump=n=>{v.pause();paint(n);v.currentTime=(frame+.06)/30};
+ const watch=(when,meta)=>{if(!alive())return;if(!v.paused)paint(meta.mediaTime*30);callback=v.requestVideoFrameCallback(watch)};
+ if(v.requestVideoFrameCallback)callback=v.requestVideoFrameCallback(watch);
+ else v.ontimeupdate=()=>{if(alive()&&!v.paused)paint(v.currentTime*30)};
+ v.onplay=()=>play.textContent="Pause";
+ v.onpause=()=>play.textContent="Play";
+ v.onended=()=>{if(alive()){paint(f.frames-1);play.textContent="Replay"}};
+ v.onerror=()=>{if(alive()&&v.hasAttribute("src"))$("#movieError").hidden=false};
+ v.muted=true;v.src=f.file;
+ seek.oninput=()=>jump(+seek.value);
+ $("#before").onclick=()=>jump(frame-1);$("#after").onclick=()=>jump(frame+1);
+ $("#at").onclick=()=>jump(move===1?f.spans[0][2]:f.spans.at(-1)[1]);
+ $("#rate").onchange=()=>v.playbackRate=+$("#rate").value;
+ play.onclick=async()=>{
+   if(!v.paused){v.pause();return}
+   if(v.ended||frame>=f.frames-1)v.currentTime=0;
+   try{await v.play()}catch(e){if(alive()&&e.name!=="AbortError")$("#movieError").hidden=false}
+ };
+ paint(0);
+}
+function games(){
+ const [title,icon,job,steps,end]=book.games[match],extra=book.extras[5];
+ const pic=["stand_late","stand_late","stand_late","ball_play","castle","boss_play","ball_play"][match];
+ return '<article>'+flag("Play  /  Choose a game")+'<h1>What wins the round?</h1>'+choice(book.games.map(g=>g[0]),match,"game")+
+ '<div class="col"><div>'+photo(pic,["The bell at the ruins","An arena for Crown Rush","An arena for Tick-Tock Tail","The Paw Ball pitch","Cake castles across the river","Grumblegear in his toy box","Paw Ball in Party Mix"][match])+'<p class="notice">'+esc(end)+'</p></div><div><h2>'+esc(title)+'</h2><p>'+esc(job)+'</p>'+items(steps)+'</div></div>'+
+ (match===4?'<hr style="border:0;border-top:2px dashed #b9cddd;margin:22px 0"><h2>Storm the castle</h2><p>'+esc(extra[4])+' A very full king can burp his guards right off their feet.</p>'+items(extra[5])+note(esc(extra[6])+' In the last minute, listen for the alarms and watch for falling walls.'):'')+
+ (match<3?'<details><summary>Six arenas and what to watch for</summary><ul class="notes">'+book.levels.map(a=>'<li><b>'+esc(a.title)+'</b> · '+esc(a.tip)+'</li>').join("")+'</ul></details>':'')+
+ '<div class="tips">'+turn(1,"Check my buttons")+'<span>During play, pause with '+key("pause")+' and use '+key("alt")+' for the rules.</span></div></article>';
+}
+function journey(){
+ const play=[
+ 'Head up the ramps. Split up to punch both bells. Hold grab while you run the cake back to the lettering on the van.',
+ 'A guard on the roof slows you down. Throw them clear, jump the gaps and punch the engine bell. Watch for swinging signals.',
+ 'Hold block right beside a leak. A loaded cannon glows. Punch it before the pirate shot lands. Your partner can defend the deck.',
+ 'Hit a red switch, then leave the ring. Watch your footing when the belts speed up. If a claw grabs your friend, stay clear of the next stamp.',
+ 'Jump the rings, wait for the crown to open and hit the heart. Keep an escape route on the remaining floor.'
+ ];
+ return '<article>'+flag("The birthday trail")+'<h1>Five stops, one team</h1><p>Start on Normal, alone or together. Hold '+key("guard")+' beside a fallen friend to help them up. Win for the next stop and an outfit. Press '+key("alt")+' on a cleared chapter to try Hard.</p>'+
+ note('<b>Three stars per stop.</b> Only wins add stars. Collect them on different trips. The map remembers your best haul across wins.')+
+ '<p>Open a chapter to see its picture, hints and star goals. Leave it folded to keep the surprise.</p><div class="stops">'+book.stops.map((s,i)=>
+ '<details><summary><span>Stop 0'+(i+1)+'</span>'+esc(s.title)+'</summary><div class="col"><div>'+photo(s.id,s.title)+'<p><strong>'+esc(s.reward)+'</strong> outfit</p></div><div><h3>'+esc(s.job)+'</h3><p>'+play[i]+'</p><ul class="notes">'+s.stars.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div></div>'+note('<strong>On Hard</strong> · '+esc(s.hard_tip))+'</details>').join("")+'</div>'+
+ '<div class="tips">'+turn(5,"Keepsakes")+'<span>Save a clip from the results or a photo after the finale.</span></div></article>';
+}
+function keepsakes(){
+ return '<article>'+flag("After the match")+'<h1>Play that back</h1><p>Look for Highlights on the results screen. Up to four clips make the cut. Save a favorite before you leave the results.</p>'+
+ '<div class="steps" style="margin:21px 0">'+[
+ ["Watch again",key("more"),"Open the reel. Press again to restart the current clip."],
+ ["Pause the action",key("ok"),"Use left and right to switch clips."],
+ ["Save a film",key("alt"),"Let it finish saving. Press again to open the folder. Look under Videos or Movies → Tumble Tails."],
+ ["Settle the score",key("more"),"In Trophies, switch to Rivalry. Wins follow P1 and P2 even when you swap animals."]].map(([t,k,d])=>'<div><h3>'+t+' '+k+'</h3><p>'+d+'</p></div>').join("")+'</div>'+
+ '<details><summary>Party photos after the finale</summary><p>Press '+key("view")+' on the chapter map to open Party Photos. Each player can choose a pose with '+key("alt")+'. Go left or right to change frames. Use '+key("ok")+' to save, '+key("view")+' to see the folder, or '+key("back")+' to return to the map.</p><p>Look under Pictures → Tumble Tails.</p></details>'+
+ '<details><summary>Files, saves and sound</summary><p>The Christmas edition on Windows keeps progress under <strong style="overflow-wrap:anywhere">%APPDATA%\\Godot\\app_userdata\\Tumble Tails Christmas</strong>. Clips or Photos in that folder are the fallback if your media folders aren’t available.</p><p>Use the game’s Settings to adjust the music, announcer and captions. Highlights are AVI files with stereo sound.</p></details>'+
+ note('A controller came loose? Reconnect it while the game is waiting. Pick a replacement only if you mean to switch. If you let a bot play that seat, the other player gets the whole screen.')+'</article>';
+}
+function printCard(){
+ let rows=book.combat.filter(([l,b])=>b!=="hold_punch").map(([name,id])=>[name,...keymap[id]]);
+ rows.push(["Choose / join",...keymap.ok],["Go back",...keymap.back],["Camera options",...keymap.view],["Closet / reel",...keymap.more],["Save a clip",...keymap.alt]);
+ return '<h1>Tumble Tails • Couch controls</h1><p>Choose Play or Adventure. Join at the animal lineup. Change cameras on the map or match setup with Y, E or O.</p><table><thead><tr><th>Action</th><th>Xbox</th><th>Left keyboard</th><th>Right keyboard</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(k=>'<td>'+esc(k)+'</td>').join("")+'</tr>').join("")+'</tbody></table><h3>Three tricks</h3><p>Hold punch and let go when your paw sparkles. Hold grab until your rival is overhead, then punch to throw. If someone picks you up, tap block just as you rise.</p><h3>Two players</h3><p>Hold block near a fallen friend in Adventure. In Royal Rumpus, aim at a teammate, punch to pass the king and hold grab to catch.</p>';
+}
+function draw(){
+ closeFilm();
+ all("nav button").forEach((el,i)=>el.setAttribute("aria-pressed",i===tab));
+ page.innerHTML=[start,controls,moves,games,journey,keepsakes][tab]();
+ if($("#party"))$("#party").src=book.art.home;
+ photos();
+ if(tab===2)cinema();
+}
+function device(n){
+ dev=n;all("[data-device]").forEach((el,i)=>el.setAttribute("aria-pressed",i===dev));
+ if(tab===1) {const open=all("main details").map(d=>d.open);draw();all("main details").forEach((d,i)=>d.open=open[i]);return}
+ all("kbd[data-key]").forEach(el=>el.outerHTML=key(el.dataset.key));
+}
+$("nav").innerHTML=words.map((t,i)=>turn(i,t)).join("");
+$(".printout").innerHTML=printCard();
+$("#print").onclick=()=>window.print();
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ const t=b.dataset;
+ if(t.device!==undefined)device(+t.device);
+ if(t.go!==undefined){tab=+t.go;draw();window.scrollTo(0,0);if(e.detail===0)all("nav button")[tab].focus({preventScroll:true})}
+ if(t.lesson!==undefined){move=+t.lesson;draw();all("[data-lesson]")[move].focus({preventScroll:true})}
+ if(t.game!==undefined){match=+t.game;draw();all("[data-game]")[match].focus({preventScroll:true})}
+});
+device(0);draw();
+</script></body></html>

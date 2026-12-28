@@ -1,5 +1,5 @@
 extends "res://art/stickers/shoot_stickers.gd"
-## Five portraits for the travel tickets. Run at --resolution 1080x1080
+## Six portraits for the travel tickets. Run at --resolution 1080x1080
 ## --fixed-fps 60 -s art/stickers/shoot_ports.gd and then from godot/
 ## sh art/stickers/build_stickers.sh ports. All models are from play.
 
@@ -47,6 +47,7 @@ func _run() -> void:
 			2: _bay(scene)
 			3: _factory(scene)
 			4: _palace(scene)
+			5: _globe(scene)
 		for i in 28:
 			await process_frame
 			for actor in cast:
@@ -130,3 +131,14 @@ func _palace(scene: Node3D) -> void:
 	king.dress(intent)
 	scene.scale = Vector3.ONE*.444
 	scene.position.y = -.324
+
+
+func _globe(scene: Node3D) -> void:
+	var yeti: Node3D = load("res://adventure/globe/flurry.gd").new()
+	scene.add_child(yeti)
+	yeti.build()
+	var moves: GDScript = load("res://adventure/globe/flurry_move.gd")
+	var intent: Dictionary = moves.new(moves.Kind.GREET,0,false,Vector3.ZERO,Vector3.BACK,.0).picture(.62,.9)
+	yeti.dress(intent)
+	scene.scale = Vector3.ONE*.46
+	scene.position.y = -.2

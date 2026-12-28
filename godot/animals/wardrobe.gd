@@ -39,7 +39,7 @@ const PIECES := {
 	&"bee": {name = "Bee suit", slot = &"back", tail = 1.45, flap = [34.0, 0.30, -0.10]},
 	&"jetpack": {name = "Jetpack", slot = &"back", tail = 1.45, flame = true},
 	&"key": {name = "Wind-up key", slot = &"back", tail = 1.45, spin = [Vector3.BACK, 1.6, 1.8]},
-	# These five sets only come home from the Adventure map.
+	# These sets only come home from the Adventure map.
 	&"shortcake": {name = "Strawberry stack", slot = &"head", adventure = true, ears = [0.62, 0.94], ears_of = {1: [0.85, 1.0]}, soft = [145.0, 7.0, 0.105, 0.006], tip = [Vector3(0, 0.34, 0), Vector3(0.035, 0.79, 0)]},
 	&"roulade": {name = "Pastry scarf", slot = &"face", adventure = true, neck = true, soft = [65.0, 5.4, 0.14, 0.012], tip = [Vector3(0.048, -0.05, 0.29), Vector3(0.138, -0.31, 0.36)]},
 	&"conductor": {name = "Conductor cap", slot = &"head", adventure = true, ears = [0.75, 0.90], ears_of = {1: [0.95, 1.0]}},
@@ -50,6 +50,8 @@ const PIECES := {
 	&"winch": {name = "Claw machine", slot = &"back", adventure = true, tail = 1.45, soft = [87.0, 6.0, 0.11, 0.003], tip = [Vector3(0, 0.12, -0.32), Vector3(0, -0.18, -0.35)]},
 	&"majesty": {name = "Bobbin’s crown", slot = &"head", adventure = true, ears = [0.65, 0.94], ears_of = {1: [0.91, 1.0]}},
 	&"mantle": {name = "Royal mantle", slot = &"back", adventure = true, neck = true, cape = true, tail = 1.45, tip = [Vector3(0, 0, -0.25), Vector3(0, -0.54, -0.43)]},
+	&"yeti": {name = "Yeti hood", slot = &"head", adventure = true, ears = [0.0, 0.02], soft = [96.0, 6.0, 0.10, 0.003], tip = [Vector3(0, 0.52, 0), Vector3(0.04, 0.74, 0)]},
+	&"snowdome": {name = "Snow globe backpack", slot = &"back", adventure = true, tail = 1.45},
 }
 
 ## Whose own accessory sits on the head, and whose round the neck. A new piece there replaces it.
@@ -153,7 +155,7 @@ static func tall(outfit: Dictionary) -> float:
 static func model(id: StringName) -> Node3D:
 	var made: Node3D = scene(id).instantiate()
 	for part: MeshInstance3D in made.find_children("*", "MeshInstance3D", true, false):
-		part.material_override = glass() if id == &"bubble" and String(part.name).begins_with("glass") else cloth()
+		part.material_override = glass() if id in Worn.GLAZED and String(part.name).begins_with("glass") else cloth()
 	return made
 
 

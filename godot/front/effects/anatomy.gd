@@ -1,17 +1,10 @@
 class_name Anatomy
-## Finds bones on any fighter without knowing how it is built. Falls back to the chest.
-
-static var _skeletons: Dictionary[int, Skeleton3D] = {}
+## Bone positions on a fighter or a menu stand-in. Falls back to the chest.
 
 
+## The skin owns these bones for exactly as long as we need them.
 static func skeleton(fighter: Fighter) -> Skeleton3D:
-	var id := fighter.get_instance_id()
-	if not _skeletons.has(id) or not is_instance_valid(_skeletons[id]):
-		var found := fighter.find_children("*", "Skeleton3D", true, false)
-		if found.is_empty():
-			return null
-		_skeletons[id] = found[0]
-	return _skeletons[id]
+	return fighter.skin.skeleton if is_instance_valid(fighter.skin) else null
 
 
 static func at(fighter: Fighter, bone: StringName) -> Vector3:

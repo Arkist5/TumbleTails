@@ -14,6 +14,7 @@ const ALERT := 3.5
 const HARD_ALERT := 2.8
 
 var train: NightTrain
+var coat := SnowCoat.new()
 var signals: Array[SignalSweep] = []
 var punches: Array[TicketPunch] = []
 var bell := CounterBell.new()
@@ -58,6 +59,7 @@ func prepare() -> void:
 
 
 func start() -> void:
+	coat.clear()
 	tail = 0
 	tickets = 0
 	lost = 0
@@ -234,6 +236,8 @@ func warning_time() -> float:
 
 
 func advance(dt: float) -> void:
+	for animal in game.living():
+		coat.step(animal, 0.9, sparks, dt)
 	for animal in team:
 		if not active(animal) or not animal.is_grounded():
 			continue

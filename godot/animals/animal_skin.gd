@@ -46,6 +46,7 @@ var _look_at := Vector3.ZERO
 var _look_left := 0.0
 var _wet := 0.0
 var _dipped := 0.0
+var _snowy := 0.0
 var _time := 0.0
 var _swing := Vector3.ZERO
 var _swing_speed := Vector3.ZERO
@@ -157,6 +158,12 @@ func set_dipped(amount: float) -> void:
 	_dipped = clampf(amount, 0.0, 1.0)
 	_soak(&"dipped", _dipped)
 	set_wet(minf(1.0, amount * 1.6))
+
+
+## Snow caught in the fur.
+func set_snowy(amount: float) -> void:
+	_snowy = clampf(amount, 0.0, 1.0)
+	_soak(&"snowy", _snowy)
 
 
 func _soak(what: StringName, amount: float) -> void:

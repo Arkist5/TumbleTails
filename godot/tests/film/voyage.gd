@@ -198,6 +198,8 @@ func _go() -> void:
 				torn=trip.plan.torn,rings=trip.hits.wave_hits,jumps=trip.hits.skipped,
 				perfect=trip.hits.perfect,blocked=trip.hits.blocked,slapped=trip.hits.slapped,
 				swept=trip.hits.swept,crushed=trip.hits.flattened,stars=trip.hits.hit_stars}
+	if chapter_id=="globe":
+		runs.snow = {act=trip.plan.act+1,left=trip.plan.grit,giants=trip.plan.giants,tally=trip.tally_of}
 	if watch:
 		runs.camera = watch.result
 	print("VOYAGE ", JSON.stringify(runs))
@@ -278,6 +280,12 @@ func _print_state() -> void:
 		var m: RefCounted = trip.plan.cue
 		words += " %s %.2f/%.2f aim(%.1f %.1f) gaps %d" % [m.Kind.keys()[m.kind],trip.plan.clock,
 				m.due,m.goal.x,m.goal.z,trip.stage.court.gone]
+	if chapter_id == "globe":
+		var m: RefCounted = trip.plan.move
+		words += " %s %.1f/%.1f act %d left %d balls" % [m.Kind.keys()[m.kind],trip.plan.clock,m.due,trip.plan.act+1,trip.plan.grit]
+		for ball: Node3D in trip.stage.balls:
+			if ball.state == ball.State.FREE:
+				words += " %.2f(%.0f %.0f)%s" % [ball.radius,ball.position.x,ball.position.z,"*" if ball.hot > .0 else ""]
 	if chapter_id == "express":
 		for guard: Node3D in trip.guards:
 			if trip.active(guard):

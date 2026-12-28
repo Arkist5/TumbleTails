@@ -4,6 +4,8 @@ extends RefCounted
 ## behind on two loose points, wings flap, and anything that turns, turns.
 
 const JUMPED := 1.5
+## Pieces with a node that is drawn see-through.
+const GLAZED: Array[StringName] = [&"bubble", &"snowdome"]
 
 var id: StringName
 var meshes: Array[MeshInstance3D] = []
@@ -75,9 +77,9 @@ func _hold(animal: int, anchor: String) -> Node3D:
 
 func _take(mesh: MeshInstance3D, part: String) -> void:
 	meshes.append(mesh)
-	mesh.material_override = Wardrobe.glass() if part == "glass" and id == &"bubble" else Wardrobe.cloth()
+	mesh.material_override = Wardrobe.glass() if part == "glass" and id in GLAZED else Wardrobe.cloth()
 	match part:
-		"glass" when id == &"bubble":
+		"glass" when id in GLAZED:
 			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		"wing_L", "wing_R":
 			_wings.append(mesh)

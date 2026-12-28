@@ -1,6 +1,6 @@
 class_name PortLights
 extends SubViewport
-## Five handmade ports, one clear render target. Draw any slice like a stamp.
+## Handmade ports, one clear render target. Draw any slice like a stamp.
 ## Their time only runs while the map is on screen.
 
 const MODEL := "res://adventure/chart/ports.glb"
@@ -101,6 +101,6 @@ func advance(delta: float, chosen: int) -> void:
 
 func stamp(canvas: CanvasItem, index: int, area: Rect2, tint: Color) -> void:
 	if not islands:
-		canvas.draw_texture_rect(Icons.get_icon(["gift", "bell", "fish", "robot", "crown"][index], Look.SUN), area.grow(-60), false)
+		canvas.draw_texture_rect(Icons.get_icon(["gift", "bell", "fish", "robot", "crown", "gift"][index], Look.SUN), area.grow(-60), false)
 		return
 	canvas.draw_texture_rect_region(get_texture(), area, Rect2(index * CELL, 0, CELL, CELL), tint)

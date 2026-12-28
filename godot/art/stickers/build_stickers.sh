@@ -33,6 +33,7 @@ if [ "${1-}" = ports ]; then
 	make port_bay 2 15bba8
 	make port_factory 1 f8ae3d
 	make port_throne 2 a36cde
+	make port_globe 0 5fb9ea
 	exit
 fi
 n=0

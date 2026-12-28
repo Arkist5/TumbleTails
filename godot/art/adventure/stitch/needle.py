@@ -176,13 +176,14 @@ def welded(part):
         setattr(part, attr, np.asarray(getattr(part, attr))[index])
 
 
-def export(name, anchor, parts, dry=False):
-    for q in parts:
+def export(name, anchor, parts, dry=False, glass=()):
+    """Anything in glass becomes a second node, which the wardrobe draws see-through."""
+    for q in [*parts, *glass]:
         welded(q)
         assert np.isfinite(q.p).all() and np.isfinite(q.n).all()
         assert np.linalg.norm(q.n, axis=1).min() > .95, (name, q.kind, q.p.mean(0))
         assert np.isfinite(q.sway).all() and q.sway.min() >= 0 and q.sway.max() <= 1
-    count = sum(len(f)-2 for p in parts for f in p.faces)
+    count = sum(len(f)-2 for p in [*parts, *glass] for f in p.faces)
     print(f"{name:12} {count:5} triangles, {len(parts):3} sewn forms", flush=True)
     assert 0 < count <= 12000, f"{name} exceeds wardrobe budget"
     if dry:
@@ -190,4 +191,7 @@ def export(name, anchor, parts, dry=False):
     body = {"skull": wardrobe.HEAD, "neck": wardrobe.NECK, "back": wardrobe.BACK}[anchor]
     path = str(ART.parent/"animals"/"wardrobe"/(name+".glb"))
     node = "hat" if anchor == "skull" else name+"-at-"+anchor
-    assert count == write(path, {node: parts}, body)
+    nodes = {node: parts}
+    if glass:
+        nodes["glass-at-"+anchor] = list(glass)
+    assert count == write(path, nodes, body)

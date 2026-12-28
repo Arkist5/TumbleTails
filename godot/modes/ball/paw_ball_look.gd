@@ -4,6 +4,7 @@ extends Node3D
 ## under it so a high ball can still be read.
 
 const LIFE := 0.34
+const TRAIL_SAMPLES := 64
 const TEAMS: Array[Color] = [Color("49a2ff"), Color("ff5058")]
 
 var ball: PawBall
@@ -14,7 +15,9 @@ var swell := 1.0
 var _mesh := MeshInstance3D.new()
 var _ring := MeshInstance3D.new()
 var _trail := MeshInstance3D.new()
-var _ribbon := ImmediateMesh.new()
+var _ribbon := ShaderMaterial.new()
+var _path := PackedVector4Array()
+var _lit := false
 var _way := Vector3.UP
 var _flat := 0.0
 var _flat_speed := 0.0
@@ -41,22 +44,31 @@ func _init() -> void:
 	_ring.material_override = ParkLook.shared("spot")
 	_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_ring)
-	_trail.mesh = _ribbon
+	# Build the surface with the pitch. A fast shot updates its centre
+	# line without rebuilding two meshes or compiling a new material.
+	var strip := ArrayMesh.new()
+	var vertices := PackedVector3Array()
+	for index in TRAIL_SAMPLES:
+		vertices.append(Vector3(index, -1, 0))
+		vertices.append(Vector3(index, 1, 0))
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	strip.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLE_STRIP, arrays)
+	_trail.mesh = strip
 	_trail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_trail.custom_aabb = AABB(Vector3.ONE * -60.0, Vector3.ONE * 120.0)
-	var paint := StandardMaterial3D.new()
-	paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	paint.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	paint.vertex_color_use_as_albedo = true
-	paint.vertex_color_is_srgb = true
-	paint.cull_mode = BaseMaterial3D.CULL_DISABLED
-	paint.disable_fog = true
-	_trail.material_override = paint
+	_ribbon.shader = preload("res://modes/ball/shaders/shot.gdshader")
+	_path.resize(TRAIL_SAMPLES)
+	_ribbon.set_shader_parameter(&"path", _path)
+	_ribbon.set_shader_parameter(&"radius", PawBall.RADIUS)
+	_trail.material_override = _ribbon
 	add_child(_trail)
 
 
 func settle() -> void:
 	_points.clear()
+	_put_away()
 	_flat = 0.0
 	_flat_speed = 0.0
 	_hot = 0.0
@@ -121,24 +133,25 @@ func _draw_trail(at: Vector3, delta: float) -> void:
 	_hot = maxf(0.0, _hot - delta * 0.55)
 	while _points and _clock - float(_points[0][1]) > LIFE:
 		_points.pop_front()
-	_ribbon.clear_surfaces()
 	if _points.size() < 3:
+		_put_away()
 		return
-	var eye := get_viewport().get_camera_3d()
-	if eye == null:
-		return
-	# A soft wide band in the shooter's colour and a bright one inside it.
-	for layer: Array in [[0.74, 0.5, _tint], [0.34, 0.85, _tint.lerp(Color.WHITE, 0.75)]]:
-		_ribbon.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
-		for index in _points.size():
-			var here: Vector3 = _points[index][0]
-			var next: Vector3 = _points[mini(index + 1, _points.size() - 1)][0]
-			var before: Vector3 = _points[maxi(index - 1, 0)][0]
-			var side := (next - before).cross(eye.global_position - here).normalized()
-			var fresh := 1.0 - (_clock - float(_points[index][1])) / LIFE
-			var colour: Color = layer[2]
-			colour.a = float(layer[1]) * fresh * fresh * float(_points[index][2])
-			for edge: float in [-1.0, 1.0]:
-				_ribbon.surface_set_color(colour)
-				_ribbon.surface_add_vertex(here + side * edge * PawBall.RADIUS * float(layer[0]) * (0.25 + 0.75 * fresh))
-		_ribbon.surface_end()
+	# Keep the full tail in slow motion and on displays over 180 Hz.
+	var count := mini(_points.size(), TRAIL_SAMPLES)
+	var stride := float(_points.size() - 1) / float(count - 1)
+	for i in count:
+		var point := _points[roundi(i * stride)]
+		var centre: Vector3 = point[0]
+		var fresh := clampf(1.0 - (_clock - float(point[1])) / LIFE, 0.0, 1.0)
+		_path[i] = Vector4(centre.x, centre.y, centre.z, fresh * sqrt(float(point[2])))
+	_ribbon.set_shader_parameter(&"path", _path)
+	_ribbon.set_shader_parameter(&"team", _tint)
+	_ribbon.set_shader_parameter(&"stripe", _tint.lerp(Color.WHITE, 0.75))
+	_ribbon.set_shader_parameter(&"samples", count)
+	_lit = true
+
+
+func _put_away() -> void:
+	if _lit:
+		_ribbon.set_shader_parameter(&"samples", 0)
+		_lit = false

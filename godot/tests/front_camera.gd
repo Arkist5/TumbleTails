@@ -15,6 +15,7 @@ func _run() -> void:
 	root.size = Vector2i(1920, 1080)
 	var main: Node = kit.main
 	await kit.fight([0, 1], [2, 3, 4, 5, 6, 7], {wins = 9}, true)
+	_check_names(kit, main)
 	var frames := 0
 	var inside := 0
 	var marked := 0
@@ -73,3 +74,17 @@ func _run() -> void:
 	kit.check(tall[tall.size() / 2] > 110.0, "people are big enough to read")
 	kit.check(fastest < 26.0 and turn < 0.03, "no lurching")
 	await kit.finish()
+
+
+func _check_names(kit: RefCounted, main: Node) -> void:
+	var hud: Node = main.hud
+	var anatomy: GDScript = load("res://front/effects/anatomy.gd")
+	hud._docks.clear()
+	hud._leave_faces_clear()
+	kit.check(hud._docks.size() == 2, "protect both players in the shared view")
+	for seat in 2:
+		var actor: Node = main.game.fighters[seat]
+		var at: Vector2 = hud.project(anatomy.head(actor))
+		var plate := Rect2(at - Vector2(47, 15), Vector2(94, 30))
+		kit.check(hud._name_room(plate) == 0.0, "a name cannot cover P%d's face" % (seat + 1))
+	kit.check(hud._name_room(Rect2(84, 930, 94, 30)) == 1.0, "an unobstructed name stays legible")

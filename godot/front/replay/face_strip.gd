@@ -11,7 +11,7 @@ var _left := PackedVector4Array()
 var _right := PackedVector4Array()
 var _mouth := PackedVector4Array()
 var _ears := PackedVector2Array()
-var _soaked := PackedVector2Array()
+var _soaked := PackedVector3Array()
 var _shapes: Array[Dictionary] = []
 var _weights := PackedFloat32Array()
 var _live := 0
@@ -46,7 +46,7 @@ func record(frame: int) -> void:
 	_right[frame] = face.right_lids
 	_mouth[frame] = Vector4(face.open, face.teeth, face.wince, face.daze)
 	_ears[frame] = Vector2(_skin._springs.perk, _skin._springs.wag)
-	_soaked[frame] = Vector2(_skin._wet, _skin._dipped)
+	_soaked[frame] = Vector3(_skin._wet, _skin._dipped, _skin._snowy)
 	var start := frame * _shapes.size()
 	for i in _shapes.size():
 		_weights[start + i] = _shapes[i].value
@@ -97,6 +97,8 @@ func show(one: int, two: int, share: float) -> void:
 		_skin.set_dipped(soaked.y)
 	if not is_equal_approx(soaked.x, _skin._wet):
 		_skin.set_wet(soaked.x)
+	if not is_equal_approx(soaked.z, _skin._snowy):
+		_skin.set_snowy(soaked.z)
 	var a := one * _shapes.size()
 	var b := two * _shapes.size()
 	for i in _shapes.size():

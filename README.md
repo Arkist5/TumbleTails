@@ -11,7 +11,7 @@ Steal a well-fed hamster king, outrun an angry baker or put a friend through a c
 ## First night on the couch
 
 - **Royal Rumpus.** Pick **Play**, choose your animals and continue. Use the shoulder buttons to find **Royal Rumpus**. Bring their king to your crown cushion. Aim at a friend and punch to pass him. They can hold grab to catch.
-- **Adventure.** Choose your crew and open the map. Start on the bakery roof. Ring both bells, pick up the cake and run back to the van. Each of the five chapters has three stars, a costume and a Hard version.
+- **Adventure.** Choose your crew and open the map. Start on the bakery roof. Ring both bells, pick up the cake and run back to the van. Each of the six chapters has three stars, a costume and a Hard version. The sixth, The Big Shake, is newer than the Playtest 1 download.
 - **Practice.** Open **How to play** and press **X** on a controller or **F** on the keyboard. Try six lessons or put a friend in the other corner for free sparring.
 - **Highlights.** When a reel is available at the results, press **Y** on a controller or **E** on the left keys. Press **X** or **F** in the reel to save a clip.
 

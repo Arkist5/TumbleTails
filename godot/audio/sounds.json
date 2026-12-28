@@ -3120,6 +3120,13 @@
   "end": 48.00714,
   "bpm": 168
  },
+ "music_globe": {
+  "gain": 0.72,
+  "opening": 0.0,
+  "start": 13.3,
+  "end": 58.77143,
+  "bpm": 140
+ },
  "music_starfall": {
   "gain": 1.0,
   "opening": 0.0,
@@ -3952,5 +3959,130 @@
   "gain": 1.0,
   "start": 0,
   "end": 1.34964
+ },
+ "flurry_greet": {
+  "gain": 1.26,
+  "start": 0,
+  "end": 2.17646
+ },
+ "flurry_growl": {
+  "gain": 1.26,
+  "start": 0,
+  "end": 1.19628
+ },
+ "flurry_heave": {
+  "gain": 1.26,
+  "start": 0,
+  "end": 0.95472
+ },
+ "flurry_dizzy": {
+  "gain": 1.26,
+  "start": 0,
+  "end": 2.00077
+ },
+ "flurry_ouch": {
+  "gain": 1.26,
+  "start": 0,
+  "end": 0.68381
+ },
+ "flurry_happy": {
+  "gain": 1.26,
+  "start": 0,
+  "end": 2.54984
+ },
+ "flurry_slide": {
+  "gain": 1.26,
+  "start": 0,
+  "end": 1.53692
+ },
+ "snow_splat_1": {
+  "gain": 1.16,
+  "start": 0,
+  "end": 0.25828
+ },
+ "snow_splat_2": {
+  "gain": 1.16,
+  "start": 0,
+  "end": 0.29218
+ },
+ "snow_burst": {
+  "gain": 1.16,
+  "start": 0,
+  "end": 0.6722
+ },
+ "snow_scoop": {
+  "gain": 1.16,
+  "start": 0,
+  "end": 0.75524
+ },
+ "snow_launch_1": {
+  "gain": 1.16,
+  "start": 0,
+  "end": 0.27959
+ },
+ "snow_launch_2": {
+  "gain": 1.16,
+  "start": 0,
+  "end": 0.30286
+ },
+ "globe_tip": {
+  "gain": 1.24,
+  "start": 0,
+  "end": 1.81429
+ },
+ "globe_shake": {
+  "gain": 1.24,
+  "start": 0,
+  "end": 2.29868
+ },
+ "amb_snowglobe": {
+  "gain": 0.74,
+  "start": 0,
+  "end": 19.0
+ },
+ "say_trip_globe": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.97812
+ },
+ "say_trip_globe2": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 2.0463
+ },
+ "say_trip_globe_delivery": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.09075
+ },
+ "say_trip_globe_giant": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.93317
+ },
+ "say_trip_globe_nose": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.82678
+ },
+ "say_trip_globe_rolled": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 2.0688
+ },
+ "say_trip_globe_shake": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 2.62617
+ },
+ "say_trip_globe_tip": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 1.65413
+ },
+ "say_map_the_big_shake": {
+  "gain": 1.0,
+  "start": 0,
+  "end": 0.90363
  }
 }

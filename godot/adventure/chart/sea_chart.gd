@@ -2,12 +2,13 @@ class_name SeaChart
 ## All marks are in chart coordinates. Treat the map like embroidery, from
 ## the stars and compass rose down to the stitches in the trail.
 
-const PORTS := [Vector2(170, 656), Vector2(503, 736), Vector2(920, 604), Vector2(520, 359), Vector2(948, 222)]
+const PORTS := [Vector2(170, 656), Vector2(503, 736), Vector2(905, 668), Vector2(455, 420), Vector2(925, 372), Vector2(690, 150)]
 const HANDLES := [
 	[Vector2(218, 884), Vector2(384, 596)],
-	[Vector2(688, 846), Vector2(786, 798)],
-	[Vector2(837, 385), Vector2(645, 568)],
-	[Vector2(534, 129), Vector2(787, 113)],
+	[Vector2(688, 846), Vector2(770, 860)],
+	[Vector2(730, 600), Vector2(610, 575)],
+	[Vector2(600, 330), Vector2(760, 430)],
+	[Vector2(985, 200), Vector2(850, 80)],
 ]
 const WAVES := [
 	Vector2(315, 522), Vector2(84, 478), Vector2(672, 618), Vector2(790, 874),
@@ -74,7 +75,7 @@ static func route(c: CanvasItem, open: int, clock: float) -> void:
 	for i in HANDLES.size():
 		var used := i < open
 		var tone := Color("ffed95") if used else Color("8ec8d2")
-		var n: int = [15, 20, 20, 22][i]
+		var n: int = [15, 20, 20, 19, 15][i]
 		var path := PackedVector2Array()
 		for j in range(n * 3 + 1):
 			path.append(_point(i, j / (3.0 * n)))
@@ -103,7 +104,7 @@ static func harbour(c: CanvasItem, p: Vector2, r: float, selected: float, open: 
 static func label(c: Screen, p: Vector2, i: int, book: Passport, here: bool) -> void:
 	var seen := book.unlocked(i)
 	var label_tint := Look.SUN if here else (Look.CREAM if seen else Color("cbdee9"))
-	var width := 226.0 if i == 2 else 202.0
+	var width: float = [202, 202, 226, 202, 202, 236][i]
 	var rect := Rect2(p - Vector2(width * 0.5, 27), Vector2(width, 54))
 	c.draw_style_box(Look.box(Look.DEEP, 28, 0), Rect2(rect.position + Vector2(0, 5), rect.size))
 	c.draw_style_box(Look.box(label_tint, 28, 5), rect)

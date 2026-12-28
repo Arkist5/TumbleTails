@@ -137,6 +137,8 @@ func _process(delta: float) -> void:
 		_clear_lift()
 		_welcome = 0.0
 		boom = dials.far * roomier
+		if game.arena is SnowGlobe:
+			boom += SnowGlobe.STEP_BACK
 		if royal:
 			boom = _court.arm(boom)
 		_at = _pivot + Basis.from_euler(Vector3(-tilt, yaw, 0)).z * boom
@@ -161,6 +163,8 @@ func _process(delta: float) -> void:
 	_look_over(step)
 	var view := Basis.from_euler(Vector3(-tilt, yaw, 0))
 	var wanted: float = dials.far * roomier
+	if game.arena is SnowGlobe:
+		wanted += SnowGlobe.STEP_BACK
 	if royal:
 		wanted = _court.arm(wanted)
 	# All four safe arrival pads must fit on a narrow half-screen. An
@@ -316,6 +320,8 @@ func _turn(dials: Dictionary, step: float) -> void:
 			_behind = false
 	elif auto_turn and not whom.is_limp() and game.arena is RoyalCourt:
 		yaw = _court.heading(whom,yaw,dials.swing,step)
+	elif auto_turn and not whom.is_limp() and game.arena is SnowGlobe:
+		yaw += (game.arena as SnowGlobe).turn_for(whom, yaw) * dials.swing * 0.34 * step
 	elif auto_turn and not whom.is_limp() and pace > 0.0:
 		# Nothing for straight ahead and nothing for straight at the camera, most for sideways.
 		var off := angle_difference(yaw, atan2(-run.x, -run.z))

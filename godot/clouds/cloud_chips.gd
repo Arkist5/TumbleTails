@@ -24,7 +24,7 @@ static func docks(hud: Hud, club: CloudClub, seat: int) -> Array[Rect2]:
 	for rider: CloudRider in club.riders.values():
 		if rider.me.is_bot or not rider.is_up() or rider.age < 0.35:
 			continue
-		if seat >= 0 and not Pane.now.is_empty() and rider.pane_seat() != seat:
+		if seat >= 0 and Pane.now.size() > 1 and rider.pane_seat() != seat:
 			continue
 		var under := hud.project(rider.global_position - rider.global_basis.y * 0.62)
 		var spots := buttons(hud.area(), under, signf(rider.place.x))
@@ -37,7 +37,7 @@ static func docks(hud: Hud, club: CloudClub, seat: int) -> Array[Rect2]:
 
 static func draw(hud: Hud, club: CloudClub, delta: float, seat := -1) -> void:
 	for rider: CloudRider in club.riders.values():
-		if seat >= 0 and not Pane.now.is_empty() and rider.pane_seat() != seat:
+		if seat >= 0 and Pane.now.size() > 1 and rider.pane_seat() != seat:
 			continue
 		if not rider.is_up() or hud.camera.is_position_behind(rider.global_position):
 			continue
@@ -102,7 +102,7 @@ static func _person(hud: Hud, rider: CloudRider, delta: float) -> void:
 ## square under their cloud, leaving room down the middle to see the next throw.
 static func buttons(area: Rect2, under: Vector2, side: float) -> PackedVector2Array:
 	var row := under + Vector2(0, 52)
-	if not Pane.now.is_empty() or area.size.x < 1320.0:
+	if Pane.now.size() > 1 or area.size.x < 1320.0:
 		# The big one gets up to 37% larger when it first lights up. Leave the
 		# trigger above it readable, including during that bounce.
 		row.x = clampf(row.x, area.position.x + 147.0, area.end.x - 147.0)

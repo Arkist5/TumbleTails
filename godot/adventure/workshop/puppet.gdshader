@@ -1,6 +1,8 @@
 shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
 #include "cotton.gdshaderinc"
+// Never cleared for the view, such as a snowball with a player inside it.
+instance uniform bool whole = false;
 
 void vertex() {
 	loom = VERTEX;
@@ -11,7 +13,7 @@ void vertex() {
 }
 
 void fragment() {
-	if (!IN_SHADOW_PASS && in_the_way(VERTEX,FRAGCOORD.xy,CAMERA_VISIBLE_LAYERS,VIEW_MATRIX[1].xyz)) {
+	if (!whole && !IN_SHADOW_PASS && in_the_way(VERTEX,FRAGCOORD.xy,CAMERA_VISIBLE_LAYERS,VIEW_MATRIX[1].xyz)) {
 		discard;
 	}
 	vec3 hair = texture(strands,loom*(seagoing ? 4.84 : 3.39)).rgb;

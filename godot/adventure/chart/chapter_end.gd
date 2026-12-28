@@ -55,10 +55,12 @@ func fill(finished: Expedition) -> void:
 		_preview.append(_gift and not _wearing.back())
 		order.append(member.animal)
 		outfits.append(costume(outfit) if _gift else outfit)
-	if trip.success and trip.chapter == Trail.STOPS.size() - 1 and not trip.report.is_empty():
+	if trip.success and trip.chapter == Trail.PARTY and not trip.report.is_empty():
 		stage.show_birthday(order, outfits, passport.perfect(), sound)
 	else:
 		stage.show_podium(order, outfits, not trip.success, true, order.size() == 2)
+		if trip.success and trip.stop.id == &"globe":
+			stage.welcome(SnowDay.new())
 
 
 func costume(before: Dictionary) -> Dictionary:

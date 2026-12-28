@@ -124,6 +124,8 @@ func pane_seat() -> int:
 
 
 func eye() -> Camera3D:
+	if Pane.now.size() == 1:
+		return Pane.now[0].camera
 	var pane := Pane.of_seat(pane_seat())
 	return pane.camera if pane else club.game.camera
 
@@ -460,7 +462,7 @@ func _process(delta: float) -> void:
 func _sit(view: Camera3D, delta: float) -> void:
 	var seen := view.get_viewport().get_visible_rect().size
 	var at := place
-	if not Pane.now.is_empty():
+	if Pane.now.size() > 1:
 		if slot >= 0:
 			at = Vector2(-signf(place.x) * 0.80, BY_DIVIDER[(slot >> 1) % BY_DIVIDER.size()])
 		else:
@@ -492,9 +494,9 @@ func _sit(view: Camera3D, delta: float) -> void:
 		if depth < DEPTH:
 			spot = view.project_position(pixel, depth)
 	# Match the HUD as the lens widens or the window grows taller than 16:9.
-	var aspect := 16.0 / 9.0 if Pane.now.is_empty() else 8.0 / 9.0
+	var aspect := 16.0 / 9.0 if Pane.now.size() < 2 else 8.0 / 9.0
 	_scale = depth / (view.get_camera_projection().y.y * HEIGHT) * minf(1.0, seen.aspect() / aspect)
-	if slot >= 0 and not Pane.now.is_empty():
+	if slot >= 0 and Pane.now.size() > 1:
 		_scale *= 0.8
 	spot += view.global_basis.y * (_squash * 0.25 * size())
 	# Turned toward the middle of the picture, and further round to throw.

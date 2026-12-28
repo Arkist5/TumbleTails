@@ -1,5 +1,5 @@
 extends SceneTree
-## Five trips across the real save boundary, including substituted seats,
+## Six trips across the real save boundary, including substituted seats,
 ## collected-on-different-visits stars and deliberately torn writes.
 
 var kit: RefCounted
@@ -45,7 +45,7 @@ func _run() -> void:
 				animals.append(3)
 	var report: Dictionary = book.stamp(0, false, 1, 1, 43001)
 	kit.check(report.first and report.new_stars == 1 and report.record, "first chapter clear")
-	kit.check(report.gift and Closet.is_fresh(&"shortcake") and Closet.is_fresh(&"roulade") and Closet.adventures_left() == 4, "both pieces of exactly one costume")
+	kit.check(report.gift and Closet.is_fresh(&"shortcake") and Closet.is_fresh(&"roulade") and Closet.adventures_left() == 5, "both pieces of exactly one costume")
 	Closet.put(0, &"head", &"shortcake")
 	Settings.write()
 	Settings.read()
@@ -82,15 +82,16 @@ func _run() -> void:
 			"only new duo times inside their clock count")
 	book = _read()
 	kit.check(book.best(3,true,2)==75999,"duo shift saved to the right column")
-	kit.check(book.clears(true) == 5 and book.stars() == 15 and book.next_stop() == 4, "whole journey")
-	kit.check(Closet.adventures_left() == 0 and Closet.is_open(&"mantle"), "all five sets")
+	kit.check(book.clears(true) == 6 and book.stars() == 18 and book.next_stop() == 5, "whole journey")
+	kit.check(Closet.adventures_left() == 0 and Closet.is_open(&"mantle") and Closet.is_open(&"snowdome"), "all six sets")
 	Settings.wardrobe = Closet.tidy({})
 	book = _read()
-	kit.check(Closet.adventures_left() == 0 and Settings.wardrobe.won.size() == 10, "restore clothes from passport")
+	kit.check(Closet.adventures_left() == 0 and Settings.wardrobe.won.size() == 12, "restore clothes from passport")
 	var honours: RefCounted = kit.main.honours
 	honours.travelled(book)
 	kit.check(honours.earned("adventure") and honours.earned("summit"), "both trophies")
 	_faults()
+	_older_family()
 	await kit.finish()
 
 
@@ -129,3 +130,32 @@ func _faults() -> void:
 	book = _read()
 	book.stamp(0, false, 1, 7, 40000)
 	kit.check(book.file.read_only and FileAccess.get_file_as_string(path) == JSON.stringify(source), "protect future save")
+
+
+## A household that finished all five chapters before the snow globe came
+## out keeps every star, record and trophy, and simply finds one more stop.
+func _older_family() -> void:
+	var page := {rank = 2, stars = 7, best = [40000, 0, 41000, 0]}
+	var old := {}
+	for id: String in ["bakery", "express", "bay", "factory", "throne"]:
+		old[id] = page.duplicate(true)
+	old.bay.best = [90, 0, 80, 0]
+	for suffix: String in ["", ".prev", ".new"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(path + suffix))
+	var writer: RefCounted = load("res://front/app/keepsake_file.gd").new("adventure", func(_data: Dictionary) -> bool: return true)
+	writer.load_data()
+	writer.save(old)
+	book = _read()
+	kit.check(not book.file.read_only and not book.note(), "a five-chapter save opens as normal")
+	kit.check(book.clears() == 5 and book.stars() == 15 and book.best(4, true, 1) == 41000, "nothing lost")
+	kit.check(book.perfect(), "the golden party stays golden")
+	kit.check(book.next_stop() == 5 and book.unlocked(5) and not book.unlocked(5, true) and not book.cleared(5), "the globe is next")
+	book.stamp(0, false, 1, 7, 39000)
+	kit.check(not JSON.parse_string(FileAccess.get_file_as_string(path)).data.has("globe"), "an older copy of the game can still read it")
+	kit.check(_read().best(0, false, 1) == 39000, "and it still saves")
+	kit.check(not book.stamp(5, false, 1, 3, 70000).is_empty() and _read().cleared(5) and _read().stars() == 17, "first snow day is kept")
+	var source: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	source.revision += 1
+	source.data.throne = {rank = 0, stars = 0, best = [0, 0, 0, 0]}
+	_write(path + ".new", JSON.stringify(source))
+	kit.check(_read().file.revision == int(source.revision) - 1, "no globe without the throne")

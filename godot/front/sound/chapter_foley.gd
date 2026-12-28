@@ -6,12 +6,13 @@ const SIGNALS := [
 	&"bake_incoming", &"signal_ding", &"loose_car", &"shark_fin", &"light_fuse", &"shark_leap",
 	&"stamp_warn", &"owl_echo", &"claw_lock", &"spring_ready", &"spring_twist", &"overbalance",
 	&"king_inhale", &"royal_roar", &"star_shower", &"heart_opens",
+	&"flurry_growl", &"globe_tip", &"globe_shake",
 ]
 const SHARED := [
 	&"buddy_up", &"chapter_clear", &"chapter_lost", &"cake_in", &"service_bell", &"cake_returned",
 	&"return_ticket", &"engine_ready", &"engine_bell", &"all_hands", &"hull_low", &"hull_lost",
 	&"candle_lit", &"candle_out", &"king_greet", &"king_unravels", &"royal_fury", &"royal_spin",
-	&"bobbin_small", &"crown_drops",
+	&"bobbin_small", &"crown_drops", &"flurry_greet", &"flurry_happy", &"flurry_dizzy",
 ]
 ## Several machines are always going. Keep one at the far end of the
 ## room quieter than the one a player is using, even on a split screen.
@@ -33,13 +34,14 @@ const GAPS := {
 	&"drawer_fall": .18, &"stamp_down": .11, &"stamp_warn": .16, &"signal_ding": .158,
 	&"royal_skip": .23, &"royal_block": .104, &"heart_strike": .069, &"claw_lock": .17,
 	&"claw_miss": .23, &"pump_stroke": .095, &"signal_sweep": .236, &"candle_out": .123,
+	&"flurry_ouch": .34, &"snow_splat": .09, &"flurry_heave": .2,
 }
 const EMPHASIS := [&"buddy_up", &"chapter_lost", &"king_unravels", &"heart_break", &"engine_ready", &"hull_low"]
 
 
 static func go(mixer: Mixer, trip: Expedition) -> void:
-	# Bobbin winds himself up instead, on the first frame of his salute.
-	if trip.stop.id != &"throne":
+	# Bobbin and Flurry make their own noise, on the first frame of a salute.
+	if trip.stop.id not in [&"throne", &"globe"]:
 		mixer.play(String(trip.stop.id) + "_go", .58, &"cue", Vector3.INF, 1.0, .0, .088)
 
 

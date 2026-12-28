@@ -12,7 +12,11 @@ const HINTS := {
 	&"bake_theft": "theft", &"engine_ready": "engine", &"hull_low": "low",
 	&"heart_opens": "heart", &"star_shower": "stars", &"candle_lit": "wick",
 }
-const REPEAT := {"rescue": 19., "fin": 26., "heart": 21., "low": 25., "crane": 35., "wick": 25.}
+const GLOBE := {
+	&"globe_tip": "globe_tip", &"globe_shake": "globe_shake", &"candle_lit": "globe_giant",
+	&"flurry_dizzy": "globe_nose", &"snow_scoop": "globe_rolled", &"snow_delivery": "globe_delivery",
+}
+const REPEAT := {"globe_giant": 40., "globe_nose": 34., "globe_rolled": 38., "globe_tip": 45., "globe_delivery": 24., "rescue": 19., "fin": 26., "heart": 21., "low": 25., "crane": 35., "wick": 25.}
 var _voice: Announcer
 var _last := -INF
 var _said: Dictionary[String, float] = {}
@@ -33,7 +37,7 @@ func moment(trip: Expedition, id: StringName, power: float) -> void:
 	var line := _pick(trip, id, power)
 	if line.is_empty() or _voice.is_talking():
 		return
-	var vital := line in ["engine", "last_light", "low", "heart", "final", "wick", "last", "stars", "cannon"]
+	var vital := line in ["engine", "last_light", "low", "heart", "final", "wick", "last", "stars", "cannon", "globe_shake", "globe_tip"]
 	var time := trip.elapsed
 	if time - _last < (2.65 if vital else 5.1):
 		return
@@ -47,6 +51,9 @@ func moment(trip: Expedition, id: StringName, power: float) -> void:
 ## The chapter owns the counts. Read them at the event, even when a
 ## player skips a step, two players strike together or a round restarts.
 func _pick(chapter: Node, id: StringName, power: float) -> String:
+	# Snowballs share a few sounds with candles and falling stars, never the words.
+	if chapter.stop.id == &"globe":
+		return "rescue" if id == &"buddy_up" else GLOBE.get(id, "")
 	match id:
 		&"service_bell": return "bells" if chapter.struck == 2 else ""
 		&"guard_out": return "guard" if chapter.stop.id == &"express" else ""

@@ -11,7 +11,9 @@ var _print: SubViewport
 
 func _init() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# The outgoing controls still exist under the travel ticket. Consume
+	# clicks for exactly the interval in which the menu ignores pad input.
+	mouse_filter = Control.MOUSE_FILTER_STOP
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	z_index = 100
 	material = ShaderMaterial.new()

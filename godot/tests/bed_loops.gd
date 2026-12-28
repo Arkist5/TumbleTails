@@ -33,7 +33,9 @@ func _run() -> void:
 		kit.check(there and long > 40.0 and bank.start(id) + long <= bank.stream(id).get_length() + 0.05, "%s is there: %.0f s" % [id, long])
 
 	var bed: Node = load("res://front/sound/bed.gd").new(&"Music")
-	root.add_child(bed)
+	# Close the test decks with the game, before the final audio buffers
+	# drain. A sibling of Main would still be playing when the tree quits.
+	kit.main.add_child(bed)
 	bed.play("music_ruins")
 	await kit.seconds(1.5)
 	var before: float = bed._players[bed._on].volume_linear

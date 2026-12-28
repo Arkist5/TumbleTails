@@ -142,7 +142,7 @@ func _gui_input(event: InputEvent) -> void:
 		back(null)
 	elif event.button_index == MOUSE_BUTTON_LEFT:
 		var pen := p - _paper
-		if passport.cleared(4) and (PHOTO.has_point(p-_offset) or Rect2(625,96,205,114).has_point(p-_offset)):
+		if passport.cleared(Trail.PARTY) and (PHOTO.has_point(p-_offset) or Rect2(637,332,205,114).has_point(p-_offset)):
 			leave.emit(&"postcard")
 		elif HARD.has_point(pen):
 			press(&"alt", players.latest)
@@ -184,8 +184,8 @@ func _draw() -> void:
 		return
 	SeaChart.ocean(self, _offset, clock)
 	SeaChart.route(self, passport.clears(), clock)
-	if passport.unlocked(4):
-		SeaChart.invitation(self,_offset,clock,passport.cleared(4))
+	if passport.unlocked(Trail.PARTY):
+		SeaChart.invitation(self,_offset,clock,passport.cleared(Trail.PARTY))
 	for i in Trail.STOPS.size():
 		_island(i)
 	draw_set_transform(_offset)
@@ -244,11 +244,11 @@ func _header() -> void:
 	var plate := Rect2(59, 126, 358, 55)
 	draw_style_box(Look.box(Color(Look.DEEP, 0.80), 28, 0), plate)
 	ChapterPaper.icon(self, Vector2(96, 153), "star", Look.SUN, 36)
-	draw_centred(Look.title, Vector2(174, 154), "%d / 15" % passport.stars(), 32, Look.CREAM)
+	draw_centred(Look.title, Vector2(174, 154), "%d / %d" % [passport.stars(), Trail.STOPS.size() * 3], 32, Look.CREAM)
 	draw_line(Vector2(232, 137), Vector2(232, 168), Color(Color.WHITE, 0.38), 3)
 	ChapterPaper.icon(self, Vector2(266, 153), "hard", Color("ff8072"), 36)
-	draw_centred(Look.title, Vector2(344, 154), "%d / 5" % passport.clears(true), 32, Look.CREAM)
-	if passport.cleared(4):
+	draw_centred(Look.title, Vector2(344, 154), "%d / %d" % [passport.clears(true), Trail.STOPS.size()], 32, Look.CREAM)
+	if passport.cleared(Trail.PARTY):
 		draw_style_box(Look.box(Look.DEEP,34,0),Rect2(PHOTO.position+Vector2.DOWN*6.,PHOTO.size))
 		draw_style_box(Look.box(Look.SUN,34,5),PHOTO)
 		Glyphs.draw_key(self,Vector2(135,244),"View" if players.latest.is_pad() else "C",40)
@@ -265,7 +265,7 @@ func _card() -> void:
 	draw_style_box(Look.box(colour.lerp(Look.FOAM, 0.38), 23, 0), top)
 	ChapterPaper.icon(self, Vector2(69, 55), "left", Look.INK, 44)
 	ChapterPaper.icon(self, Vector2(w - 69, 55), "right", Look.INK, 44)
-	draw_centred(Look.title, Vector2(x, 54), "CHAPTER   %02d  /  05" % (chapter + 1), 31)
+	draw_centred(Look.title, Vector2(x, 54), "CHAPTER   %02d  /  %02d" % [chapter + 1, Trail.STOPS.size()], 31)
 	ChapterPaper.fit(self, Vector2(x, 143), item.title, w - 62, 57)
 	var hook: String = ("Hard   •   " + item.twist) if hard else item.story
 	if not passport.unlocked(chapter):

@@ -17,8 +17,14 @@ const NAV := 0.6
 var pads: Dictionary[int, Device] = {}
 var halves: Array[Device] = [Device.new(Device.Kind.KEYS, 0), Device.new(Device.Kind.KEYS, 1)]
 var seats: Array[Device] = [null, null]
+## A mouse can come back after a controller press. Keep the controller
+## assigned to its person while the pointer is in use.
+var pointer_active := false
 ## The device used last, for showing the right button pictures.
-var latest: Device = halves[0]
+var latest: Device = halves[0]:
+	set(device):
+		latest = device
+		pointer_active = false
 
 # Direction each device is holding in a menu, and when it repeats.
 var _holding: Dictionary[Device, Array] = {}
@@ -138,6 +144,7 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventKey:
 		_key(event)
 	elif event is InputEventMouseMotion and event.relative.length() > 2.0 or event is InputEventMouseButton:
+		pointer_active = true
 		pointed.emit()
 
 

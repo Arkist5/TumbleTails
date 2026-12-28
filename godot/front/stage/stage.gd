@@ -47,6 +47,7 @@ var _podium: Array[Mascot] = []
 var _steps: Array[Node3D] = []
 var _badges: Array[Node3D] = []
 var _gift: Gift
+var _guest: SnowDay
 ## Only at Christmas.
 var _snow: Snow
 # Is this seat's animal showing its back?
@@ -203,7 +204,18 @@ func show_podium(order: Array[int], outfits: Array[Dictionary] = [], lost := fal
 	_confetti_in = 0.0
 
 
+## The chapter's own guest, at the winners' side.
+func welcome(guest: SnowDay) -> void:
+	_guest = guest
+	_guest.position = Vector3(PODIUM_X + 2.75, 0, -1.9)
+	_guest.rotation.y = -0.22
+	add_child(_guest)
+
+
 func _clear_podium() -> void:
+	if _guest:
+		_guest.queue_free()
+		_guest = null
 	if feast:
 		feast.queue_free()
 		feast = null
@@ -239,7 +251,7 @@ func show_birthday(order: Array[int], outfits: Array[Dictionary], gold: bool, so
 
 
 func clear_birthday() -> void:
-	if feast:
+	if feast or _guest:
 		_clear_podium()
 
 
@@ -282,6 +294,8 @@ func _process(delta: float) -> void:
 	_place(_flight)
 	if feast:
 		feast.step(step)
+	if _guest:
+		_guest.step(step)
 	for seat in 2:
 		if _picks[seat]:
 			_picks[seat].face(_facing(seat))
