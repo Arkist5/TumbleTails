@@ -180,6 +180,9 @@ func _fish() -> void:
 	var other: Node = game.fighters[1]
 	other.spawn(at + along * 3.0 + Vector3.UP * 0.05, 0.0)
 	me.spawn(at + Vector3.UP * 0.05, atan2(along.x, along.z))
+	# It flies at whoever is best in line, so the extras must not count.
+	for extra: Node in game.fighters.slice(2):
+		extra.safe = 6.0
 	await kit.seconds(0.3)
 	_sky().add_child(load("res://surprises/sky_fish.gd").new(_sky(), me.global_position, Vector3.UP))
 	hits.clear()

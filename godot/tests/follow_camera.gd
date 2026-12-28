@@ -2,6 +2,8 @@ extends SceneTree
 ## On the big map everybody has a camera of their own: it keeps its distance, turns with the right stick,
 ## never stands in a wall, and "forward" is always away from it. The sliders change it and are kept.
 
+const Foreground = preload("res://front/camera/foreground.gd")
+
 var kit: RefCounted
 
 
@@ -115,9 +117,11 @@ func _two() -> void:
 	for eye: Node in [a, b]:
 		kit.check(eye.whom.intent.move.normalized().dot(-Vector2(sin(eye.yaw), cos(eye.yaw))) > 0.95, "forward is right for P%d" % (eye.whom.seat + 1))
 		kit.check(load("res://front/camera/pane.gd").of_seat(eye.whom.seat).can_see(eye.whom.center()), "P%d is in their own picture" % (eye.whom.seat + 1))
+		kit.check(_opens(eye), "scenery opens for P%d" % (eye.whom.seat + 1))
 	for which in [0, 1]:
 		kit.axis(JOY_AXIS_LEFT_Y, 0.0, which)
 	kit.axis(JOY_AXIS_RIGHT_X, 0.0, 1)
+	await _past_the_lens(main)
 	await _cake_wall(main)
 	await _narrow_return(main)
 
@@ -185,6 +189,7 @@ func _long_play() -> void:
 	await kit.fight([0, 1], [3, 4, 5, 6], {mode = &"castle", wins = 9, arena = 0, level = 2, teams = false}, true)
 	var game: Node = kit.main.game
 	var asked := 0
+	var blocked_views := 0
 	var hidden := 0
 	var inside := 0
 	var tucked := 0
@@ -211,7 +216,9 @@ func _long_play() -> void:
 			var at: Vector3 = eye.whom.center() + Vector3.UP * 0.3
 			var obstruction := space.intersect_ray(PhysicsRayQueryParameters3D.create(eye.global_position, at, 1))
 			if not obstruction.is_empty():
-				hidden += 1
+				blocked_views += 1
+				# The cutaway opens anything further than an arm in front of them.
+				hidden += int(not _opens(eye) or at.distance_to(obstruction.position) < 0.5)
 				var piece: String = "%s#%d" % [obstruction.collider.name,obstruction.shape]
 				places[piece] = places.get(piece,0)+1
 				blocked[eye] = blocked.get(eye,0)+1
@@ -236,10 +243,35 @@ func _long_play() -> void:
 	turns.sort()
 	print("  raw collision rays: ", places, " longest crossing ",longest," frames")
 	var share := func(count: int) -> float: return 100.0 * count / maxf(asked, 1)
-	print("  looks %d  hidden %.1f%%  in a wall %.1f%%  closer than 7 m %.1f%%  out of picture %.1f%%  distance 5%% %.1f middle %.1f  turning middle %.0f, 99%% %.0f degrees a second" % [asked, share.call(hidden), share.call(inside), share.call(tucked), share.call(out), distances[distances.size() / 20], distances[distances.size() / 2], rad_to_deg(turns[turns.size() / 2]), rad_to_deg(turns[turns.size() * 99 / 100])])
-	kit.check(share.call(hidden) < 6.0, "scenery hardly ever hides them")
+	print("  looks %d  behind scenery %.1f%%  not opened %.1f%%  in a wall %.1f%%  closer than 7 m %.1f%%  out of picture %.1f%%  distance 5%% %.1f middle %.1f  turning middle %.0f, 99%% %.0f degrees a second" % [asked, share.call(blocked_views), share.call(hidden), share.call(inside), share.call(tucked), share.call(out), distances[distances.size() / 20], distances[distances.size() / 2], rad_to_deg(turns[turns.size() / 2]), rad_to_deg(turns[turns.size() * 99 / 100])])
+	# How often depends on where the computer players happen to stand: 0 to 12 percent.
+	kit.check(share.call(blocked_views) < 20.0, "scenery is seldom in the way")
+	kit.check(share.call(hidden) < 1.0, "and hardly ever hides them")
 	kit.check(share.call(inside) < 1.0, "and the camera stays out of the walls")
 	kit.check(share.call(out) < 0.5, "they are always in their own picture")
+
+
+## Somebody thrown right past one camera is not in that picture, and is in the other.
+func _past_the_lens(main: Node) -> void:
+	var bot: Node = main.game.fighters[2]
+	var was: Vector3 = bot.global_position
+	var skin: VisualInstance3D = bot.skin.find_children("*", "VisualInstance3D", true, false)[0]
+	var first: Camera3D = load("res://front/camera/pane.gd").of_seat(0).camera
+	var second: Camera3D = load("res://front/camera/pane.gd").of_seat(1).camera
+	kit.check(skin.layers & first.cull_mask and skin.layers & second.cull_mask, "both see an animal over there")
+	for i in 4:
+		bot.spawn(second.global_position - second.global_basis.z * 1.5 - Vector3.UP * 0.5, 0.0)
+		await kit.frames(1)
+	kit.check(skin.layers & first.cull_mask and not skin.layers & second.cull_mask, "one right at P2's lens is only in P1's picture")
+	bot.spawn(was, 0.0)
+	await kit.frames(3)
+	kit.check(skin.layers & first.cull_mask and skin.layers & second.cull_mask, "and then in both again")
+
+
+## The cutaway only works in a picture that has its player's own layer.
+func _opens(eye: Node) -> bool:
+	var own: int = Foreground.FIRST if eye.whom.seat == 0 else Foreground.SECOND
+	return load("res://front/camera/pane.gd").of_seat(eye.whom.seat).camera.cull_mask & Foreground.BOTH == own
 
 
 func _settings() -> GDScript:

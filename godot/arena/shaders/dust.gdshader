@@ -27,4 +27,6 @@ void fragment() {
 	float body = smoothstep(0.25, 0.95, round_edge * (0.45 + cloud));
 	ALBEDO = mix(dim, lit, clamp(0.55 - p.y * 0.9 + (cloud - 0.5) * 0.9, 0.0, 1.0));
 	ALPHA = body * thick * COLOR.a * (1.0 - 0.84 * plush_aperture(VERTEX, CAMERA_VISIBLE_LAYERS, VIEW_MATRIX[1].xyz));
+	// A cloud right in front of a follow camera would white out the picture.
+	ALPHA *= mix(0.2, 1.0, smoothstep(2.0, 6.5, -VERTEX.z));
 }

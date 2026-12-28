@@ -30,7 +30,7 @@ GRAPHICAL = {"hiccup", "play_through"}
 REPORTS = {"bots_measure", "camera_judge", "earth_outs", "fire_outs", "gravity_rounds",
            "level_play", "replay_often", "monkey"}
 PARTS = {"hunt_leaving": range(4), "hunt_pile": (1, 2), "follow_camera": (1, 2, 3)}
-BY_LEVEL = {"bots_chances", "bots_railings", "toys_brawl", "level_play",
+BY_LEVEL = {"bots_chances", "bots_railings", "map_chaos", "toys_brawl", "level_play",
             "bots_measure", "camera_judge", "replay_often"}
 COST = {"gravity_cost", "earth_cost", "fight_speed", "motion_cost"}
 # Match seeds, difficulty, numbered seats, bots, goal limit, humans together.

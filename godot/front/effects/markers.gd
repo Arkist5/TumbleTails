@@ -11,6 +11,7 @@ var _shades: Dictionary[Fighter, ShaderMaterial] = {}
 var _covered: Dictionary[Fighter, float] = {}
 var _on: Dictionary[Fighter, bool] = {}
 var _wide: Camera3D
+var _room := preload("res://front/camera/lens_room.gd").new()
 
 
 func _init() -> void:
@@ -61,6 +62,7 @@ func _process(delta: float) -> void:
 	if pair:
 		_wide = view
 		Foreground.shared(view,true)
+	var eyes: Dictionary[int, Camera3D] = {}
 	for fighter: Fighter in _rings:
 		var ring := _rings[fighter]
 		var there := not closing and not fighter.is_bot and not game.fallen.has(fighter) and game.phase != Match.Phase.IDLE
@@ -83,11 +85,13 @@ func _process(delta: float) -> void:
 		if (personal or pair) and there and live:
 			if not pair:
 				Foreground.mark(eye, fighter.seat)
+				eyes[fighter.seat] = eye
 			var above := clampf(feet.y - down.position.y + 0.08, 0.12, 1.1) if ring.visible else 0.85
 			Foreground.show(eye, fighter.seat, feet + Vector3.UP * 0.17, above)
 		else:
 			Foreground.hide(fighter.seat)
 		_shade(fighter, there and _covered_in_a_view(fighter, view, space), delta)
+	_room.clear(game.fighters, eyes)
 
 
 func _exit_tree() -> void:

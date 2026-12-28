@@ -402,6 +402,10 @@ static func _puffball(size: float) -> Mesh:
 	paint.roughness = 1.0
 	paint.rim_enabled = true
 	paint.rim = 0.6
+	# A follow camera can swing right through the dragon's breath.
+	paint.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_DITHER
+	paint.distance_fade_min_distance = 4.0
+	paint.distance_fade_max_distance = 7.5
 	ball.material = paint
 	return ball
 
